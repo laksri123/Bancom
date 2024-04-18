@@ -1,0 +1,31 @@
+# -- encoding: utf-8 --
+##############################################################################
+#
+#    Cloud Science Labs
+#    Copyright (C) 2012 (https://www.cloudsciencelabs.com/)
+#
+##############################################################################
+{
+    'name': "Bancom Email",
+    'description': """
+        This Module lets us to enable Catch Weight Management System in 
+    Manufacturing Module
+    """,
+    'summary': """Catch Weight Management In Manufacturing Module""",
+    'version': '16.0.1.0.0',
+    'author': 'CSL',
+    'company': 'CSL',
+    'maintainer': 'CSL',
+    'website': 'https://www.cloudsciencelabs.com/',
+    'category': 'Email',
+    'depends': ['base', 'crm'],
+    'data': [
+        'views/crm_lead_views.xml',   
+        'views/website_form.xml',  
+    ],
+    'license': 'AGPL-3',
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+
+}
