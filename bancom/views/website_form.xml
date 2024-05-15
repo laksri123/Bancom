@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+<!-- <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-       <template id="custom_s_website_form" inherit_id="website.contactus" name="Custom Form">
+       <template id="custom_s_website_registration_form" inherit_id="website.contactus" name="Custom Form">
             <xpath expr="//div[hasclass('s_website_form_field')]" position="before">
                 <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                     <div class="row s_col_no_resize s_col_no_bgcolor">
@@ -250,50 +250,51 @@
             </xpath>
             
             <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']/div[position() = 3]" position="replace">
-            <div class="row s_col_no_resize s_col_no_bgcolor d-none">
-                     <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact1">
-                         <span class="s_website_form_label_content">Your Name</span>
-                     </label>
-                     <div class="col-sm">
-                         <input id="contact1" type="text" class="form-control s_website_form_input" required="false" name="name" />
-                     </div>
-             </div>
+                <div class="row s_col_no_resize s_col_no_bgcolor d-none">
+                    <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact1">
+                        <span class="s_website_form_label_content">Your Name</span>
+                    </label>
+                    <div class="col-sm">
+                        <input id="contact1" type="text" class="form-control s_website_form_input" required="false" name="name" />
+                    </div>
+                </div>
             </xpath> 
             
             <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']/div[position() = 15]" position="replace">
-            <div class="row s_col_no_resize s_col_no_bgcolor d-none">
-                     <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact4">
-                         <span class="s_website_form_label_content">Company</span>
-                     </label>
-                     <div class="col-sm">
-                         <input id="contact4" type="text" class="form-control s_website_form_input" required="false" name="company" data-fill-with="commercial_company_name"/>
-                     </div>
-             </div>
+                <div class="row s_col_no_resize s_col_no_bgcolor d-none">
+                    <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact4">
+                        <span class="s_website_form_label_content">Company</span>
+                    </label>
+                    <div class="col-sm">
+                        <input id="contact4" type="text" class="form-control s_website_form_input" required="false" name="company" data-fill-with="commercial_company_name"/>
+                    </div>
+                </div>
             </xpath> 
         
             <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']/div[position() = 16]" position="replace">
-                    <div class="row s_col_no_resize s_col_no_bgcolor d-none">
-                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact5">
-                            <span class="s_website_form_label_content">Subject</span>
-                            <span class="s_website_form_mark"> *</span>
-                        </label>
-                        <div class="col-sm">
-                            <input id="contact5" type="text" class="form-control s_website_form_input" name="subject" data-fill-with="name" required="false"/>
-                        </div>
+                <div class="row s_col_no_resize s_col_no_bgcolor d-none">
+                    <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact5">
+                        <span class="s_website_form_label_content">Subject</span>
+                        <span class="s_website_form_mark"> *</span>
+                    </label>
+                    <div class="col-sm">
+                        <input id="contact5" type="text" class="form-control s_website_form_input" name="subject" data-fill-with="name" required="false"/>
                     </div>
+                </div>
             </xpath> 
             
             <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']/div[position() = 17]" position="replace">
-            <div class="row s_col_no_resize s_col_no_bgcolor d-none">
+                <div class="row s_col_no_resize s_col_no_bgcolor d-none">
                      <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact5">
                          <span class="s_website_form_label_content">Question</span>
                      </label>
                      <div class="col-sm">
                          <input id="contact6" type="text" class="form-control s_website_form_input" required="false" name="question" />
                      </div>
-             </div>
+                </div>
             </xpath> 
         </template>
     </data>
 </odoo>
 
+ -->

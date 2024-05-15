@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <odoo>
+        <data>
+            <template id="candidate_registration_website_form" name="Contact Us">
+                <t t-call="website.layout">
+                    <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
+                    <t t-set="contactus_form_values" t-value="{
+                        'email_to': res_company.email,
+                        'name': request.params.get('name', ''),
+                        'phone': request.params.get('phone', ''),
+                        'email_from': request.params.get('email_from', ''),
+                        'company': request.params.get('company', ''),
+                        'subject': request.params.get('subject', ''),
+                    }"/>
+                    <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+                    <div id="wrap" class="oe_structure oe_empty">
+                        <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="1">
+                            <!-- <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_banner_default_image'); background-position: 50% 0;"/>
+                            <div class="o_we_bg_filter bg-black-50"/> -->
+                            <div class="container">
+                                <h1>Candidate Registration Form</h1>
+                            </div>
+                        </section>
+                        <section class="s_text_block pt40 pb40 o_colored_level " data-snippet="s_text_block">
+                            <div class="container s_allow_columns">
+                                <div class="row">
+                                    <div class="col-lg-8 mt-4 mt-lg-0">
+                                        <h1>Candidate Registration Form</h1>
+                                        <p>
+                                         Please fill all the below detail for candidate registeration!
+                                        </p>
+                                        <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+                                            <div class="container">
+                                                <form id="contactus_form" action="form/website/registration" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-pre-fill="true">
+                                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="first_name">
+                                                                    <span class="s_website_form_label_content">First Name</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="first_name" required="1"  id="first_name"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="last_name">
+                                                                    <span class="s_website_form_label_content">Last Name</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="last_name" required="1"  id="last_name"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>                                                       
+                                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact2">
+                                                                    <span class="s_website_form_label_content">Phone Number</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" />
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+                                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="email" data-name="Field">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact3">
+                                                                    <span class="s_website_form_label_content">Email</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input id="contact3" type="email" class="form-control s_website_form_input" name="email_from" required="" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="yop_secondry">
+                                                                    <span class="s_website_form_label_content">Year of Passing Secondary, State/Central Board?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class=" d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="yop_secondry" required="1" data-fill-with="yop_secondry" id="yop_secondry"/>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="yop_sr_secondry">
+                                                                    <span class="s_website_form_label_content">Year of Passing Sr. Secondary,Subjects,State/Central Board?</span>
+                                                                    <span class="s_website_form_label_content"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="yop_sr_secondry" required="1" data-fill-with="yop_sr_secondry" id="yop_sr_secondry"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="yop_bachelor">
+                                                                    <span class="s_website_form_label_content">Year of Passing Bachelor,Subjects,University</span>
+                                                                   <span class="s_website_form_label_content">*</span>  
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="yop_bachelor" required="1" data-fill-with="yop_bachelor" id="yop_bachelor"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>  
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="yop_master">
+                                                                    <span class="s_website_form_label_content">Year of Passing Masters,Subjects,University?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="yop_master" required="1" data-fill-with="yop_master" id="yop_master"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>  
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="hometown">
+                                                                    <span class="s_website_form_label_content">Hometown State/City?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="hometown" required="1" data-fill-with="hometown" id="hometown"/>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="about_bancom">
+                                                                    <span class="s_website_form_label_content">How did you find out about Bancom?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <div>
+                                                                        <input type="checkbox" id="reference" name="about_bancom" value="reference friend relative"/>
+                                                                        <label class="fw-normal" for="reference">Reference(Friends/Relative)</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="online" name="about_bancom" value="advertisment"/>
+                                                                        <label class="fw-normal" for="online">Online Advertisement(Linkedin,Facebook,Instagram,Twitter)</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="website" name="about_bancom" value="website"/>
+                                                                        <label class="fw-normal" for="website">Website</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="already_diploma_label">
+                                                                    <span class="s_website_form_label_content">Have you already taken any IT training/diploma previously?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="form-group d-flex gap-3 align-items-center">
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" id="yes" name="already_diploma" value="yes"/>
+                                                                        <label class="fw-normal" for="yes">Yes</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" id="no" name="already_diploma" value="no"/>
+                                                                        <label class="fw-normal" for="no">No</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="obij2aulqyapoi">
+                                                                    <span class="s_website_form_label_content">Select all the relevant skills you posses currently.</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <div>
+                                                                        <input type="checkbox" id="salesforce" name="relevant_skill" value="salesforce"/>
+                                                                        <label class="fw-normal" for="salesforce">Salesforce</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="php" name="relevant_skill" value="php"/>
+                                                                        <label class="fw-normal" for="php">Php</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="java" name="relevant_skill" value="java"/>
+                                                                        <label  class="fw-normal" for="java">Java</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="net" name="relevant_skill" value="net"/>
+                                                                        <label class="fw-normal" for="net">.net</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="python" name="relevant_skill" value="python"/>
+                                                                        <label class="fw-normal" for="python">Python</label>
+                                                                    </div>  
+                                                                    <div>
+                                                                        <input type="checkbox" id="c_lang" name="relevant_skill" value="c_lang"/>
+                                                                        <label  class="fw-normal" for="c_lang">C</label>
+                                                                    </div> 
+                                                                    <div>
+                                                                        <input type="checkbox" id="c_plus" name="relevant_skill" value="c_plus"/>
+                                                                        <label class="fw-normal" for="c_plus">C++</label>
+                                                                    </div> 
+                                                                    <div>
+                                                                        <input type="checkbox" id="c_sharp" name="relevant_skill" value="c_sharp"/>
+                                                                        <label class="fw-normal" for="c_sharp">C#</label>
+                                                                    </div>   
+                                                                    <div>
+                                                                        <input type="checkbox" id="angular_js" name="relevant_skill" value="angular_js"/>
+                                                                        <label class="fw-normal" for="angular_js">AngularJs</label>
+                                                                    </div>  
+                                                                    <div>
+                                                                        <input type="checkbox" id="angular" name="relevant_skill" value="angular"/>
+                                                                        <label class="fw-normal" for="angular">Angular</label>
+                                                                    </div>  
+                                                                    <div>
+                                                                        <input type="checkbox" id="html" name="relevant_skill" value="html"/>
+                                                                        <label class="fw-normal" for="html">HTML</label>
+                                                                    </div>  
+                                                                    <div>
+                                                                        <input type="checkbox" id="css" name="relevant_skill" value="css"/>
+                                                                        <label class="fw-normal" for="css">CSS</label>
+                                                                    </div> 
+                                                                    <div>
+                                                                        <input type="checkbox" id="javascript" name="relevant_skill" value="javascript"/>
+                                                                        <label class="fw-normal" for="javascript">Javascript</label>
+                                                                    </div> 
+                                                                    <div>
+                                                                        <input type="checkbox" id="mean" name="relevant_skill" value="mean"/>
+                                                                        <label class="fw-normal" for="mean">MEAN Stack</label>
+                                                                    </div> 
+                                                                    <div>
+                                                                        <input type="checkbox" id="full_stack" name="relevant_skill" value="full_stack"/>
+                                                                        <label class="fw-normal" for="full_stack">Full Stack</label>
+                                                                    </div>    
+                                                                    <div>
+                                                                        <input type="checkbox" id="oops" name="relevant_skill" value="oops"/>
+                                                                        <label class="fw-normal" for="oops">OOPs Concepts(Abstraction,Encapsulation,Inheritence,and Polymorphism)</label>
+                                                                    </div>                                                                                                                                                                                                                                                                                                                                                                
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="start_training">
+                                                                    <span class="s_website_form_label_content">When would you like to start your training?</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="form-group d-flex gap-3 align-items-center">
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" id="weyuyug" name="start_training" value="within in 15 days"/>
+                                                                        <label class="fw-normal" for="weyuyug">Within 15 Days</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" id="iwuhsu" name="start_training" value="within in 30 days"/>
+                                                                        <label class="fw-normal" for="iwuhsu">Within 30 Days</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" id="uewyeua" name="start_training" value="within in 2 months"/>
+                                                                        <label class="fw-normal" for="uewyeua">Within 2 Months</label>
+                                                                    </div>                           
+                                                                </div>
+                                                            </div>
+                                                        </div>  
+                                                        <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                            <div style="width: 200px;" class="s_website_form_label"/>
+                                                            <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send">Submit</a>
+                                                            <span id="s_website_form_result"></span>
+                                                        </div>                                                                                                                                                                                                                                                                                 
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </template>
+        </data>
+    </odoo>

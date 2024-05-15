@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <!-- <template id="registration_website_form" inherit_id="website.layout" name="Registratiomn Form">
+            <xpath expr="//div[@id='top_menu_container']" position="inside">
+                <section class="s_text_block o_colored_level" data-snippet="s_text_block" data-name="Text" style="background-image: none; margin-left:1rem;">
+                    <div class="container">
+                        <a href="/register" class="btn btn-primary btn_cta" data-bs-original-title="" title="" aria-describedby="popover382330">Register Now</a>
+                    </div>
+                </section>
+            </xpath>  
+       </template> -->
+    </data>
+</odoo>
+

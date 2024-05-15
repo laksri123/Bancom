@@ -31,4 +31,79 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Internship Form -->
+
+    <record id="intern_enroll_form" model="ir.ui.view">
+        <field name="name">internship Enroll</field>
+        <field name="model">student.internship</field>
+        <field name="arch" type="xml">            
+        <form string="Internship Student Enroll">
+            <!-- <h2>Internship Inquiry</h2> -->
+            <sheet>
+                <group>
+                   <group>
+                      <field name="full_name"/>
+                      <field name="college_name"/>
+                    </group>
+                    <group>  
+                      <field name="email"/>
+                      <field name="course"/>
+                    </group>
+                    <group> 
+                      <field name="contact_no"/>
+                      <field name="message"/>
+                    </group>  
+                    <group>                      
+                      <field name="location"/>
+                   </group>
+                </group>
+                
+            </sheet>
+
+        </form>
+        </field>
+    </record>
+
+    <record id="intership_tree" model="ir.ui.view">
+        <field name="name">Intership</field>
+        <field name="model">student.internship</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+        <tree string="Intership Form">
+                      <field name="full_name"/>
+                      <field name="college_name"/>
+                      <field name="email"/>
+                      <field name="course"/>
+                      <field name="contact_no"/>
+                      <field name="location"/>                      
+                      <field name="message"/>
+                      
+        </tree>
+
+    </field>
+    </record>
+    <!-- internship action -->
+    <record id="internship_action" model="ir.actions.act_window">
+        <field name="name">Internship Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">student.internship</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+    id="bancom_menu"
+    action="internship_action"
+    name="Bancom"
+    parent="crm.crm_menu_root"
+    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
+    />
+
+    <menuitem
+    id="bancom_intern"
+    name="Intern"
+    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
+    parent="bancom_menu"
+    />
+ 
 </odoo>
