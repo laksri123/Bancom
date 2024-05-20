@@ -27,7 +27,19 @@
         'views/registration_form.xml',
         'views/candidate_registration_form.xml',
         'views/intership_form.xml',
+        'views/student_form.xml',
+
     ],
+
+    'assets': {
+        'web.assets_frontend': [
+            'bancom/static/src/scss/custom_responsive.css',            
+            
+        ],
+        
+        
+    },
+
     'license': 'AGPL-3',
     'installable': True,
     'application': False,

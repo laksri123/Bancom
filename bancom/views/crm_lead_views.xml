@@ -54,9 +54,9 @@
                       <field name="contact_no"/>
                       <field name="message"/>
                     </group>  
-                    <group>                      
-                      <field name="location"/>
-                   </group>
+                    <!-- <group>                      
+                      <field name="address"/>
+                   </group> -->
                 </group>
                 
             </sheet>
@@ -76,7 +76,7 @@
                       <field name="email"/>
                       <field name="course"/>
                       <field name="contact_no"/>
-                      <field name="location"/>                      
+                      <!-- <field name="address"/>   -->                    
                       <field name="message"/>
                       
         </tree>

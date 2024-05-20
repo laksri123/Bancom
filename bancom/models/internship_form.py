@@ -20,7 +20,7 @@ class Internship(models.Model):
 
       full_name = fields.Char(string="Full Name")
       college_name= fields.Char(string="College Name")
-      location= fields.Char(string="Location")
+      address= fields.Char(string="address")
       course= fields.Char(string="Course")
       email= fields.Char(string="Email Id")
       contact_no=fields.Char(string="Contact No")

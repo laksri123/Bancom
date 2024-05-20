@@ -65,7 +65,7 @@ class InternshipForm(http.Controller):
         contact_no = kwargs.get('contact_no')
         email_id = kwargs.get('email_id')
         course = kwargs.get('course')
-        location = kwargs.get('location')
+        # address = kwargs.get('address')
         message = kwargs.get('message')
         
         inter = intern_ob.sudo().create({
@@ -74,7 +74,7 @@ class InternshipForm(http.Controller):
             'contact_no': contact_no,
             'email': email_id, 
             'course': course,
-            'location': location,
+            # 'address': address,
             'message': message,
         })  
         
@@ -89,7 +89,6 @@ class InternshipForm(http.Controller):
                 <li><b style="color:black">Phone:</b> {contact_no}</li>
                 <li><b style="color:black">Email: {email_id}</b></li>
                 <li><b style="color:black">Course:</b> {course}</li>
-                <li><b style="color:black">Location:</b> {location}</li>
                 <li><b style="color:black">Message:</b> {message}</li>
             </ul>
             

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <odoo>
+        <data>
+            <template id="student_registration_website_form" name="Contact Us">
+                <t t-call="website.layout">
+                    <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
+                    <t t-set="contactus_form_values" t-value="{
+                        'email_to': res_company.email,
+                        'name': request.params.get('name', ''),
+                        'phone': request.params.get('phone', ''),
+                        'email_from': request.params.get('email_from', ''),
+                        'company': request.params.get('company', ''),
+                        'subject': request.params.get('subject', ''),
+                    }"/>
+                    <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+                    <div id="wrap" class="oe_structure oe_empty">
+                        <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="1">
+                            <!-- <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_banner_default_image'); background-position: 50% 0;"/>
+                            <div class="o_we_bg_filter bg-black-50"/> -->
+                            <div class="container">
+                                <h1>Registration Form</h1>
+                            </div>
+                        </section>
+                        <section class="s_text_block pt40 pb40 o_colored_level " data-snippet="s_text_block">
+                            <div class="container s_allow_columns">
+                                <div class="row">
+                                    <div class="col-lg-8 mt-4 mt-lg-0">
+                                        <h1>#BANCOM - Registration Form Batch - 2024</h1>
+                                        <!-- <p>
+                                         We are excited to announce that our new batch for Salesforce training program will be starting soon.<br/>
+                                         We are thrilled to have you join us and embark on this journey of #salesforce learning and professional development with Salesforce Experts at #BANCOM.
+                                        </p> -->
+                                        <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+                                            <div class="container">
+                                                <form id="student_registration_form" action="/form/registration-form" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-pre-fill="true">
+                                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="first_name">
+                                                                    <span class="s_website_form_label_content">First Name</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="first_name" required="1"  id="first_name"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="last_name">
+                                                                    <span class="s_website_form_label_content">Last Name</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="last_name" required="1"  id="last_name"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="father">
+                                                                    <span class="s_website_form_label_content">Father Name Mr.</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="father" required="1"  id="father"/>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="mother">
+                                                                    <span class="s_website_form_label_content">Mother Name Mrs.</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="mother" required="1"  id="mother"/>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="obij2aulqyapoi">
+                                                                    <span class="s_website_form_label_content">Gender</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <div>
+                                                                        <input type="checkbox" id="male" name="gender" value="male"/>
+                                                                        <label class="fw-normal" for="male">Male</label>
+                                                                    </div>
+                                                                    <div>
+                                                                        <input type="checkbox" id="female" name="gender" value="female"/>
+                                                                        <label class="fw-normal" for="female">Female</label>
+                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="course_name">
+                                                                    <span class="s_website_form_label_content">Course Name</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input class="form-control s_website_form_input" type="text" name="course_name" required="1"  id="course_name"/>
+                                                                </div>
+                                                            </div>
+                                                        </div> 
+
+                                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact2">
+                                                                    <span class="s_website_form_label_content">Phone Number</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="">
+                                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="permanent_address">
+                                                                    <span class="s_website_form_label_content">Permanent Address</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="textarea" name="permanent_address" required="1" data-fill-with="permanent_address" id="permanent_address"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="current_address">
+                                                                    <span class="s_website_form_label_content">Current Address</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="textarea" name="current_address" required="1" data-fill-with="current_address" id="current_address"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="city">
+                                                                    <span class="s_website_form_label_content">City</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="city" required="1" data-fill-with="city" id="city"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="state">
+                                                                    <span class="s_website_form_label_content">State</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="city" required="1" data-fill-with="state" id="state"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="district">
+                                                                    <span class="s_website_form_label_content">District</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="district" required="1" data-fill-with="district" id="district"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="aadhar">
+                                                                    <span class="s_website_form_label_content">Aadhar Card Number</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="aadhar" required="1" data-fill-with="aadhar" id="aadhar"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
+                                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="experience">
+                                                                    <span class="s_website_form_label_content">Experience in Years (if any):</span>
+                                                                    <span class="s_website_form_mark"> *</span>
+                                                                </label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <input class="form-control s_website_form_input" type="text" name="experience" required="1" data-fill-with="experience" id="experience"/>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                                                                            
+                                                        <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                            <div style="width: 200px;" class="s_website_form_label"/>
+                                                            <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send">Submit</a>
+                                                            <span id="s_website_form_result"></span>
+                                                        </div>                                                                                                                                                                                                                                                                                 
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </template>
+        </data>
+    </odoo>
