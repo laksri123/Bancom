@@ -32,6 +32,21 @@
         </field>
     </record>
 
+
+
+
+    <!-- Genrating Sequence No for intership records -->
+        <record id="int_seq" model="ir.sequence">
+        <field name="name">Student Internship</field>
+        <field name="code">student.internship</field>
+        <field name="prefix">INTERNSHIP/</field>
+        <field name="padding">3</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+
+
+
     <!-- Internship Form -->
 
     <record id="intern_enroll_form" model="ir.ui.view">
@@ -41,6 +56,19 @@
         <form string="Internship Student Enroll">
             <!-- <h2>Internship Inquiry</h2> -->
             <sheet>
+
+            <div class="oe_button_box" name="button_box" >    
+                <button class="oe_stat_button" type="object" name="action_view_payments"
+                    icon="fa-credit-card" >
+                    <field string="Payments" name="payments_count" widget="statinfo" />
+                </button>
+            </div>    
+
+            <div class="oe_title">
+               <h1>
+                  <field name="name" readonly="1" force_save="1"/>
+               </h1>
+            </div>
                 <group>
                    <group>
                       <field name="full_name"/>
@@ -70,7 +98,8 @@
         <field name="model">student.internship</field>
         <field name="priority" eval="1"/>
         <field name="arch" type="xml">
-        <tree string="Intership Form">
+        <tree string="Intership Tree">
+                      <field name="name"/>
                       <field name="full_name"/>
                       <field name="college_name"/>
                       <field name="email"/>
@@ -105,5 +134,106 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
     parent="bancom_menu"
     />
- 
+
+
+<!-- Registration Start Form -->
+
+    <record id="registration_form" model="ir.ui.view">
+        <field name="name">Registration Form</field>
+        <field name="model">student.registration</field>
+        <field name="arch" type="xml">            
+        <form string="Registration Form">
+            <sheet>
+                <group>
+                   <group>
+                      <field name="first_name"/>
+                      <field name="last_name"/>
+                    </group>
+
+                    <group>
+                      <field name="father_name"/>
+                      <field name="mother_name"/>
+                    </group>
+
+                    <group>
+                      <field name="gender"/>
+                      <field name="course_name"/>
+                    </group>
+
+                    <group>
+                      <field name="phone_no"/>
+                      <field name="permanent_address"/>
+                    </group>
+
+                    <group>
+                      <field name="current_address"/>
+                      <field name="city"/>
+                    </group>
+
+                    <group>
+                      <field name="state"/>
+                      <field name="district"/>
+                    </group>
+
+                    <group>
+                      <field name="aadhar"/>
+                      <field name="experience"/>
+                    </group>
+
+                </group>
+                
+            </sheet>
+
+        </form>
+        </field>
+    </record>
+
+    <record id="registration_tree" model="ir.ui.view">
+        <field name="name">Registration Tree</field>
+        <field name="model">student.registration</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+        <tree string="Registration Form">
+                <field name="first_name"/>
+                <field name="last_name"/>
+                <field name="father_name"/>
+                <field name="mother_name"/>
+                <!-- <field name="gender"/>
+                <field name="course_name"/> -->
+                      
+        </tree>
+
+    </field>
+    </record>
+
+    <!-- inheriting product template -->
+    <record id="product_template_form_inherit" model="ir.ui.view">
+        <field name="name">product.template.inherit.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="training_product"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Registration action -->
+
+    <record id="registration_action" model="ir.actions.act_window">
+        <field name="name">Registration Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">student.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+    id="registration_menu"
+    action="registration_action"
+    name="Registration"
+    parent="crm.crm_menu_root" 
+    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
+    />
+
+
 </odoo>

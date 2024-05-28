@@ -61,24 +61,24 @@
 
                                                         <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                                                             <div class="row s_col_no_resize s_col_no_bgcolor">
-                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="father">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="father_name">
                                                                     <span class="s_website_form_label_content">Father Name Mr.</span>
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input class="form-control s_website_form_input" type="text" name="father" required="1"  id="father"/>
+                                                                    <input class="form-control s_website_form_input" type="text" name="father_name" required="1"  id="father_name"/>
                                                                 </div>
                                                             </div>
                                                         </div> 
 
                                                         <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                                                             <div class="row s_col_no_resize s_col_no_bgcolor">
-                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="mother">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="mother_name">
                                                                     <span class="s_website_form_label_content">Mother Name Mrs.</span>
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input class="form-control s_website_form_input" type="text" name="mother" required="1"  id="mother"/>
+                                                                    <input class="form-control s_website_form_input" type="text" name="mother_name" required="1"  id="mother_name"/>
                                                                 </div>
                                                             </div>
                                                         </div> 
@@ -89,7 +89,7 @@
                                                                     <span class="s_website_form_label_content">Gender</span>
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
-                                                                <div class="">
+                                                                <div class="gender">
                                                                     <div>
                                                                         <input type="checkbox" id="male" name="gender" value="male"/>
                                                                         <label class="fw-normal" for="male">Male</label>
@@ -117,12 +117,12 @@
 
                                                         <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
                                                             <div class="row s_col_no_resize s_col_no_bgcolor">
-                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="contact2">
+                                                                <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="phone_no">
                                                                     <span class="s_website_form_label_content">Phone Number</span>
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" />
+                                                                    <input id="phone_no" type="tel" class="form-control s_website_form_input" name="phone_no" />
                                                                 </div>
                                                             </div>
                                                         </div>

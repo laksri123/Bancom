@@ -141,7 +141,7 @@ class RegistrationForm(http.Controller):
             }
             mail_id = request.env['mail.mail'].sudo().create(email_dict)
             mail_id.sudo().send()
-            # print("response******", json.dumps({'id': res}))
+            
             return json.dumps({'id': res})                
                    
             

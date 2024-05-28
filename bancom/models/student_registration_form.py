@@ -23,24 +23,26 @@ class Registration(models.Model):
 
       student_qualification_ids= fields.One2many('student.qualification', 'qualification_details_id')
 
-      full_name = fields.Char(string="Full Name")
+      first_name = fields.Char(string="First Name")
       last_name = fields.Char(string="Last Name")
 
       father_name = fields.Char(string="Father Name")
       mother_name = fields.Char(string="Mother Name")
-      already_diploma = fields.Selection([('male', 'male'),
+      gender = fields.Selection([('male', 'male'),
                                         ('female', 'female')],
                                         help="Gender"
                                              "male" "female")
-      dob= fields.Char(string="Course Name")
+      # dob= fields.Char(string="Course Name")
       course_name= fields.Char(string="Course Name")
-      contact_no=fields.Char(string="Contact No")
+      phone_no=fields.Char(string="Contact No")
       permanent_address =fields.Text(string="Permanent Address")
       current_address =fields.Text(string="Permanent Address")
-      city= fields.Char(string="city")
-      state= fields.Char(string="state")
-      district= fields.Char(string="district")
-      aadhar_card= fields.Char(string="Aadhar Card No")
+      city= fields.Char(string="City")
+      state= fields.Char(string="State")
+      district= fields.Char(string="District")
+      aadhar= fields.Char(string="Aadhar Card No")
+      experience= fields.Char(string="Experience")
+      
 
 class Qualification(models.Model):
     _name= "student.qualification"

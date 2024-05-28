@@ -22,7 +22,6 @@ from odoo.tools.misc import hmac, consteq
 class RegistrationForm(http.Controller):
     @http.route('/registration-form', auth='public', type='http', website=True)
     def customer_reg(self):
-        # print("=======********Hello*****========")
         return http.request.render('bancom.student_registration_website_form')
 
     @http.route('/form/registration-form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
@@ -60,7 +59,8 @@ class RegistrationForm(http.Controller):
         
         res = json.dumps(kwargs)
         intern_ob = request.env['student.registration']
-        full_name = kwargs.get('full_name')
+        first_name = kwargs.get('first_name')
+        last_name = kwargs.get('last_name')
         college_name = kwargs.get('college_name')
         contact_no = kwargs.get('contact_no')
         email_id = kwargs.get('email_id')
@@ -69,7 +69,7 @@ class RegistrationForm(http.Controller):
         message = kwargs.get('message')
         
         inter = intern_ob.sudo().create({
-            'full_name': full_name,
+            'first_name': first_name,
             'college_name': college_name,
             'contact_no': contact_no,
             'email': email_id, 
@@ -81,7 +81,7 @@ class RegistrationForm(http.Controller):
         body = f"""
             <html>
             <body>
-            <p style="color:black">Dear {full_name},</p>
+            <p style="color:black">Dear {first_name},</p>
             
             <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
             
