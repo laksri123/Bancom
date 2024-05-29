@@ -62,7 +62,6 @@ class InternshipForm(http.Controller):
                 'contact_no': contact_no,
                 'email': email_id, 
                 'course': course,
-                # 'address': address,
                 'message': message,
                 'partner_id':partner.id,
             })  
@@ -72,6 +71,7 @@ class InternshipForm(http.Controller):
                 'partner_id': partner.id,
                 'order_line': [(0, 0, {
                     'product_id': fee_product.id,
+                    'name': fee_product.name,
                     'product_uom_qty': 1,
                     'price_unit': fee_product.standard_price,
                 })]
@@ -106,7 +106,6 @@ class InternshipForm(http.Controller):
             #returning payment page url for redirection
             preview_action = invoice.preview_invoice()
             preview_url = preview_action.get('url')
-
             return json.dumps({'id':res,'redirect_url': preview_url})
 
     @http.route('/mail/action/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)    

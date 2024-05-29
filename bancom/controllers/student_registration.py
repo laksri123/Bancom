@@ -26,17 +26,9 @@ class RegistrationForm(http.Controller):
 
     @http.route('/form/registration-form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def student_registration_website_form(self, model_name, **kwargs):
-        # Partial CSRF check, only performed when session is authenticated, as there
-        # is no real risk for unauthenticated sessions here. It's a common case for
-        # embedded forms now: SameSite policy rejects the cookies, so the session
-        # is lost, and the CSRF check fails, breaking the post for no good reason.
-
-         # self._handle_internship_form(model_name, **kwargs)
-
         csrf_token = request.params.pop('csrf_token', None)
         if request.session.uid and not request.validate_csrf(csrf_token):
             raise BadRequest('Session expired (invalid CSRF token)')
-
         try:
             # The except clause below should not let what has been done inside
             # here be committed. It should not either roll back everything in
@@ -47,7 +39,7 @@ class RegistrationForm(http.Controller):
                     # request.params was modified, update kwargs to reflect the changes
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
-                    return self._handle_registration_form(model_name, **kwargs)
+                    return self._handle_student_registration_form(model_name, **kwargs)
             error = _("Suspicious activity detected by Google reCaptcha.")
         except (ValidationError, UserError) as e:
             error = e.args[0]
@@ -55,58 +47,80 @@ class RegistrationForm(http.Controller):
             'error': error,
         })
 
-    def _handle_registration_form(self,model_name,**kwargs):
-        
-        res = json.dumps(kwargs)
-        intern_ob = request.env['student.registration']
+    def _handle_student_registration_form(self,model_name,**kwargs):
+        response = json.dumps(kwargs)
+        registration_ob = request.env['student.registration']
         first_name = kwargs.get('first_name')
         last_name = kwargs.get('last_name')
+        father_name = kwargs.get('father_name')
+        mother_name = kwargs.get('mother_name')
+        gender = kwargs.get('gender')
+        dob = kwargs.get('dob')
+        course_name = kwargs.get('course')
+        phone_no = kwargs.get('phone_no')        
+        permanent_address = kwargs.get('permanent_address')
+        current_address = kwargs.get('current_address')
+        city = kwargs.get('city')
+        state = kwargs.get('state')
+        district = kwargs.get('district')
+        aadhar = kwargs.get('aadhar')
+        experience = kwargs.get('experience')
         college_name = kwargs.get('college_name')
-        contact_no = kwargs.get('contact_no')
-        email_id = kwargs.get('email_id')
-        course = kwargs.get('course')
-        # address = kwargs.get('address')
-        message = kwargs.get('message')
-        
-        inter = intern_ob.sudo().create({
+        subject = kwargs.get('subject')
+        yop = kwargs.get('yop')
+        percentage = kwargs.get('experience')
+        registration = registration_ob.sudo().create({
             'first_name': first_name,
-            'college_name': college_name,
-            'contact_no': contact_no,
-            'email': email_id, 
-            'course': course,
-            # 'address': address,
-            'message': message,
-        })  
-        
-        body = f"""
-            <html>
-            <body>
-            <p style="color:black">Dear {first_name},</p>
-            
-            <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
-            
-            <ul style="list-style: none; padding: 0; margin: 0; color:black">
-                <li><b style="color:black">Phone:</b> {contact_no}</li>
-                <li><b style="color:black">Email: {email_id}</b></li>
-                <li><b style="color:black">Course:</b> {course}</li>
-                <li><b style="color:black">Message:</b> {message}</li>
-            </ul>
-            
-            <p style="color:black">We will review your application and get back to you shortly. If you have any questions or need further assistance, please feel free to contact us.</p>
-            
-            <p style="color:black">Best regards,<br>
-            Bancom</p>
-            </body>
-            </html>
-            """
-        email_dict = {
-                    'subject': 'Bancom Course Enrollment',
-                    'body_html': body,
-                    'email_to': email_id,
-                    'email_cc': 'manishagehlot@cloudsciencelabs.com',
-                    'auto_delete': False,
-                    'email_from': 'upskills@bancom.io',
-            }
-        mail_id = request.env['mail.mail'].sudo().create(email_dict)
-        mail_id.sudo().send()
-        return json.dumps({'id': res})
+            'last_name': last_name,
+            'father_name': father_name,
+            'mother_name': mother_name,
+            'gender': gender, 
+            'dob': dob,
+            'course_name': course_name,
+            'phone_no': phone_no,
+            'permanent_address': permanent_address,
+            'current_address': current_address,
+            'city': city,
+            'state': state,
+            'district': district,
+            'aadhar': aadhar,
+            'experience': experience,
+        })        
+        # body = f"""
+        #     <html>
+        #     <body>
+        #     <p style="color:black">Dear {first_name},</p>
+        #     <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
+        #     <ul style="list-style: none; padding: 0; margin: 0; color:black">
+        #         <li><b style="color:black">Last Name:</b> {last_name}</li>
+        #         <li><b style="color:black">Father Name: {father_name}</b></li>
+        #         <li><b style="color:black">Mother Name:</b> {mother_name}</li>
+        #         <li><b style="color:black">Gender:</b> {gender}</li>
+        #         <li><b style="color:black">Date Of Birth:</b> {dob}</li>
+        #         <li><b style="color:black">Course Name: {course_name}</b></li>
+        #         <li><b style="color:black">Phone No:</b> {phone_no}</li>
+        #         <li><b style="color:black">Permanent Address:</b> {permanent_address}</li>
+        #         <li><b style="color:black">Current Address:</b> {current_address}</li>
+        #         <li><b style="color:black">City: {city}</b></li>
+        #         <li><b style="color:black">State:</b> {state}</li>
+        #         <li><b style="color:black">District:</b> {district}</li>
+        #         <li><b style="color:black">Aadhar:</b> {aadhar}</li>
+        #         <li><b style="color:black">Experience: {experience}</b></li>
+        #     </ul>            
+        #     <p style="color:black">We will review your application and get back to you shortly. If you have any questions or need further assistance, please feel free to contact us.</p>
+        #     <p style="color:black">Best regards,<br>
+        #     Bancom</p>
+        #     </body>
+        #     </html>
+        #     """
+        # email_dict = {
+        #             'subject': 'Bancom Registration Detail',
+        #             'body_html': body,
+        #             'email_to':  'amit@cloudsciencelabs.com',
+        #             'email_cc': 'manishagehlot@cloudsciencelabs.com',
+        #             'auto_delete': False,
+        #             'email_from': 'upskills@bancom.io',
+        #     }
+        # mail_id = request.env['mail.mail'].sudo().create(email_dict)
+        # mail_id.sudo().send()
+        return json.dumps({'id': response})
