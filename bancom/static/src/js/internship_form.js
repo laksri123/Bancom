@@ -17,7 +17,6 @@
                 contentType: false,
                 success: function(result) {
                     const response = JSON.parse(result)
-                    console.log(response, "======response")
                     const url = response.redirect_url
                     if(url){
                         window.location = url;
@@ -28,3 +27,8 @@
     } else {
         // console.error("Form or submit button element not found.");
     }
+
+
+
+
+    

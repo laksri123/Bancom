@@ -26,6 +26,10 @@ class RegistrationForm(http.Controller):
 
     @http.route('/form/registration-form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def student_registration_website_form(self, model_name, **kwargs):
+        # Partial CSRF check, only performed when session is authenticated, as there
+        # is no real risk for unauthenticated sessions here. It's a common case for
+        # embedded forms now: SameSite policy rejects the cookies, so the session
+        # is lost, and the CSRF check fails, breaking the post for no good reason.
         csrf_token = request.params.pop('csrf_token', None)
         if request.session.uid and not request.validate_csrf(csrf_token):
             raise BadRequest('Session expired (invalid CSRF token)')
@@ -47,7 +51,7 @@ class RegistrationForm(http.Controller):
             'error': error,
         })
 
-    def _handle_student_registration_form(self,model_name,**kwargs):
+    def _handle_student_registration_form(self,model_name,**kwargs):       
         response = json.dumps(kwargs)
         registration_ob = request.env['student.registration']
         first_name = kwargs.get('first_name')
@@ -69,6 +73,7 @@ class RegistrationForm(http.Controller):
         subject = kwargs.get('subject')
         yop = kwargs.get('yop')
         percentage = kwargs.get('experience')
+        # upload_img = kwargs.get('candidate_image')
         registration = registration_ob.sudo().create({
             'first_name': first_name,
             'last_name': last_name,
@@ -85,29 +90,41 @@ class RegistrationForm(http.Controller):
             'district': district,
             'aadhar': aadhar,
             'experience': experience,
-        })        
+            # 'upload_img':upload_img,
+            'college_name':college_name,
+            'subject':subject,
+            'yop':yop,
+            'percentage':percentage,
+        })          
         # body = f"""
         #     <html>
         #     <body>
         #     <p style="color:black">Dear {first_name},</p>
+            
         #     <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
+            
         #     <ul style="list-style: none; padding: 0; margin: 0; color:black">
         #         <li><b style="color:black">Last Name:</b> {last_name}</li>
         #         <li><b style="color:black">Father Name: {father_name}</b></li>
         #         <li><b style="color:black">Mother Name:</b> {mother_name}</li>
         #         <li><b style="color:black">Gender:</b> {gender}</li>
+
         #         <li><b style="color:black">Date Of Birth:</b> {dob}</li>
         #         <li><b style="color:black">Course Name: {course_name}</b></li>
         #         <li><b style="color:black">Phone No:</b> {phone_no}</li>
         #         <li><b style="color:black">Permanent Address:</b> {permanent_address}</li>
+
         #         <li><b style="color:black">Current Address:</b> {current_address}</li>
         #         <li><b style="color:black">City: {city}</b></li>
         #         <li><b style="color:black">State:</b> {state}</li>
         #         <li><b style="color:black">District:</b> {district}</li>
+
         #         <li><b style="color:black">Aadhar:</b> {aadhar}</li>
         #         <li><b style="color:black">Experience: {experience}</b></li>
-        #     </ul>            
+        #     </ul>
+            
         #     <p style="color:black">We will review your application and get back to you shortly. If you have any questions or need further assistance, please feel free to contact us.</p>
+            
         #     <p style="color:black">Best regards,<br>
         #     Bancom</p>
         #     </body>

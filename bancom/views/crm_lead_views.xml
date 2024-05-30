@@ -44,6 +44,15 @@
         <field name="company_id" eval="False"/>
     </record>
 
+        <!-- Genrating Sequence No for registration records -->
+        <record id="reg_seq" model="ir.sequence">
+        <field name="name">Student Registration Details</field>
+        <field name="code">student.registration</field>
+        <field name="prefix">REGISTRATION/</field>
+        <field name="padding">3</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
 
 
 
@@ -114,7 +123,7 @@
     </record>
     <!-- internship action -->
     <record id="internship_action" model="ir.actions.act_window">
-        <field name="name">Internship Details</field>
+        <field name="name">Internship Enrollment</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">student.internship</field>
         <field name="view_mode">tree,form</field>
@@ -128,12 +137,6 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
     />
 
-    <menuitem
-    id="bancom_intern"
-    name="Intern"
-    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
-    parent="bancom_menu"
-    />
 
 
 <!-- Registration Start Form -->
@@ -144,8 +147,23 @@
         <field name="arch" type="xml">            
         <form string="Registration Form">
             <sheet>
+
+                <div class="oe_title">
+                   <h1>
+                      <field name="name" readonly="1" force_save="1"/>
+                   </h1>
+                </div>
+
+                <div class="oe_title">
+                     <field name="upload_img" widget="image"/>
+                </div>
+
+                
+
                 <group>
+
                    <group>
+                   
                       <field name="first_name"/>
                       <field name="last_name"/>
                     </group>
@@ -164,6 +182,16 @@
                       <field name="phone_no"/>
                       <field name="permanent_address"/>
                     </group>
+
+                    <group>
+                      <field name="college_name"/>
+                      <field name="subject"/>
+                      <field name="yop"/>
+                      <field name="percentage"/>
+
+                      
+                    </group>
+
 
                     <group>
                       <field name="current_address"/>
@@ -194,6 +222,7 @@
         <field name="priority" eval="1"/>
         <field name="arch" type="xml">
         <tree string="Registration Form">
+                <field name="name"/>
                 <field name="first_name"/>
                 <field name="last_name"/>
                 <field name="father_name"/>
@@ -230,8 +259,18 @@
     <menuitem
     id="registration_menu"
     action="registration_action"
-    name="Registration"
-    parent="crm.crm_menu_root" 
+    name="Student Registration"
+    parent="bancom_menu" 
+    sequence="2"
+    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
+    />
+
+        <menuitem
+    id="enroll_menu"
+    action="internship_action"
+    name="Internship Enrollment"
+    parent="bancom_menu" 
+    sequence="1"
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
     />
 

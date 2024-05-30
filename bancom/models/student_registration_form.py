@@ -16,13 +16,15 @@ import string
 from odoo.exceptions import UserError
 
 class Registration(models.Model):
-
 	   
 
       _name ="student.registration"
 
       student_qualification_ids= fields.One2many('student.qualification', 'qualification_details_id')
 
+      name = fields.Char(string="Name")
+
+      upload_img = fields.Binary(string="Upload Image")
       first_name = fields.Char(string="First Name")
       last_name = fields.Char(string="Last Name")
 
@@ -32,16 +34,27 @@ class Registration(models.Model):
                                         ('female', 'female')],
                                         help="Gender"
                                              "male" "female")
-      # dob= fields.Char(string="Course Name")
+      dob= fields.Date(string="Date Of Birth")
       course_name= fields.Char(string="Course Name")
       phone_no=fields.Char(string="Contact No")
       permanent_address =fields.Text(string="Permanent Address")
-      current_address =fields.Text(string="Permanent Address")
+      current_address =fields.Text(string="Current Address")
       city= fields.Char(string="City")
       state= fields.Char(string="State")
       district= fields.Char(string="District")
       aadhar= fields.Char(string="Aadhar Card No")
-      experience= fields.Char(string="Experience")
+      experience= fields.Char(string="Experience in Years (if any):")
+      college_name= fields.Char(string="Collage Name")
+      subject = fields.Char(string="Subject")
+      yop = fields.Char(string="Year of Passing")
+      percentage= fields.Float(string="Percentage")
+
+
+      @api.model
+      def create(self, vals):
+        seq = self.env["ir.sequence"].next_by_code("student.registration")
+        vals["name"] = seq
+        return super().create(vals)
       
 
 class Qualification(models.Model):
@@ -49,8 +62,9 @@ class Qualification(models.Model):
 
     qualification_details_id = fields.Many2one('student.registration')
 
-    college_name= fields.Char(string="School Name")
+    college_name= fields.Char(string="Collage Name")
     subject = fields.Char(string="Subject")
     yop = fields.Char(string="Year of Passing")
     percentage= fields.Float(string="Percentage")
-    experience= fields.Char(string="Experience in Years")  
+    
+    # experience= fields.Char(string="Experience in Years(if any):")

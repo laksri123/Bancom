@@ -106,6 +106,7 @@ class InternshipForm(http.Controller):
             #returning payment page url for redirection
             preview_action = invoice.preview_invoice()
             preview_url = preview_action.get('url')
+
             return json.dumps({'id':res,'redirect_url': preview_url})
 
     @http.route('/mail/action/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)    

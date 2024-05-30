@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+       <template id="custom_s_website_contactus_form" inherit_id="website.contactus" name="Custom Form">
+            <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']/div[position() = 4]" position="replace">
+                <div class="mb-0 py-2 col-12 d-none" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="company">
+                            <span class="s_website_form_label_content">Company</span>
+                            <span class="s_website_form_mark"> *</span>
+                        </label>
+                        <div class="">
+                            <input id="company" type="text" required="false" class="form-control" name="company" />
+                        </div>
+                    </div>
+                </div>   
+            </xpath>     
+       </template>
+    </data>
+</odoo>
+
+
+<!-- <?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data> -->
        <!-- <template id="registration_website_form" inherit_id="website.layout" name="Registratiomn Form">
             <xpath expr="//div[@id='top_menu_container']" position="inside">
                 <section class="s_text_block o_colored_level" data-snippet="s_text_block" data-name="Text" style="background-image: none; margin-left:1rem;">
@@ -10,6 +32,5 @@
                 </section>
             </xpath>  
        </template> -->
-    </data>
-</odoo>
-
+    <!-- </data>
+</odoo> -->
