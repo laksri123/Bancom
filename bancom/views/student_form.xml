@@ -308,7 +308,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="d-flex align-items-center">
-                                                                    <input class="form-control s_website_form_input" type="text" name="experience" required="1" data-fill-with="experience" id="experience"/>
+                                                                    <input class="form-control s_website_form_input" type="Number" name="experience" required="1" data-fill-with="experience" id="experience"/>
                                                                 </div>
                                                             </div>
                                                         </div>
