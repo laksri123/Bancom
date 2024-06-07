@@ -1,5 +1,67 @@
-.s_allow_columns {
-    /*background-color: red !important;*/
+/* Descktop footer logo style start  */
+
+.container .row .o_grid_item_image img{
+       width: 75% !important;
+   }
+
+
+/* Descktop footer logo style end */
+
+@media (max-width: 768px) {
+    /* Your responsive styles go here */
+   .oe_img_bg {
+    /background-image: none !important;/
     }
 
+   .s_allow_columns h2{
+       line-height: 45px !important;
+       margin-bottom: 20px !important;
+    margin-top: 20px !important;
+   }
 
+  .bg-white-85 .card-body{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+   }
+
+   .container .col-lg-4{
+           margin: 25px 0px !important;
+   }
+
+   .container .row .o_grid_item_image img{
+       width: 50% !important;
+   }
+
+   .col-lg-8 h2 span{
+       font-size: 40px !important;
+   }
+
+   .col-lg-8 h2{
+       line-height: 45px !important;
+   }
+
+   .s_title .s_allow_columns p {line-height: 45px !important;}
+
+}
+
+@media (min-width: 768px) {
+    /* Your responsive styles go here */
+
+   .oe_img_bg {
+    background-position: 76.0686% 50% !important;
+    }
+   /.o_default_snippet_text strong span {font-size: 50px !important;}/
+   .s_text_image .o_default_snippet_text strong span {font-size: 50px !important;}
+   .s_text_image .o_default_snippet_text .text-800 {font-size: 19px !important;}
+   .s_text_image .o_default_snippet_text .text-800 strong span{font-size: 19px !important;}
+   }
+   .bg-white-85 .card-body{
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-direction: column !important;
+   }
+   
+}
