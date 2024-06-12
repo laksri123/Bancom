@@ -18,6 +18,8 @@ from odoo.tools import plaintext2html
 from odoo.addons.base.models.ir_qweb_fields import nl2br
 from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
+from odoo import fields, models
+from werkzeug import urls
 
 class InternshipForm(http.Controller):
     @http.route('/internship/enroll', auth='public', type='http', website=True)
@@ -104,10 +106,34 @@ class InternshipForm(http.Controller):
             sale_order.write({'invoice_ids': [(4, invoice.id)]})
 
             #returning payment page url for redirection
-            preview_action = invoice.preview_invoice()
-            preview_url = preview_action.get('url')
+            # preview_action = invoice.preview_invoice()
+            # preview_url = preview_action.get('url')
 
-            return json.dumps({'id':res,'redirect_url': preview_url})
+            existing_link_wizard = request.env['payment.link.wizard'].search([
+                ('res_model', '=', 'account.move'),
+                ('res_id', '=', invoice.id)
+            ], limit=1)
+    
+            if existing_link_wizard:
+                payment_link = existing_link_wizard.link
+            else:
+                # Generate a new payment link
+                payment_link_wizard = request.env['payment.link.wizard'].create({
+                    'res_model': 'account.move',
+                    'res_id': invoice.id,
+                    'description': invoice.name,
+                    'amount': invoice.amount_total,
+                    'payment_provider_selection': 'all',
+                    'partner_id': invoice.partner_id.id,
+                    'currency_id': invoice.currency_id.id,
+                })
+
+            # Compute the payment link
+            payment_link_wizard._compute_link()
+
+            # Retrieve the generated payment link
+            payment_link = payment_link_wizard.link
+            return json.dumps({'id':res,'redirect_url': payment_link})
 
     @http.route('/mail/action/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)    
     def _handle_mail_action(self,**kwargs): 
