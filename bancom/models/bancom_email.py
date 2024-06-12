@@ -9,6 +9,8 @@
 from odoo import models, fields, api
 from datetime import datetime
 from odoo.exceptions import ValidationError, UserError
+from werkzeug import urls
+from odoo.addons.payment import utils as payment_utils
 
     
 class CrmEmail(models.Model):
@@ -36,3 +38,28 @@ class CrmEmail(models.Model):
                                              "within in 15 days"
                                              "within in 30 days"
                                              "within in 2 months")
+
+
+class PaymentLinkWizard(models.TransientModel):
+    _inherit = 'payment.link.wizard'
+    _description = "Generate Payment Link"
+
+    @api.depends(
+        'description', 'amount', 'currency_id', 'partner_id', 'company_id',
+        'payment_provider_selection',
+    )
+    def _compute_link(self):
+        for payment_link in self:
+            related_document = self.env[payment_link.res_model].browse(payment_link.res_id)
+            base_url = related_document.get_base_url()  # Don't generate links for the wrong website
+            url = 'https://www.bancom.io'
+            url_params = {
+                'reference': payment_link.description,
+                'amount': self.amount,
+                'access_token': self._get_access_token(),
+                **self._get_additional_link_values(),
+            }
+            if payment_link.payment_provider_selection != 'all':
+                url_params['provider_id'] = str(payment_link.payment_provider_selection)
+            # payment_link.link = f'{base_url}/payment/pay?{urls.url_encode(url_params)}'
+            payment_link.link = f'{url}/payment/pay?{urls.url_encode(url_params)}'
