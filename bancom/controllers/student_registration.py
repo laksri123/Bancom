@@ -20,7 +20,7 @@ from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
 
 class RegistrationForm(http.Controller):
-    @http.route('/registration-form', auth='public', type='http', website=True)
+    @http.route('/registration-form', auth='user', type='http', website=True)
     def customer_reg(self):
         return http.request.render('bancom.student_registration_website_form')
 
