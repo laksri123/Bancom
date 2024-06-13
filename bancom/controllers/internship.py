@@ -81,7 +81,6 @@ class InternshipForm(http.Controller):
 
             # confirming sale order
             sale_order.action_confirm()
-        
             # creating invoice 
             invoice_lines = []
             for sale_order_line in sale_order.order_line:
@@ -109,7 +108,7 @@ class InternshipForm(http.Controller):
             # preview_action = invoice.preview_invoice()
             # preview_url = preview_action.get('url')
 
-            existing_link_wizard = request.env['payment.link.wizard'].search([
+            existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                 ('res_model', '=', 'account.move'),
                 ('res_id', '=', invoice.id)
             ], limit=1)
@@ -118,7 +117,7 @@ class InternshipForm(http.Controller):
                 payment_link = existing_link_wizard.link
             else:
                 # Generate a new payment link
-                payment_link_wizard = request.env['payment.link.wizard'].create({
+                payment_link_wizard = request.env['payment.link.wizard'].sudo().create({
                     'res_model': 'account.move',
                     'res_id': invoice.id,
                     'description': invoice.name,
@@ -127,10 +126,8 @@ class InternshipForm(http.Controller):
                     'partner_id': invoice.partner_id.id,
                     'currency_id': invoice.currency_id.id,
                 })
-
             # Compute the payment link
             payment_link_wizard._compute_link()
-
             # Retrieve the generated payment link
             payment_link = payment_link_wizard.link
             return json.dumps({'id':res,'redirect_url': payment_link})
@@ -150,10 +147,8 @@ class InternshipForm(http.Controller):
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
-        
         if existing_user: 
            return json.dumps({'error': "User Already exists"})
-
         else:   
             body = f"""
                 <html>
@@ -168,9 +163,7 @@ class InternshipForm(http.Controller):
                     <li><b style="color:black">Course:</b> {course}</li>
                     <li><b style="color:black">Message:</b> {message}</li>
                 </ul>
-                
                 <p style="color:black">We will review your application and get back to you shortly. If you have any questions or need further assistance, please feel free to contact us.</p>
-                
                 <p style="color:black">Best regards,<br>
                 Bancom</p>
                 </body>
@@ -186,8 +179,4 @@ class InternshipForm(http.Controller):
                 }
             mail_id = request.env['mail.mail'].sudo().create(email_dict)
             mail_id.sudo().send()
-
-
             return json.dumps({'id':res})
-
-
