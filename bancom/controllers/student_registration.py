@@ -98,7 +98,7 @@ class RegistrationForm(http.Controller):
             'percentage':percentage,
         })
 
-                body = f"""
+        body = f"""
 
                 <html>
                 <field name="body_html" type="html">
