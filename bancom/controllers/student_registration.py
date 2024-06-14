@@ -96,47 +96,205 @@ class RegistrationForm(http.Controller):
             'subject':subject,
             'yop':yop,
             'percentage':percentage,
-        })        
-        # body = f"""
-        #     <html>
-        #     <body>
-        #     <p style="color:black">Dear {first_name},</p>
-        #     <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
-        #     <ul style="list-style: none; padding: 0; margin: 0; color:black">
-        #         <li><b style="color:black">Last Name:</b> {last_name}</li>
-        #         <li><b style="color:black">Father Name: {father_name}</b></li>
-        #         <li><b style="color:black">Mother Name:</b> {mother_name}</li>
-        #         <li><b style="color:black">Gender:</b> {gender}</li>
+        })
 
-        #         <li><b style="color:black">Date Of Birth:</b> {dob}</li>
-        #         <li><b style="color:black">Course Name: {course_name}</b></li>
-        #         <li><b style="color:black">Phone No:</b> {phone_no}</li>
-        #         <li><b style="color:black">Permanent Address:</b> {permanent_address}</li>
+                body = f"""
 
-        #         <li><b style="color:black">Current Address:</b> {current_address}</li>
-        #         <li><b style="color:black">City: {city}</b></li>
-        #         <li><b style="color:black">State:</b> {state}</li>
-        #         <li><b style="color:black">District:</b> {district}</li>
+                <html>
+                <field name="body_html" type="html">
+        <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+        <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+        <tbody>
+            <!-- HEADER -->
+            <tr>
+                <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="middle">
+                        <span style="font-size: 12px;">BANCOM</span><br/>
+                        <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                        <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-        #         <li><b style="color:black">Aadhar:</b> {aadhar}</li>
-        #         <li><b style="color:black">Experience: {experience}</b></li>
-        #     </ul>
-            
-        #     <p style="color:black">We will review your application and get back to you shortly. If you have any questions or need further assistance, please feel free to contact us.</p>
-            
-        #     <p style="color:black">Best regards,<br>
-        #     Bancom</p>
-        #     </body>
-        #     </html>
-        #     """
-        # email_dict = {
-        #             'subject': 'Bancom Registration Detail',
-        #             'body_html': body,
-        #             'email_to':  'amit@cloudsciencelabs.com',
-        #             'email_cc': 'manishagehlot@cloudsciencelabs.com',
-        #             'auto_delete': False,
-        #             'email_from': 'upskills@bancom.io',
-        #     }
-        # mail_id = request.env['mail.mail'].sudo().create(email_dict)
-        # mail_id.sudo().send()
+                        <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Registration Details</span>
+                    </td><td valign="middle" align="right">
+                        <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                    </td></tr>
+                    <tr><td colspan="2" style="text-align:center;">
+                      <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+        <!-- CONTENT -->
+        <tr>
+            <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="top" style="font-size: 13px;">
+                        <div>
+
+                            Dear {first_name + " " + last_name},<br/> <br/>
+
+                            Thank you for trusting us with your learning journey!<br><br>
+
+                            We are pleased to onboard you to a bright and rewarding career journey with us.<br><br>
+
+                            Whether you are joining us for Internship Program or the Salesforce Training, We cant wait to see the positive impact you will make at BANCOM.<br><br>
+
+                            Congratulations and Welcome to BANCOM family!<br><br>
+
+                            <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                        </div>
+                    </td></tr>
+                    <tr><td style="text-align:center;">
+                      <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+        <!-- FOOTER -->
+        <tr>
+            <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="middle" align="left">
+                        <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                    </td></tr>
+                    <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                        <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                        <t t-if="object.user_id.company_id.email">
+                            | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                        </t>
+                        <t t-if="object.user_id.company_id.website">
+                            | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                        </t>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+    </table>
+    </td></tr>
+    <!-- POWERED BY -->
+    <tr><td align="center" style="min-width: 590px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+          <tr><td style="text-align: center; font-size: 13px;">
+            Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+          </td></tr>
+        </table>
+    </td></tr>
+    </table>
+                </field>
+                </html>
+                """
+        email_dict = {
+                    'subject': 'Welcome to BANCOM! Your Next Step Begins Now',
+                    'body_html': body,
+                    'email_to':  request.env.user.login,
+                    'auto_delete': False,
+                    'email_from': 'upskills@bancom.io',
+            }
+        user_mail_id = request.env['mail.mail'].sudo().create(email_dict)
+        user_mail_id.sudo().send()
+        body1 = f"""
+
+                <html>
+                <field name="body_html" type="html">
+        <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+        <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+        <tbody>
+            <!-- HEADER -->
+            <tr>
+                <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="middle">
+                        <span style="font-size: 12px;">BANCOM</span><br/>
+                        <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                        <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+
+                        <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Registration Details</span>
+                    </td><td valign="middle" align="right">
+                        <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                    </td></tr>
+                    <tr><td colspan="2" style="text-align:center;">
+                      <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+        <!-- CONTENT -->
+        <tr>
+            <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="top" style="font-size: 13px;">
+                        <div>
+
+                            Dear Admin,<br/> <br/>
+
+                            Following are the details received from the candidate via Registraion Form<br><br>
+
+                            First Name: {first_name} <br>
+                            Last Name: {last_name} <br>
+                            Gender: {gender} <br>
+                            DOB: {dob}<br>
+                            Course Name: {course_name}<br>
+                            Phone no: {phone_no}<br>
+                            Current Address: {current_address}<br>
+                            City: {city}<br>
+                            Experience: {experience} <br>                          
+                            College Name:{college_name} <br>                          
+                            Year Of Passing:{yop}<br>
+                            Percentage:{percentage}  <br>                    
+                           
+                            <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                        </div>
+                    </td></tr>
+                    <tr><td style="text-align:center;">
+                      <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+        <!-- FOOTER -->
+        <tr>
+            <td align="center" style="min-width: 590px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr><td valign="middle" align="left">
+                        <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                    </td></tr>
+                    <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                        <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                        <t t-if="object.user_id.company_id.email">
+                            | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                        </t>
+                        <t t-if="object.user_id.company_id.website">
+                            | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                        </t>
+                    </td></tr>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+    </table>
+    </td></tr>
+    <!-- POWERED BY -->
+    <tr><td align="center" style="min-width: 590px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+          <tr><td style="text-align: center; font-size: 13px;">
+            Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+          </td></tr>
+        </table>
+    </td></tr>
+    </table>
+                </field>
+                </html>
+                """
+
+        email_admin = {
+                    'subject': 'Welcome to BANCOM! Your Next Step Begins Now',
+                    'body_html': body1,
+                    'email_to': 'upskills@bancom.io',
+                    'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                    'auto_delete': False,
+                    'email_from': 'upskills@bancom.io',
+            }
+        mail_id = request.env['mail.mail'].sudo().create(email_admin)
+        mail_id.sudo().send()
         return json.dumps({'id': response})
