@@ -28,14 +28,32 @@
                                         <h1 style="color:#082a02;">Enroll Now for the BANCOM Internship Program!</h1>
                                         <p>
                                          Join our dynamic team to learn, practice, and grow your dream career. Fill out the form below to take the first step towards an exciting and rewarding career.<br/>
-                                        
+                                         Thank you for submitting your details. We will review your application and get back to you shortly.
                                         </p>
                                         <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+
+                                        <!-- terms and condition modal -->
+                                                <!-- <div id="termsModal" class="modal "> 
+                                                    <div class="modal-content">
+                                                        <h4>Terms and Conditions</h4>
+                                                        <p>Insert your terms and conditions content here.</p>
+                                                        <div>
+                                                            <button >Accept</button>
+                                                            <button id="rejectTermsBtn">Reject</button>
+                                                        </div>
+                                                    </div>
+                                                </div>    -->
+
+ 
+
                                             <div class="container">
                                                 <form id="intern_contactus_form" action="/mail/action/student_internship" method="post" enctype="multipart/form-data" class="o_mark_required"  data-mark="*" data-model_name="mail.mail"
                                                  data-pre-fill="true"
                                                  >
 
+                                                <!-- <form id="intern_contactus_form" data-mark="*" data-model_name="mail.mail"
+                                                 data-pre-fill="true"
+                                                 > -->
                                                     <div class="s_website_form_rows row s_col_no_bgcolor">
                                                         <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                                                             <div class="row s_col_no_resize s_col_no_bgcolor">
@@ -60,6 +78,8 @@
                                                             </div>
                                                         </div>
 
+                                                        
+
                                                         <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                                                             <div class="row s_col_no_resize s_col_no_bgcolor">
                                                                 <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="course">
@@ -68,7 +88,7 @@
                                                                 </label>
                                                                 <div class="">
                                                                     
-                                                                    <select class="form-control s_website_form_input" name="course" required="1" id="course">
+                                                                    <select class="form-control s_website_form_input" name="course"  required="1" id="course">
                                                                       <option value="">Select Your Course</option>
                                                                       <option value="Business Analyst Internship">Business Analyst Internship</option>
                                                                       <option value="Quality Assurance Internship">Quality Assurance Internship</option>
@@ -126,6 +146,74 @@
                                                     </div>
                                                 </form>
                                             </div>
+
+                                                    <div class="modal fade" id="termsModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                      <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                          <div class="modal-header">
+                                                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Terms and Condition</h1>
+                                                            <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                                                          </div>
+                                                          <div class="modal-body">
+                <div id="course_ba" style="display: none;">
+                    <p>Content for Business Analyst Course.</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div> -->
+
+                </div>
+                <!-- Content for course B -->
+                <div id="course_qa" style="display: none;">
+                    <p>Content for Quality Assurance Course..</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div>                     -->
+                </div>
+
+                <div id="course_dm" style="display: none;">
+                    <p>Content for Digital Marketing Course..</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div>                     -->
+                </div>
+
+                <div id="course_hm" style="display: none;">
+                    <p>Content for Human Resources Course..</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div>                    -->
+                </div>
+
+                <div id="course_bm" style="display: none;">
+                    <p>Content for Business Management Course..</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div>                      -->
+                </div>
+                
+                <div id="course_it" style="display: none;">
+                    <p>Content for Information Technology Course..</p>
+                <!-- <div class="text-center">
+                    <a href="bancom/static/src/pdf/test.pdf" class="btn btn-primary" >Download PDF</a>
+                </div>                      -->
+                </div>
+
+                <!-- Default content if no course is selected -->
+                <div id="defaultContent" style="display: none;">
+                    <p>Course is not selected.</p>
+                </div>
+
+                                                          </div>
+                                                          <div class="modal-footer">
+                                                            <button type="button" id='acceptTermsBtn' class="btn btn-primary" data-bs-dismiss="modal" >Accept</button>
+                                                            <button type="button" id='rejectTermsBtn' class="btn btn-secondary"  >Reject</button>
+                
+                                                          </div>
+                                                         
+                                                           
+                                                        </div>
+                                                      </div>
+                                                    </div>  
                                         </section>
                                     </div>
                                                 

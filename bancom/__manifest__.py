@@ -28,13 +28,15 @@
         'views/candidate_registration_form.xml',
         'views/intership_form.xml',
         'views/student_form.xml',
+        'views/terms_and_cond.xml',
 
     ],
 
     'assets': {
         'web.assets_frontend': [
             'bancom/static/src/scss/custom_responsive.css',      
-            'bancom/static/src/js/internship_form.js',       
+            'bancom/static/src/js/internship_form.js',   
+            'bancom/static/src/js/terms_and_cond.js',     
             
         ],
         

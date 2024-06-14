@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="terms_and_condition" name="Terms and Condition">
+            <t t-call="website.layout">
+                <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
+                <t t-set="contactus_form_values" t-value="{
+                        'email_to': res_company.email,
+                        'name': request.params.get('name', ''),
+                        'phone': request.params.get('phone', ''),
+                        'email_from': request.params.get('email_from', ''),
+                        'company': request.params.get('company', ''),
+                        'subject': request.params.get('subject', ''),
+                    }"/>
+                <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+                <div id="wrap" class="oe_structure oe_empty">
+                    <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="1">
+                        <!-- <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_banner_default_image'); background-position: 50% 0;"/>
+                            <div class="o_we_bg_filter bg-black-50"/> -->
+                        <div class="container">
+                            <h1>Terms and Condition</h1>
+                        </div>
+                    </section> 
+                    <section>
+
+                        <div class="row w-100 d-flex justify-content-center m-4">
+
+                            <div class="col-8 border p-4">
+                                <div data-bs-spy="scroll" data-bs-smooth-scroll="true" class="scrollspy-example-2 text-center" tabindex="0">
+                                    <div >
+                                        <h4 class="mb-4">Terms and Condition</h4>
+                                        <p>Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium doloremque 
+                                        laudantium, totam rem aperiam eaque ipsa, quae ab illo inventore veritatis et quasi architecto
+                                        beatae vitae dicta sunt, explicabo. Nemo enim ipsam voluptatem, quia voluptas sit, aspernatur aut
+                                        odit aut fugit, sed quia consequuntur magni dolores eos, qui ratione voluptatem sequi nesciunt, neque 
+                                        porro quisquam est, qui dolorem ipsum, quia dolor sit amet consectetur adipisci[ng] velit, sed quia non 
+                                        numquam [do] eius modi tempora inci[di]dunt, ut labore et dolore magnam aliquam quaerat voluptatem. Ut
+                                        enim ad minima veniam, quis nostrum[d] exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid
+                                        ex ea commodi consequatur? [D]Quis autem vel eum i[r]ure reprehenderit, qui in ea voluptate velit esse, 
+                                        quam nihil molestiae consequatur, vel illum, qui dolorem eum fugiat, quo voluptas nulla pariatur?
+                                        [33] At vero eos et accusamus et iusto odio dignissimos ducimus, qui blanditiis praesentium voluptatum
+                                        deleniti atque corrupti, quos dolores et quas molestias excepturi sint, obcaecati cupiditate non provident,
+                                        similique sunt in culpa, qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quide
+                                        reru[d]um facilis est e[r]t expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio, cumque
+                                        nihil impedit, quo minus id, quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor 
+                                        repellend[a]us. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet, ut
+                                        et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus,
+                                        ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+                                    </div>
+                                    <!-- <form action="/internship/form/student_internship" method="post" enctype="multipart/form-data" class="o_mark_required"  data-mark="*" data-model_name="mail.mail"> -->
+
+                                        <!-- <t t-foreach="kwargs.items()" t-as="item">
+                                            <input type="hidden" t-att-name="item[0]" t-att-value="item[1]"/>
+                                        </t> -->
+
+                                        <button type="button"  id="accept_btn" class="btn btn-primary btn-lg" >Accept</button>
+                                        <button type="button" class="btn btn-secondary btn-lg text-white">Reject</button>
+                                    <!-- </form> -->
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </section> 
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>            

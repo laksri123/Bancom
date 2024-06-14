@@ -20,7 +20,7 @@ from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
 
 class RegistrationForm(http.Controller):
-    @http.route('/registration-form', auth='user', type='http', website=True)
+    @http.route('/registration-form', auth='public', type='http', website=True)
     def customer_reg(self):
         return http.request.render('bancom.student_registration_website_form')
 
@@ -30,9 +30,12 @@ class RegistrationForm(http.Controller):
         # is no real risk for unauthenticated sessions here. It's a common case for
         # embedded forms now: SameSite policy rejects the cookies, so the session
         # is lost, and the CSRF check fails, breaking the post for no good reason.
+        # self._handle_internship_form(model_name, **kwargs)
+
         csrf_token = request.params.pop('csrf_token', None)
         if request.session.uid and not request.validate_csrf(csrf_token):
             raise BadRequest('Session expired (invalid CSRF token)')
+
         try:
             # The except clause below should not let what has been done inside
             # here be committed. It should not either roll back everything in
@@ -51,7 +54,7 @@ class RegistrationForm(http.Controller):
             'error': error,
         })
 
-    def _handle_student_registration_form(self,model_name,**kwargs):       
+    def _handle_student_registration_form(self,model_name,**kwargs):
         response = json.dumps(kwargs)
         registration_ob = request.env['student.registration']
         first_name = kwargs.get('first_name')
@@ -73,7 +76,6 @@ class RegistrationForm(http.Controller):
         subject = kwargs.get('subject')
         yop = kwargs.get('yop')
         percentage = kwargs.get('experience')
-        # upload_img = kwargs.get('candidate_image')
         registration = registration_ob.sudo().create({
             'first_name': first_name,
             'last_name': last_name,
@@ -90,19 +92,16 @@ class RegistrationForm(http.Controller):
             'district': district,
             'aadhar': aadhar,
             'experience': experience,
-            # 'upload_img':upload_img,
             'college_name':college_name,
             'subject':subject,
             'yop':yop,
             'percentage':percentage,
-        })          
+        })        
         # body = f"""
         #     <html>
         #     <body>
         #     <p style="color:black">Dear {first_name},</p>
-            
         #     <p style="color:black">Thank you for registering with us. We have received your application successfully. Below are the details you provided:</p>
-            
         #     <ul style="list-style: none; padding: 0; margin: 0; color:black">
         #         <li><b style="color:black">Last Name:</b> {last_name}</li>
         #         <li><b style="color:black">Father Name: {father_name}</b></li>

@@ -16,8 +16,6 @@ import string
 from odoo.exceptions import UserError
 
 class Registration(models.Model):
-	   
-
       _name ="student.registration"
 
       student_qualification_ids= fields.One2many('student.qualification', 'qualification_details_id')
@@ -49,7 +47,6 @@ class Registration(models.Model):
       yop = fields.Char(string="Year of Passing")
       percentage= fields.Float(string="Percentage")
 
-
       @api.model
       def create(self, vals):
         seq = self.env["ir.sequence"].next_by_code("student.registration")
@@ -61,7 +58,6 @@ class Qualification(models.Model):
     _name= "student.qualification"
 
     qualification_details_id = fields.Many2one('student.registration')
-
     college_name= fields.Char(string="Collage Name")
     subject = fields.Char(string="Subject")
     yop = fields.Char(string="Year of Passing")
