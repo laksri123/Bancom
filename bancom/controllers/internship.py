@@ -53,6 +53,7 @@ class InternshipForm(http.Controller):
             'name': full_name,
             'email':email_id,
             'company_id': False,
+            'phone' :contact_no,
             })
 
             #creating internship record 
