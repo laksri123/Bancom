@@ -38,6 +38,7 @@ class InternshipForm(http.Controller):
         college_name = kwargs.get('college_name')
         contact_no = kwargs.get('contact_no')
         email_id = kwargs.get('email_id')
+        email_id = kwargs.get('email_id').lower() if kwargs.get('email_id') else None
         course = kwargs.get('course')
         message = kwargs.get('message')
         fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
@@ -46,7 +47,9 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
         
         if existing_user: 
-           return json.dumps({'error': "User Already exists"})
+           print("existing_user",existing_user) 
+           return json.dumps({'error': "User Already exists","duplicate_user":True})
+
         else:
             # creating partner record
             partner = partner_obj.sudo().create({
@@ -126,6 +129,7 @@ class InternshipForm(http.Controller):
                     'partner_id': invoice.partner_id.id,
                     'currency_id': invoice.currency_id.id,
                 })
+
 
             body = f"""
                 <html>
@@ -330,9 +334,3 @@ class InternshipForm(http.Controller):
     def _handle_mail_action(self,**kwargs): 
         res = json.dumps(kwargs)
         return json.dumps({'id':res})
-
-        
-
-
-
-

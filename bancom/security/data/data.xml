@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ir_attachment_sample" model="ir.attachment">
+            <field name="name">Bancom.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Bancom.pdf"/>  
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+    </data>
+</odoo>
