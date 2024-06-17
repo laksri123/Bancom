@@ -21,6 +21,7 @@
     'depends': ['base', 'crm'],
     'data': [
         'security/ir.model.access.csv',
+        'data/sequence.xml',
         'views/crm_lead_views.xml',   
         # 'views/website_form.xml',  
         'views/registration_button.xml', 

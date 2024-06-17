@@ -19,12 +19,26 @@ from odoo.tools import plaintext2html
 from odoo.addons.base.models.ir_qweb_fields import nl2br
 from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
+from werkzeug.utils import redirect
 
 class TermsAndCondition(http.Controller):
 
-    @http.route(['/terms/condition/<string:model_name>'], auth='public', type='http', website=True, csrf=False)
-    def terms_and_condition(self, model_name, **kwargs):
-        # Pass kwargs to the template rendering context
-        return   http.request.render('bancom.terms_and_condition', {
-            'kwargs': kwargs
-        })
+
+    @http.route(['/download/terms/condition/<string:model_name>'], auth='public', type='http', website=True, csrf=False)
+    def download_sample_attachment(self):
+        print("pdf controller called")
+        """
+        This Method relocates download sample file.
+        :return: This Method return file download file.
+        @author: Vijay Dubey (08/04/2024)
+        """
+        attachment = request.env['ir.attachment'].sudo().search([('name', '=', 'Bancom.pdf'),
+                                                                 ('res_model', '=', 'crm.lead')])
+
+        if attachment:
+            url = '/web/content/%s?download=true' % (attachment.id)
+            return redirect(url)
+        else:
+            print(f"Attachment not found for model: {formatted_model_name}")
+            return request.not_found()  
+     

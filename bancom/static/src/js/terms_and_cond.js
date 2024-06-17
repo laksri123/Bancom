@@ -6,6 +6,9 @@ const rejectTermsBtn = document.getElementById('rejectTermsBtn');
 let globalFormData = null;  // Variable to store form data
 const courseSelect = document.getElementById('course');
 const course_field = document.getElementById('new_course_name')
+const pdf_button = document.querySelectorAll('.pdf_btn')
+error_duplicate_user_modal = document.getElementById('error_modal');
+
 
 
 
@@ -48,26 +51,25 @@ if (internshipForm && formSubmitBtn) {
     }
 
 
-        // Show terms and conditions modal
-        formSubmitBtn.addEventListener('click', function(event) {
-            
+    // Show terms and conditions modal
+    formSubmitBtn.addEventListener('click', function(event) {            
             event.preventDefault();
         if (validateForm()) {    
             globalFormData = new FormData(internshipForm);
-            console.log("Form Data Entries:");
-            for (const pair of globalFormData.entries()) {
-                console.log(pair[0] + ': ' + pair[1]);
-            }
-            // Show terms and conditions modal
             $('#termsModal').modal('show');
+            // console.log("Form Data Entries:");
+            // for (const pair of globalFormData.entries()) {
+            //     console.log(pair[0] + ': ' + pair[1]);
+            // }
+            // Show terms and conditions modal
         }
         });
 
-    courseSelect.addEventListener('mousedown', function(e) {
-            e.preventDefault();
-            this.blur();
-            return false;
-        });    
+    // courseSelect.addEventListener('mousedown', function(e) {
+    //         e.preventDefault();
+    //         this.blur();
+    //         return false;
+    // });    
     
 
     acceptTermsBtn.addEventListener('click', function(event) {
@@ -89,12 +91,51 @@ if (internshipForm && formSubmitBtn) {
         // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
         // window.location = "/contactus-thank-you"
-        console.log("hello")
+        //console.log("hello")
         // Optionally handle rejection scenario, e.g., inform user or prevent submission
     });
 
-            // Handle course selection change
-    // courseSelect.addEventListener('change', function() {
+    pdf_button.forEach(item => {
+        item.addEventListener('click', function(event) {
+            console.log("pdf_button called");
+            event.preventDefault();       
+            downloadPdf();
+        });
+    });
+    
+    function downloadPdf() {
+        const model_name = 'crm_lead';
+        const url = `/download/terms/condition/${model_name}`;
+
+        fetch(url, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.blob();
+            }
+           console.log("response",response)
+            throw new Error('Network response was not ok.');
+        })
+        .then(blob => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'Bancom.pdf';  // You can dynamically set this if needed
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+        })
+        .catch(error => {
+            console.error('There was a problem with the fetch operation:', error);
+        });
+    }
+
+    // Handle course selection change
     setTimeout(function() {
         const selectedCourse = courseSelect.value;
         console.log("selectedCourse",selectedCourse)
@@ -192,11 +233,10 @@ function validateForm() {
 }
 
 function submitForm(formData) {
-    // Log form data entries for debugging before submitting
-    console.log("Submitting Form Data:");
-    for (const pair of formData.entries()) {
-        console.log(pair[0] + ': ' + pair[1]);
-    }
+    // console.log("Submitting Form Data:");
+    // for (const pair of formData.entries()) {
+    //     console.log(pair[0] + ': ' + pair[1]);
+    // }
     const model_name = 'student_internship';
     const payment_page_url = '/internship/form/' + model_name;
     $.ajax({
@@ -208,9 +248,13 @@ function submitForm(formData) {
         success: function(result) {
             const response = JSON.parse(result);
             const url = response.redirect_url;
-            console.log("respnse",response)
+            console.log("response",response)
             if (url) {
                 window.location = url;
+            }
+            else if(response.duplicate_user == true){
+                console.log("duplicate user found")
+                $('#error_modal').modal('show');
             }
         },
         error: function(xhr, status, error) {
