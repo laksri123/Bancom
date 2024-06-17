@@ -132,10 +132,10 @@ class CandidateRegistrationForm(http.Controller):
             </html>
             """
             email_dict = {
-                    'subject': 'Bancom Inquiry',
+                    'subject': 'Bancom Training Inquiry',
                     'body_html': body,
                     'email_to': email_from,
-                    'email_cc': 'csl@yopmail.com',
+                    'email_cc': 'amit@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'csl@yopmail.com',
             }
