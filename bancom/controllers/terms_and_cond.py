@@ -36,7 +36,9 @@ class TermsAndCondition(http.Controller):
                                                                  ('res_model', '=', 'crm.lead')])
 
         if attachment:
-            url = '/web/content/%s?download=true' % (attachment.id)
+            #url = '/web/content/%s?download=true' % (attachment.id)
+            url = 'https://%s/web/content/%s?download=true' % (request.httprequest.host, attachment.id)
+
             return redirect(url)
         else:
             print(f"Attachment not found for model: {formatted_model_name}")

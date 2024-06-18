@@ -52,7 +52,7 @@ class PaymentLinkWizard(models.TransientModel):
         for payment_link in self:
             related_document = self.env[payment_link.res_model].browse(payment_link.res_id)
             base_url = related_document.get_base_url()  # Don't generate links for the wrong website
-            url = 'https://www.bancom.io'
+            url = 'https://bancom.io'
             url_params = {
                 'reference': payment_link.description,
                 'amount': self.amount,
