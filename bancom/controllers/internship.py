@@ -137,197 +137,197 @@ class InternshipForm(http.Controller):
                 })
 
 
-            # body = f"""
-            #     <html>
-            #     <field name="body_html" type="html">
-            #         <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
-            #         <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
-            #         <tbody>
-            #             <!-- HEADER -->
-            #             <tr>
-            #                 <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="middle">
-            #                         <span style="font-size: 12px;">BANCOM</span><br/>
-            #                         <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-            #                         <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+            body = f"""
+                <html>
+                <field name="body_html" type="html">
+                    <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                    <tbody>
+                        <!-- HEADER -->
+                        <tr>
+                            <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle">
+                                    <span style="font-size: 12px;">BANCOM</span><br/>
+                                    <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-            #                         <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
-            #                     </td><td valign="middle" align="right">
-            #                         <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
-            #                     </td></tr>
-            #                     <tr><td colspan="2" style="text-align:center;">
-            #                       <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #         <!-- CONTENT -->
-            #         <tr>
-            #             <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="top" style="font-size: 13px;">
-            #                         <div>
+                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
+                                </td><td valign="middle" align="right">
+                                    <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                </td></tr>
+                                <tr><td colspan="2" style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- CONTENT -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="top" style="font-size: 13px;">
+                                    <div>
 
-            #                             Dear {full_name},<br/> <br/>
+                                        Dear {full_name},<br/> <br/>
 
-            #                             Thank you for interest in Bancom Salesforce Training Program. We have received your details, our team will review your suitability for the program and will get back to you shortly.<br><br>
+                                        Thank you for interest in Bancom Internship Training Program. We have received your details, our team will review your suitability for the program and will get back to you shortly.<br><br>
 
-            #                             Meanwhile, get a sneak peek of our office culture and hear from past students on Youtube:  https://www.youtube.com/@bancomio<br><br>
+                                        Meanwhile, get a sneak peek of our office culture and hear from past students on Youtube:  https://www.youtube.com/@bancomio<br><br>
 
-            #                             Have questions about BANCOM courses and how they work? Visit our website to learn more: www.bancom.io and keep your queries for us.<br><br>
+                                        Have questions about BANCOM courses and how they work? Visit our website to learn more: www.bancom.io and keep your queries for us.<br><br>
 
-            #                             <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
-            #                         </div>
-            #                     </td></tr>
-            #                     <tr><td style="text-align:center;">
-            #                       <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #         <!-- FOOTER -->
-            #         <tr>
-            #             <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="middle" align="left">
-            #                         <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
-            #                     </td></tr>
-            #                     <tr><td valign="middle" align="left" style="opacity: 0.7;">
-            #                         <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
-            #                         <t t-if="object.user_id.company_id.email">
-            #                             | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
-            #                         </t>
-            #                         <t t-if="object.user_id.company_id.website">
-            #                             | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
-            #                         </t>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #     </tbody>
-            #     </table>
-            #     </td></tr>
-            #     <!-- POWERED BY -->
-            #     <tr><td align="center" style="min-width: 590px;">
-            #         <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
-            #           <tr><td style="text-align: center; font-size: 13px;">
-            #             Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
-            #           </td></tr>
-            #         </table>
-            #     </td></tr>
-            #     </table>
-            #     </field>
-            #     </html>
-            # """
+                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                                    </div>
+                                </td></tr>
+                                <tr><td style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- FOOTER -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle" align="left">
+                                    <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                </td></tr>
+                                <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                    <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                    <t t-if="object.user_id.company_id.email">
+                                        | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                    </t>
+                                    <t t-if="object.user_id.company_id.website">
+                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                                    </t>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+                </table>
+                </td></tr>
+                <!-- POWERED BY -->
+                <tr><td align="center" style="min-width: 590px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                      <tr><td style="text-align: center; font-size: 13px;">
+                        Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                      </td></tr>
+                    </table>
+                </td></tr>
+                </table>
+                </field>
+                </html>
+            """
 
-            # email_dict = {
-            #             'subject': 'Internship Enrollment Request',
-            #             'body_html': body,
-            #             'email_to': email_id,
-            #             'email_cc': 'manishagehlot@cloudsciencelabs.com',
-            #             'auto_delete': False,
-            #             'email_from': 'upskills@bancom.io',
-            #     }
-            # mail_id = request.env['mail.mail'].sudo().create(email_dict)
-            # mail_id.sudo().send()
+            email_dict = {
+                        'subject': 'Internship Enrollment Request',
+                        'body_html': body,
+                        'email_to': email_id,
+                        'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                }
+            mail_id = request.env['mail.mail'].sudo().create(email_dict)
+            mail_id.sudo().send()
 
-            # body1 = f"""
-            #     <html>
-            #     <field name="body_html" type="html">
-            #         <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
-            #         <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
-            #         <tbody>
-            #             <!-- HEADER -->
-            #             <tr>
-            #                 <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="middle">
-            #                         <span style="font-size: 12px;">BANCOM</span><br/>
-            #                         <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-            #                         <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+            body1 = f"""
+                <html>
+                <field name="body_html" type="html">
+                    <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                    <tbody>
+                        <!-- HEADER -->
+                        <tr>
+                            <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle">
+                                    <span style="font-size: 12px;">BANCOM</span><br/>
+                                    <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-            #                         <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Internship Details Received</span>
-            #                     </td><td valign="middle" align="right">
-            #                         <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
-            #                     </td></tr>
-            #                     <tr><td colspan="2" style="text-align:center;">
-            #                       <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #         <!-- CONTENT -->
-            #         <tr>
-            #             <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="top" style="font-size: 13px;">
-            #                         <div>
+                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Internship Details Received</span>
+                                </td><td valign="middle" align="right">
+                                    <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                </td></tr>
+                                <tr><td colspan="2" style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- CONTENT -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="top" style="font-size: 13px;">
+                                    <div>
 
-            #                             Dear Admin,<br/> <br/>
+                                        Dear Admin,<br/> <br/>
 
-            #                             Here are the enrollment details of the candidate for Internship:<br><br>
+                                        Here are the enrollment details of the candidate for Internship:<br><br>
 
-            #                             Candidate Name: {full_name}<br>
-            #                             College Name: {college_name}<br>
-            #                             Course: {course}<br>
-            #                             Email:  {email_id}<br>
-            #                             Contact Number: {contact_no}<br>
+                                        Candidate Name: {full_name}<br>
+                                        College Name: {college_name}<br>
+                                        Course: {course}<br>
+                                        Email:  {email_id}<br>
+                                        Contact Number: {contact_no}<br>
 
-            #                             <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
-            #                         </div>
-            #                     </td></tr>
-            #                     <tr><td style="text-align:center;">
-            #                       <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #         <!-- FOOTER -->
-            #         <tr>
-            #             <td align="center" style="min-width: 590px;">
-            #                 <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
-            #                     <tr><td valign="middle" align="left">
-            #                         <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
-            #                     </td></tr>
-            #                     <tr><td valign="middle" align="left" style="opacity: 0.7;">
-            #                         <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
-            #                         <t t-if="object.user_id.company_id.email">
-            #                             | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
-            #                         </t>
-            #                         <t t-if="object.user_id.company_id.website">
-            #                             | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
-            #                         </t>
-            #                     </td></tr>
-            #                 </table>
-            #             </td>
-            #         </tr>
-            #     </tbody>
-            #     </table>
-            #     </td></tr>
-            #     <!-- POWERED BY -->
-            #     <tr><td align="center" style="min-width: 590px;">
-            #         <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
-            #           <tr><td style="text-align: center; font-size: 13px;">
-            #             Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
-            #           </td></tr>
-            #         </table>
-            #     </td></tr>
-            #     </table>
-            #     </field>
-            #     </html>
-            # """
+                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                                    </div>
+                                </td></tr>
+                                <tr><td style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- FOOTER -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle" align="left">
+                                    <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                </td></tr>
+                                <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                    <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                    <t t-if="object.user_id.company_id.email">
+                                        | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                    </t>
+                                    <t t-if="object.user_id.company_id.website">
+                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                                    </t>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+                </table>
+                </td></tr>
+                <!-- POWERED BY -->
+                <tr><td align="center" style="min-width: 590px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                      <tr><td style="text-align: center; font-size: 13px;">
+                        Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                      </td></tr>
+                    </table>
+                </td></tr>
+                </table>
+                </field>
+                </html>
+            """
 
-            # admin_email_dict = {
-            #             'subject': 'Internship Enrollment Request',
-            #             'body_html': body1,
-            #             'email_to': 'upskills@bancom.io',
-            #             'email_cc': 'manishagehlot@cloudsciencelabs.com',
-            #             'auto_delete': False,
-            #             'email_from': 'upskills@bancom.io',
-            #     }
-            # admin_mail_id = request.env['mail.mail'].sudo().create(admin_email_dict)
-            # admin_mail_id.sudo().send()
+            admin_email_dict = {
+                        'subject': 'Internship Enrollment Request',
+                        'body_html': body1,
+                        'email_to': 'upskills@bancom.io',
+                        'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                }
+            admin_mail_id = request.env['mail.mail'].sudo().create(admin_email_dict)
+            admin_mail_id.sudo().send()
 
             # Compute the payment link
             payment_link_wizard._compute_link()
