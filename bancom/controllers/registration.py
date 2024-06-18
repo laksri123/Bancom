@@ -123,7 +123,7 @@ class RegistrationForm(http.Controller):
                                             <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                             <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Training Inquiry Details</span>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Training Enquiry Details</span>
                                         </td><td valign="middle" align="right">
                                             <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                         </td></tr>
@@ -192,7 +192,7 @@ class RegistrationForm(http.Controller):
                 </html>
                 """
             email_dict = {
-                    'subject': 'Bancom Training Inquiry',
+                    'subject': 'Bancom Training Enquiry',
                     'body_html': body,
                     'email_to': email_from,
                     'email_cc': 'manishagehlot@cloudsciencelabs.com',
@@ -217,7 +217,7 @@ class RegistrationForm(http.Controller):
                                             <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                             <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Bancom Training Inquiry..</span>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Bancom Training Enquiry..</span>
                                         </td><td valign="middle" align="right">
                                             <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                         </td></tr>
@@ -294,7 +294,7 @@ class RegistrationForm(http.Controller):
                 </html>
                 """
             admin_email_dict = {
-                    'subject': 'Bancom Training Inquiry',
+                    'subject': 'Bancom Training Enquiry',
                     'body_html': body1,
                     'email_to': 'upskills@bancom.io',
                     'email_cc': 'manishagehlot@cloudsciencelabs.com',
