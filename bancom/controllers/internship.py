@@ -32,6 +32,12 @@ class InternshipForm(http.Controller):
 
 
     def _handle_internship_form(self,**kwargs):
+        # Set CORS headers
+        response = http.Response()
+        response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+
         res = json.dumps(kwargs)
         intern_ob = request.env['student.internship']
         full_name = kwargs.get('full_name')
