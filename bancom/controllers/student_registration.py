@@ -190,6 +190,7 @@ class RegistrationForm(http.Controller):
                     'email_to':  request.env.user.login,
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
+                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
             }
         user_mail_id = request.env['mail.mail'].sudo().create(email_dict)
         user_mail_id.sudo().send()
@@ -291,7 +292,7 @@ class RegistrationForm(http.Controller):
                     'subject': 'Welcome to BANCOM! Your Next Step Begins Now',
                     'body_html': body1,
                     'email_to': 'upskills@bancom.io',
-                    'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }

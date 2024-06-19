@@ -259,7 +259,7 @@ class InternshipForm(http.Controller):
                         'subject': 'Internship Enrollment Request',
                         'body_html': body,
                         'email_to': email_id,
-                        'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                        'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                         'auto_delete': False,
                         'email_from': 'upskills@bancom.io',
                 }
@@ -356,7 +356,7 @@ class InternshipForm(http.Controller):
                         'subject': 'Internship Enrollment Request',
                         'body_html': body1,
                         'email_to': 'upskills@bancom.io',
-                        'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                        'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                         'auto_delete': False,
                         'email_from': 'upskills@bancom.io',
                 }

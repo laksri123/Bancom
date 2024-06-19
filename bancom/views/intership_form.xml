@@ -74,8 +74,6 @@
                                                         </div>
                                                     </div>
 
-
-
                                                     <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
                                                         <div class="row s_col_no_resize s_col_no_bgcolor">
                                                             <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="course">
@@ -83,7 +81,6 @@
                                                                 <span class="s_website_form_mark"> *</span>
                                                             </label>
                                                             <div class="">
-
                                                                 <select class="form-control s_website_form_input" name="course" required="1" id="course">
                                                                     <option value="">Select Your Course</option>
                                                                     <option value="Business Analyst Internship">Business Analyst Internship</option>
@@ -93,7 +90,6 @@
                                                                     <option value="Business Management">Business Management</option>
                                                                     <option value="IT Internship">IT Internship</option>
                                                                 </select>
-
                                                             </div>
                                                         </div>
                                                     </div>
@@ -131,9 +127,7 @@
                                                             <div class="">
                                                                 <textarea id="message" type="textarea" class="form-control s_website_form_input" name="message" />
                                                             </div>
-                                                       
                                                         </div>
-                                              
                                                     </div>
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
@@ -145,26 +139,239 @@
                                             </form>
                                         </div>
 
+                                        <!-- terms and conditon modal starts here -->
+                                        <div class="modal fade" id="termsModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h1 class="modal-title fs-5 fw-medium" id="staticBackdropLabel">Terms and Condition</h1>
+                                                        <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div id="course_ba" style="display: none;">
+                                                            <p>
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                            <!-- <div class="text-center">
+                                                                <button class="btn btn-primary pdf_btn">Download Course Details</button>
+                                                            </div> -->
+                                                        </div>
 
-                                        <!--terms and conditon modal Modal -->
-                                        <div class="modal fade" id="pdfModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                                          <div class="modal-dialog modal-xl">
-                                            <div class="modal-content" style="height:100vh;">
-                                              <div class="modal-header">
-                                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Terms and Condition</h1>
-                                                <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
-                                              </div>
-                                              <div class="modal-body">
-                                                 <iframe id="pdfViewer" width="100%" height="100%" frameborder="0"></iframe>
-                                              </div>
-                                              <div class="modal-footer">
-                                                  <button type="button" id='acceptTermsBtn' class="btn btn-primary" data-bs-dismiss="modal">Accept</button>
-                                                  <button type="button" id='rejectTermsBtn' class="btn btn-secondary">Reject</button>
-                                              </div>
+                                                        <div id="course_qa" style="display: none;">
+                                                            <p> 
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                        </div>
+
+                                                        <div id="course_dm" style="display: none;">
+                                                            <p> 
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                            <!-- <div class="text-center">
+                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
+                                                            </div> -->
+                                                        </div>
+
+                                                        <div id="course_hm" style="display: none;">
+                                                            <p> 
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                            <!-- <div class="text-center">
+                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
+                                                            </div> -->
+                                                        </div>
+
+                                                        <div id="course_bm" style="display: none;">
+                                                            <p> 
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                            <!-- <div class="text-center">
+                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
+                                                            </div> -->
+                                                        </div>
+
+                                                        <div id="course_it" style="display: none;">
+                                                            <p> 
+                                                                <body>
+                                                                   <h4>Attendance</h4>
+                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <h4>Course Duration</h4>
+                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <h4>Fees</h4>
+                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   </p>
+                                                                   <h4>Work Policy</h4>
+                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <h4>Equipment</h4>
+                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <h4>Intellectual Property</h4>
+                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <h4>Conduct</h4>
+                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <h4>Additional Policies</h4>
+                                                                   <ul>
+                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
+                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
+                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
+                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
+                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
+                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
+                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
+                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                   </ul>
+                                                                </body>
+                                                            </p>
+                                                        </div>
+
+                                                        <!-- Default content if no course is selected -->
+                                                        <div id="defaultContent" style="display: none;">
+                                                            <p  class="fw-bold">Please select the course.</p>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button class="btn btn-primary pdf_btn">Download Course Details</button>
+                                                        <button type="button" id='acceptTermsBtn' class="btn btn-primary" data-bs-dismiss="modal">Accept</button>
+                                                        <button type="button" id='rejectTermsBtn' class="btn btn-secondary">Reject</button>
+                                                    </div>
+                                                </div>
                                             </div>
-                                          </div>
                                         </div>
-                                        
 
                                         <!-- user already exists error popup modal -->
                                         <div class="modal" tabindex="-1" id="error_modal" style="display:none">
