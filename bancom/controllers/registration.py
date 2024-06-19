@@ -195,7 +195,7 @@ class RegistrationForm(http.Controller):
                     'subject': 'Bancom Training Enquiry',
                     'body_html': body,
                     'email_to': email_from,
-                    'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }
@@ -296,8 +296,8 @@ class RegistrationForm(http.Controller):
             admin_email_dict = {
                     'subject': 'Bancom Training Enquiry',
                     'body_html': body1,
-                    'email_to': 'manisha@bancom.io',
-                    'email_cc': 'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                    'email_to': 'upskills@bancom.io',
+                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }
