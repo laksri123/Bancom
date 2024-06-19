@@ -272,4 +272,31 @@ function submitForm(formData) {
     });
 }
 
+function openModalWithPdf(pdfUrl) {
+    // console.log("pdfUrl",pdfUrl)
+    pdfViewer.src = pdfUrl;
+    // pdfViewer.src = `${pdfUrl}.pdf`;
+    $('#pdfModal').modal('show');
+}
+
+function fetchAndOpenPdf() {
+    const model_name = 'crm_lead';  // or any other model name
+    const url = `/download/terms/condition/${model_name}`;
+
+    fetch(url)
+        .then(response => {
+            if (response.ok) {
+                // console.log("blob===>",response)
+                return response.blob();
+            }
+            throw new Error('Network response was not ok.');
+        })
+        .then(blob => {
+            const pdfUrl = URL.createObjectURL(blob);
+            openModalWithPdf(pdfUrl);
+        })
+        .catch(error => {
+            console.error('Error fetching PDF:', error);
+        });
+}
 
