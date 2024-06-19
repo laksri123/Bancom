@@ -217,7 +217,7 @@ class RegistrationForm(http.Controller):
                                             <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                             <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
 
-                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Bancom Training Enquiry..</span>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Bancom Training Enquiry</span>
                                         </td><td valign="middle" align="right">
                                             <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                         </td></tr>

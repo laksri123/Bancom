@@ -184,7 +184,7 @@ class InternshipForm(http.Controller):
                                 <tr><td valign="middle">
                                     <span style="font-size: 12px;">BANCOM</span><br/>
                                     <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
 
                                     <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
                                 </td><td valign="middle" align="right">
@@ -202,16 +202,19 @@ class InternshipForm(http.Controller):
                             <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
                                 <tr><td valign="top" style="font-size: 13px;">
                                     <div>
+                                        Dear <strong>{full_name}</strong>,<br/><br/>
 
-                                        Dear {full_name},<br/> <br/>
+                                        Thank you for your interest in the <strong>Bancom Internship Program</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
 
-                                        Thank you for interest in Bancom Internship Training Program. We have received your details, our team will review your suitability for the program and will get back to you shortly.<br><br>
+                                        Attached, you will find a <strong>PDF guide</strong> designed to help you <strong>excel</strong> in the course you've chosen. This guide will provide you with valuable insights into the <strong>overall process</strong> and expectations.<br/><br/>
 
-                                        Meanwhile, get a sneak peek of our office culture and hear from past students on Youtube:  https://www.youtube.com/@bancomio<br><br>
+                                        Please feel free to share this PDF with your friends and batchmates who might also be interested in participating in this program based on their preferences.<br/><br/>
 
-                                        Have questions about BANCOM courses and how they work? Visit our website to learn more: www.bancom.io and keep your queries for us.<br><br>
+                                        Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
 
-                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                                        Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
+
+                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
                                     </div>
                                 </td></tr>
                                 <tr><td style="text-align:center;">
@@ -223,7 +226,7 @@ class InternshipForm(http.Controller):
                     <!-- FOOTER -->
                     <tr>
                         <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                             <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
                                 <tr><td valign="middle" align="left">
                                     <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
                                 </td></tr>
@@ -233,7 +236,7 @@ class InternshipForm(http.Controller):
                                         | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
                                     </t>
                                     <t t-if="object.user_id.company_id.website">
-                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
                                     </t>
                                 </td></tr>
                             </table>
@@ -279,7 +282,7 @@ class InternshipForm(http.Controller):
                                 <tr><td valign="middle">
                                     <span style="font-size: 12px;">BANCOM</span><br/>
                                     <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
 
                                     <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Internship Details Received</span>
                                 </td><td valign="middle" align="right">
@@ -307,6 +310,7 @@ class InternshipForm(http.Controller):
                                         Course: {course}<br>
                                         Email:  {email_id}<br>
                                         Contact Number: {contact_no}<br>
+                                        message: {message}<br><br>
 
                                         <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
                                     </div>
