@@ -53,8 +53,42 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
         
         if existing_user: 
-           print("existing_user",existing_user) 
-           return json.dumps({'error': "User Already exists","duplicate_user":True})
+          
+            partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
+            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
+
+
+        
+            if invoice_id and invoice_id.state == 'posted' and invoice_id.payment_state == 'not_paid':
+                # print("invoice payment",invoice_id.payment_state)
+                # print("invoice",invoice_id.name)
+                # print("partner_id===>",partner_id)
+                existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
+                    ('res_model', '=', 'account.move'),
+                    ('res_id', '=', invoice_id.id)
+                ], limit=1)
+        
+                if existing_link_wizard:
+                    payment_link = existing_link_wizard.link
+                else:
+                    # Generate a new payment link
+                    payment_link_wizard = request.env['payment.link.wizard'].sudo().create({
+                        'res_model': 'account.move',
+                        'res_id': invoice_id.id,
+                        'description': invoice_id.name,
+                        'amount': invoice_id.amount_total,
+                        'payment_provider_selection': 'all',
+                        'partner_id': invoice_id.partner_id.id,
+                        'currency_id': invoice_id.currency_id.id,
+                    })
+                    payment_link_wizard._compute_link()
+                    # Retrieve the generated payment link
+                    payment_link = payment_link_wizard.link
+        
+                return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
+            else:
+                return json.dumps({'error': "User Already exists", "duplicate_user": True})
+        
 
         else:
             # creating partner record
