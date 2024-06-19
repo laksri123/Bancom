@@ -291,7 +291,7 @@ class RegistrationForm(http.Controller):
                     'subject': 'Welcome to BANCOM! Your Next Step Begins Now',
                     'body_html': body1,
                     'email_to': 'upskills@bancom.io',
-                    'email_cc': 'manishagehlot@cloudsciencelabs.com',
+                    'email_cc': 'manisha@bancom.io,amit@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }

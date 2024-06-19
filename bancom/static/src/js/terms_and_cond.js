@@ -23,7 +23,7 @@ if (internshipForm && formSubmitBtn) {
 
     if (course_name === 'business-management-internship'){
         setTimeout(function() {
-        courseSelect.value = "Business Management"  
+        courseSelect.value = "Business Management Internship" 
     }, 300);
     }
     else if(course_name === 'business-analyst-internship'){
