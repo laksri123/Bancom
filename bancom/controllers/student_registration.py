@@ -190,7 +190,6 @@ class RegistrationForm(http.Controller):
                     'email_to':  request.env.user.login,
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
-                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
             }
         user_mail_id = request.env['mail.mail'].sudo().create(email_dict)
         user_mail_id.sudo().send()
