@@ -23,7 +23,6 @@ from werkzeug.utils import redirect
 
 class TermsAndCondition(http.Controller):
 
-
     @http.route(['/download/terms/condition/<string:course_name>'], auth='public', type='http', website=True, csrf=False)
     def download_sample_attachment(self, course_name):
             """
