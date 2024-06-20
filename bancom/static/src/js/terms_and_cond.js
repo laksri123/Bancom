@@ -9,15 +9,10 @@ const course_field = document.getElementById('new_course_name')
 const pdf_button = document.querySelectorAll('.pdf_btn')
 error_duplicate_user_modal = document.getElementById('error_modal');
 
-
-
-
 if (internshipForm && formSubmitBtn) {
 
     const current_url = window.location.href.split('/')
     const course_name =  current_url[current_url.length-1]
-
-
 
     if (course_name === 'business-management-internship'){
         setTimeout(function() {
@@ -57,11 +52,6 @@ if (internshipForm && formSubmitBtn) {
         if (validateForm()) {    
             globalFormData = new FormData(internshipForm);
             $('#termsModal').modal('show');
-            // console.log("Form Data Entries:");
-            // for (const pair of globalFormData.entries()) {
-            //     console.log(pair[0] + ': ' + pair[1]);
-            // }
-            // Show terms and conditions modal
         }
         });
 
@@ -90,9 +80,6 @@ if (internshipForm && formSubmitBtn) {
         event.preventDefault();
         // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
-        // window.location = "/contactus-thank-you"
-        //console.log("hello")
-        // Optionally handle rejection scenario, e.g., inform user or prevent submission
     });
 
     pdf_button.forEach(item => {
@@ -197,8 +184,6 @@ if (internshipForm && formSubmitBtn) {
             document.getElementById('defaultContent').style.display = 'none';
         }
 
-        
-        
         else {
             // Default content if no course is selected
             document.getElementById('course_ba').style.display = 'none';
