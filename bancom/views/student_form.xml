@@ -202,7 +202,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="d-flex align-items-center">
-                                                                    <input class="form-control s_website_form_input" type="text" name="city" required="1" data-fill-with="state" id="state"/>
+                                                                    <input class="form-control s_website_form_input" type="text" name="state" required="1" data-fill-with="state" id="state"/>
                                                                 </div>
                                                             </div>
                                                         </div>

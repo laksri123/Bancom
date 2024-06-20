@@ -4,6 +4,9 @@
        width: 75% !important;
    }
 
+.o_grid_mode {
+  grid-auto-rows: unset !important;
+}
 
 /* Descktop footer logo style end */
 

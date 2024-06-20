@@ -33,8 +33,6 @@
     </record>
 
 
-
-
     <!-- Genrating Sequence No for intership records -->
         <record id="int_seq" model="ir.sequence">
         <field name="name">Student Internship</field>
@@ -52,9 +50,6 @@
         <field name="padding">3</field>
         <field name="company_id" eval="False"/>
     </record>
-
-
-
 
     <!-- Internship Form -->
 
@@ -137,8 +132,6 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
     />
 
-
-
 <!-- Registration Start Form -->
 
     <record id="registration_form" model="ir.ui.view">
@@ -146,6 +139,9 @@
         <field name="model">student.registration</field>
         <field name="arch" type="xml">            
         <form string="Registration Form">
+            <header>
+                    <field name="registration_status" widget="statusbar" readonly="1" statusbar_visible="draft,schedule_candidate_exam"/>
+                </header>
             <sheet>
 
                 <div class="oe_title">
@@ -154,11 +150,9 @@
                    </h1>
                 </div>
 
-                <div class="oe_title">
+                <!-- <div class="oe_title">
                      <field name="upload_img" widget="image"/>
-                </div>
-
-                
+                </div> -->              
 
                 <group>
 
@@ -208,6 +202,10 @@
                       <field name="experience"/>
                     </group>
 
+                    <group>
+                      <field name="schedule_exam_date"/>
+                    </group>
+
                 </group>
                 
             </sheet>
@@ -215,6 +213,7 @@
         </form>
         </field>
     </record>
+
 
     <record id="registration_tree" model="ir.ui.view">
         <field name="name">Registration Tree</field>
@@ -228,10 +227,8 @@
                 <field name="father_name"/>
                 <field name="mother_name"/>
                 <!-- <field name="gender"/>
-                <field name="course_name"/> -->
-                      
+                <field name="course_name"/> -->                      
         </tree>
-
     </field>
     </record>
 
@@ -265,7 +262,7 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
     />
 
-        <menuitem
+    <menuitem
     id="enroll_menu"
     action="internship_action"
     name="Internship Enrollment"
