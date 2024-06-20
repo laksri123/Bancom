@@ -50,14 +50,10 @@ class InternshipForm(http.Controller):
         fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
-        existing_user = intern_ob.sudo().search([('email', '=', email_id)])
-
+        existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
-
-        
-        if existing_user: 
-          
+        if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
             invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
 
@@ -89,11 +85,8 @@ class InternshipForm(http.Controller):
         
                 return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
             else:
-                return json.dumps({'error': "User Already exists",'error_title':"Users Limit Exceed", "duplicate_user": True})
-        
-
+                return json.dumps({'error': "You are already registered with Course : %s" (course), 'error_title':"Already Registered", "duplicate_user": True})
         else:
-
             if intern_count_by_course > 200:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
@@ -106,7 +99,6 @@ class InternshipForm(http.Controller):
                 })   
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
                 return json.dumps({'error':msg,'error_title':"Course Limit Exceed" ,'limit_exceed': True})
-        
             elif intern_count > 1000:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
