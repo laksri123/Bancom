@@ -228,7 +228,7 @@ class InternshipForm(http.Controller):
                                             <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                             <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
 
-                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
                                         </td><td valign="middle" align="right">
                                             <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                         </td></tr>
@@ -246,7 +246,7 @@ class InternshipForm(http.Controller):
                                             <div>
                                                 Dear <strong>{full_name}</strong>,<br/><br/>
 
-                                                Thank you for your interest in the <strong>Bancom Internship Program</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
+                                                Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
 
                                                 Attached, you will find a <strong>PDF guide</strong> designed to help you <strong>excel</strong> in the course you've chosen. This guide will provide you with valuable insights into the <strong>overall process</strong> and expectations.<br/><br/>
 
