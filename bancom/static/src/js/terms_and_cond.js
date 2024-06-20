@@ -66,11 +66,11 @@ if (internshipForm && formSubmitBtn) {
         }
         });
 
-    // courseSelect.addEventListener('mousedown', function(e) {
-    //         e.preventDefault();
-    //         this.blur();
-    //         return false;
-    // });    
+    courseSelect.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            this.blur();
+            return false;
+    });    
     
 
     acceptTermsBtn.addEventListener('click', function(event) {
@@ -91,6 +91,7 @@ if (internshipForm && formSubmitBtn) {
         event.preventDefault();
         // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
+        window.location.reload();
     });
 
     pdf_button.forEach(item => {
@@ -273,6 +274,7 @@ function submitForm(formData) {
         },
         error: function(xhr, status, error) {
             console.error('Error:', error);
+            window.location.reload()
         }
     });
 }
