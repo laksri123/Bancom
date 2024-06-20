@@ -46,6 +46,12 @@ class Registration(models.Model):
       subject = fields.Char(string="Subject")
       yop = fields.Char(string="Year of Passing")
       percentage= fields.Float(string="Percentage")
+      schedule_exam_date= fields.Datetime(string="Schedule Exam Date")
+
+      registration_status = fields.Selection([
+        ('draft', 'Draft'),
+        ('schedule_candidate_exam', 'Schedule Candidate Exam'),
+    ], string='Registration Status', default='draft')
 
       @api.model
       def create(self, vals):
