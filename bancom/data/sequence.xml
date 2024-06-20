@@ -9,11 +9,47 @@
             <field name="company_id" eval="False"/>
         </record>
 
-        <record id="ir_attachment_sample" model="ir.attachment">
-            <field name="name">Bancom.pdf</field>
-            <field name="datas" type="base64" file="bancom/data/Bancom.pdf"/>  
+        <record id="ir_attachment_bapf" model="ir.attachment">
+            <field name="name">Business Analyst - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Business Analyst - Process flow.pdf"/> 
             <field name="res_model">crm.lead</field>
             <field name="public">True</field>
         </record>
+
+        <record id="ir_attachment_bmpf" model="ir.attachment">
+            <field name="name">Business Management - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Business Management - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_dmpf" model="ir.attachment">
+            <field name="name">Digital Marketing - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Digital Marketing - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_hrpf" model="ir.attachment">
+            <field name="name">Human Resource - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Human Resource - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_itpf" model="ir.attachment">
+            <field name="name">Information Technology - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Information Technology - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_qapf" model="ir.attachment">
+            <field name="name">Quality Assurance - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Quality Assurance - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
     </data>
 </odoo>

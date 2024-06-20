@@ -31,13 +31,23 @@ class TermsAndCondition(http.Controller):
         :return: This Method return file download file.
         @author: Vijay Dubey (08/04/2024)
         """
-        attachment = request.env['ir.attachment'].sudo().search([('name', '=', 'Bancom.pdf'),
-                                                                 ('res_model', '=', 'crm.lead')])
-        if attachment:
-            # url = '/web/content/%s?download=true' % (attachment.id)
-            url = 'https://%s/web/content/%s?download=true' % (request.httprequest.host, attachment.id)
+        attachment_ba = request.env['ir.attachment'].sudo().search([('name', '=', 'Business Analyst - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        attachment_bm = request.env['ir.attachment'].sudo().search([('name', '=', 'Business Management - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        attachment_dm = request.env['ir.attachment'].sudo().search([('name', '=', 'Digital Marketing - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        attachment_hr = request.env['ir.attachment'].sudo().search([('name', '=', 'Human Resource - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        attachment_it = request.env['ir.attachment'].sudo().search([('name', '=', 'Information Technology - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        attachment_qa = request.env['ir.attachment'].sudo().search([('name', '=', 'Quality Assurance - Process flow.pdf'),
+                                                                    ('res_model', '=', 'crm.lead')])
+        if attachment_ba:
+            # url = '/web/content/%s?download=true' % (attachment_ba.id)
+            url = 'https://%s/web/content/%s?download=true' % (request.httprequest.host, attachment_ba.id)
             return redirect(url)
         else:
             print(f"Attachment not found for model: {formatted_model_name}")
             return request.not_found()  
-     
+    
