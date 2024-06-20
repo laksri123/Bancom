@@ -33,8 +33,6 @@
     </record>
 
 
-
-
     <!-- Genrating Sequence No for intership records -->
         <record id="int_seq" model="ir.sequence">
         <field name="name">Student Internship</field>
