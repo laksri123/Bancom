@@ -125,7 +125,7 @@
                                                                 <span class="s_website_form_mark"> *</span>
                                                             </label>
                                                             <div class="">
-                                                                <textarea id="message" type="textarea" class="form-control s_website_form_input" name="message" />
+                                                                <textarea id="message" type="textarea" class="form-control s_website_form_input" name="message" required="1" maxlength="200"/>
                                                             </div>
                                                         </div>
                                                     </div>

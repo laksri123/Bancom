@@ -17,7 +17,7 @@ from odoo.exceptions import UserError
 
 class Internship(models.Model):
       _name ="student.internship"
-
+      
       name = fields.Char(string="Name")
       full_name = fields.Char(string="Full Name")
       college_name= fields.Char(string="College Name")
