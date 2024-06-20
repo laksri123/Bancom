@@ -4,12 +4,11 @@ const termsModal = document.getElementById('termsModal');
 const acceptTermsBtn = document.getElementById('acceptTermsBtn');
 const rejectTermsBtn = document.getElementById('rejectTermsBtn');
 let globalFormData = null;  // Variable to store form data
+let pdf_course = null;
 const courseSelect = document.getElementById('course');
 const course_field = document.getElementById('new_course_name')
 const pdf_button = document.querySelectorAll('.pdf_btn')
 error_duplicate_user_modal = document.getElementById('error_modal');
-
-
 
 
 if (internshipForm && formSubmitBtn) {
@@ -17,36 +16,39 @@ if (internshipForm && formSubmitBtn) {
     const current_url = window.location.href.split('/')
     const course_name =  current_url[current_url.length-1]
 
-
-
     if (course_name === 'business-management-internship'){
         setTimeout(function() {
-        courseSelect.value = "Business Management Internship" 
+        courseSelect.value = "Business Management Internship"
+        pdf_course = "business_management_internship" 
     }, 300);
     }
     else if(course_name === 'business-analyst-internship'){
         setTimeout(function() {
-            courseSelect.value = "Business Analyst Internship" 
+            courseSelect.value = "Business Analyst Internship"
+            pdf_course = "business_analyst_internship" 
         }, 300);
     }
     else if(course_name === 'digital-marketing-internship'){
         setTimeout(function() {
             courseSelect.value = "Digital Marketing Internship"
+            pdf_course = "digital_marketing_internship"
         }, 300);
     }
     else if(course_name === 'human-resource-internship'){
         setTimeout(function() {
             courseSelect.value = "Human Resource Internship"
+            pdf_course = "human_resource_internship"
         }, 300);
     }
     else if(course_name === 'it-internship'){
         setTimeout(function() {
             courseSelect.value = "IT Internship"
+            pdf_course = "information_technology_internship"
         }, 300);
     }
     else if(course_name === 'quality-assurance-internship'){
         setTimeout(function() {
-            courseSelect.value = "Quality Assurance Internship"
+            courseSelect.value = "quality_assurance_internship"
         }, 300);
     }
 
@@ -57,11 +59,6 @@ if (internshipForm && formSubmitBtn) {
         if (validateForm()) {    
             globalFormData = new FormData(internshipForm);
             $('#termsModal').modal('show');
-            // console.log("Form Data Entries:");
-            // for (const pair of globalFormData.entries()) {
-            //     console.log(pair[0] + ': ' + pair[1]);
-            // }
-            // Show terms and conditions modal
         }
         });
 
@@ -90,9 +87,6 @@ if (internshipForm && formSubmitBtn) {
         event.preventDefault();
         // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
-        // window.location = "/contactus-thank-you"
-        //console.log("hello")
-        // Optionally handle rejection scenario, e.g., inform user or prevent submission
     });
 
     pdf_button.forEach(item => {
@@ -104,8 +98,9 @@ if (internshipForm && formSubmitBtn) {
     });
     
     function downloadPdf() {
-        const model_name = 'crm_lead';
-        const url = `/download/terms/condition/${model_name}`;
+        console.log("pdf_course_name+===>",pdf_course)
+        
+        const url = `/download/terms/condition/${pdf_course}`;
 
         fetch(url, {
             method: 'GET',
@@ -125,7 +120,7 @@ if (internshipForm && formSubmitBtn) {
             const a = document.createElement('a');
             a.style.display = 'none';
             a.href = url;
-            a.download = 'Bancom.pdf';  // You can dynamically set this if needed
+            a.download = 'Bancom.pdf'; 
             document.body.appendChild(a);
             a.click();
             window.URL.revokeObjectURL(url);
@@ -197,8 +192,6 @@ if (internshipForm && formSubmitBtn) {
             document.getElementById('defaultContent').style.display = 'none';
         }
 
-        
-        
         else {
             // Default content if no course is selected
             document.getElementById('course_ba').style.display = 'none';
@@ -238,7 +231,7 @@ function submitForm(formData) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
     const model_name = 'student_internship';
-    //const payment_page_url = '/internship/form/' + model_name;
+    // const payment_page_url = '/internship/form/' + model_name;
     const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $.ajax({
         url: payment_page_url,
@@ -254,8 +247,24 @@ function submitForm(formData) {
                 window.location = url;
             }
             else if(response.duplicate_user == true){
-                console.log("duplicate user found")
+                const error_msg = response.error
+                const error_title = response.error_title
+                
+                $('#error_text')[0].innerText = `${error_msg}`
+                $('#error_title')[0].innerText = `${error_title}`
                 $('#error_modal').modal('show');
+            }
+            else if(response.limit_exceed){
+                const error_msg = response.error
+                const error_title = response.error_title
+                console.log("error_msg===>",error_msg)
+                console.log("limit exceeded")
+               
+                console.log('error_msg_modal', $('#error_text'))
+                $('#error_text')[0].innerText = `${error_msg}`
+                $('#error_title')[0].innerText = `${error_title}`
+                $('#error_modal').modal('show');
+                
             }
         },
         error: function(xhr, status, error) {
@@ -263,5 +272,4 @@ function submitForm(formData) {
         }
     });
 }
-
 

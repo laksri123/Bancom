@@ -9,11 +9,67 @@
             <field name="company_id" eval="False"/>
         </record>
 
-        <record id="ir_attachment_sample" model="ir.attachment">
-            <field name="name">Bancom.pdf</field>
-            <field name="datas" type="base64" file="bancom/data/Bancom.pdf"/>  
+        <!-- Genrating Sequence No for intership records -->
+        <record id="int_seq" model="ir.sequence">
+            <field name="name">Student Internship</field>
+            <field name="code">student.internship</field>
+            <field name="prefix">%(year)s/%(month)s/INT/</field>
+            <field name="padding">5</field>
+            <field name="number_next_actual">1001</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Genrating Sequence No for registration records -->
+        <record id="reg_seq" model="ir.sequence">
+            <field name="name">Student Registration Details</field>
+            <field name="code">student.registration</field>
+            <field name="prefix">%(year)s/%(month)s/REG/</field>
+            <field name="padding">5</field>
+            <field name="number_next_actual">1001</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="ir_attachment_bapf" model="ir.attachment">
+            <field name="name">Business Analyst - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Business Analyst - Process flow.pdf"/> 
             <field name="res_model">crm.lead</field>
             <field name="public">True</field>
         </record>
+
+        <record id="ir_attachment_bmpf" model="ir.attachment">
+            <field name="name">Business Management - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Business Management - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_dmpf" model="ir.attachment">
+            <field name="name">Digital Marketing - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Digital Marketing - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_hrpf" model="ir.attachment">
+            <field name="name">Human Resource - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Human Resource - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_itpf" model="ir.attachment">
+            <field name="name">Information Technology - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Information Technology - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
+        <record id="ir_attachment_qapf" model="ir.attachment">
+            <field name="name">Quality Assurance - Process flow.pdf</field>
+            <field name="datas" type="base64" file="bancom/data/Quality Assurance - Process flow.pdf"/> 
+            <field name="res_model">crm.lead</field>
+            <field name="public">True</field>
+        </record>
+
     </data>
 </odoo>

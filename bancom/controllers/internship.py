@@ -51,14 +51,16 @@ class InternshipForm(http.Controller):
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
+
+        intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
+        intern_count = intern_ob.sudo().search_count([])
+
         
         if existing_user: 
           
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
             invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
 
-
-        
             if invoice_id and invoice_id.state == 'posted' and invoice_id.payment_state == 'not_paid':
                 # print("invoice payment",invoice_id.payment_state)
                 # print("invoice",invoice_id.name)
@@ -87,290 +89,344 @@ class InternshipForm(http.Controller):
         
                 return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
             else:
-                return json.dumps({'error': "User Already exists", "duplicate_user": True})
+                return json.dumps({'error': "User Already exists",'error_title':"Users Limit Exceed", "duplicate_user": True})
         
 
         else:
-            # creating partner record
-            partner = partner_obj.sudo().create({
-            'name': full_name,
-            'email':email_id,
-            'company_id': False,
-            'phone' :contact_no,
-            })
 
-            #creating internship record 
-            inter = intern_ob.sudo().create({
-                'full_name': full_name,
-                'college_name': college_name,
-                'contact_no': contact_no,
-                'email': email_id, 
-                'course': course,
-                'message': message,
-                'partner_id':partner.id,
-            })  
-
-            #creating sales order against the partner 
-            sale_order = sale_order_obj.sudo().create({
-                'partner_id': partner.id,
-                'order_line': [(0, 0, {
-                    'product_id': fee_product.id,
-                    'name': fee_product.name,
-                    'product_uom_qty': 1,
-                    'price_unit': fee_product.standard_price,
-                })]
-            })
-
-            # confirming sale order
-            sale_order.action_confirm()
+            if intern_count_by_course > 200:
+                inter = intern_ob.sudo().create({
+                    'full_name': full_name,
+                    'college_name': college_name,
+                    'contact_no': contact_no,
+                    'email': email_id, 
+                    'course': course,
+                    'message': message,
+                    # 'partner_id':partner.id,
+                })   
+                msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
+                return json.dumps({'error':msg,'error_title':"Course Limit Exceed" ,'limit_exceed': True})
         
-            # creating invoice 
-            invoice_lines = []
-            for sale_order_line in sale_order.order_line:
-                invoice_line_vals = {
-                    'product_id': sale_order_line.product_id.id,
-                    'name': sale_order_line.product_id.name,
-                    'quantity': sale_order_line.product_uom_qty,
-                    'price_unit': sale_order_line.price_unit,
-                    'sale_line_ids': [(6, 0, [sale_order_line.id])],
-                }
-                invoice_lines.append((0, 0, invoice_line_vals))
-
-            invoice_data = {
-                'move_type': 'out_invoice',
-                'partner_id': partner.id,
-                'invoice_origin': sale_order.name,
-                'invoice_line_ids': invoice_lines,
-            }
+            elif intern_count > 1000:
+                inter = intern_ob.sudo().create({
+                    'full_name': full_name,
+                    'college_name': college_name,
+                    'contact_no': contact_no,
+                    'email': email_id, 
+                    'course': course,
+                    'message': message,
+                    # 'partner_id':partner.id,
+                })  
+                msg = "The total user limit has been exceeded. We have saved your details and will notify you when a spot becomes available."
+                return json.dumps({'error': msg,'error_title':"Users Limit Exceed" ,'limit_exceed': True})
     
-            invoice = request.env['account.move'].sudo().create(invoice_data)
-            invoice.action_post()
-            sale_order.write({'invoice_ids': [(4, invoice.id)]})
+            else :
+                    # creating partner record
+                    partner = partner_obj.sudo().create({
+                    'name': full_name,
+                    'email':email_id,
+                    'company_id': False,
+                    'phone' :contact_no,
+                    })
 
-            #returning payment page url for redirection
-            # preview_action = invoice.preview_invoice()
-            # preview_url = preview_action.get('url')
+                    #creating internship record 
+                    inter = intern_ob.sudo().create({
+                        'full_name': full_name,
+                        'college_name': college_name,
+                        'contact_no': contact_no,
+                        'email': email_id, 
+                        'course': course,
+                        'message': message,
+                        'partner_id':partner.id,
+                    })  
 
-            existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
-                ('res_model', '=', 'account.move'),
-                ('res_id', '=', invoice.id)
-            ], limit=1)
-    
-            if existing_link_wizard:
-                payment_link = existing_link_wizard.link
-            else:
-                # Generate a new payment link
-                payment_link_wizard = request.env['payment.link.wizard'].sudo().create({
-                    'res_model': 'account.move',
-                    'res_id': invoice.id,
-                    'description': invoice.name,
-                    'amount': invoice.amount_total,
-                    'payment_provider_selection': 'all',
-                    'partner_id': invoice.partner_id.id,
-                    'currency_id': invoice.currency_id.id,
-                })
+                    #creating sales order against the partner 
+                    sale_order = sale_order_obj.sudo().create({
+                        'partner_id': partner.id,
+                        'order_line': [(0, 0, {
+                            'product_id': fee_product.id,
+                            'name': fee_product.name,
+                            'product_uom_qty': 1,
+                            'price_unit': fee_product.standard_price,
+                        })]
+                    })
+
+                    # confirming sale order
+                    sale_order.action_confirm()
+                
+                    # creating invoice 
+                    invoice_lines = []
+                    for sale_order_line in sale_order.order_line:
+                        invoice_line_vals = {
+                            'product_id': sale_order_line.product_id.id,
+                            'name': sale_order_line.product_id.name,
+                            'quantity': sale_order_line.product_uom_qty,
+                            'price_unit': sale_order_line.price_unit,
+                            'sale_line_ids': [(6, 0, [sale_order_line.id])],
+                        }
+                        invoice_lines.append((0, 0, invoice_line_vals))
+
+                    invoice_data = {
+                        'move_type': 'out_invoice',
+                        'partner_id': partner.id,
+                        'invoice_origin': sale_order.name,
+                        'invoice_line_ids': invoice_lines,
+                    }
+            
+                    invoice = request.env['account.move'].sudo().create(invoice_data)
+                    invoice.action_post()
+                    sale_order.write({'invoice_ids': [(4, invoice.id)]})
 
 
-            body = f"""
-                <html>
-                <field name="body_html" type="html">
-                    <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
-                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
-                    <tbody>
-                        <!-- HEADER -->
-                        <tr>
-                            <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="middle">
-                                    <span style="font-size: 12px;">BANCOM</span><br/>
-                                    <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
+                    # Send invoice via email
+                    template_id = 18
+                    
+                    email_from = 'upskills@bancom.io'
+                    email_to = partner.email
+                    
+                    try:
+                        template = request.env['mail.template'].sudo().browse(template_id)
+                        if template:
+                            email_values = {
+                                'email_to': email_to,
+                                'email_from': email_from,
+                            }
+                            template.send_mail(invoice.id, force_send=True, email_values=email_values)
+                        else:
+                            pass
+                    except Exception as e:
+                        print(f"Error sending email: {e}")
+                                        
+                    #returning payment page url for redirection
+                    # preview_action = invoice.preview_invoice()
+                    # preview_url = preview_action.get('url')
 
-                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
-                                </td><td valign="middle" align="right">
-                                    <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
-                                </td></tr>
-                                <tr><td colspan="2" style="text-align:center;">
-                                  <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
-                                </td></tr>
+                    existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
+                        ('res_model', '=', 'account.move'),
+                        ('res_id', '=', invoice.id)
+                    ], limit=1)
+            
+                    if existing_link_wizard:
+                        payment_link = existing_link_wizard.link
+                    else:
+                        # Generate a new payment link
+                        payment_link_wizard = request.env['payment.link.wizard'].sudo().create({
+                            'res_model': 'account.move',
+                            'res_id': invoice.id,
+                            'description': invoice.name,
+                            'amount': invoice.amount_total,
+                            'payment_provider_selection': 'all',
+                            'partner_id': invoice.partner_id.id,
+                            'currency_id': invoice.currency_id.id,
+                        })
+
+
+                    body = f"""
+                        <html>
+                        <field name="body_html" type="html">
+                            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle">
+                                            <span style="font-size: 12px;">BANCOM</span><br/>
+                                            <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                            <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
+
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
+                                        </td><td valign="middle" align="right">
+                                            <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                        </td></tr>
+                                        <tr><td colspan="2" style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- CONTENT -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="top" style="font-size: 13px;">
+                                            <div>
+                                                Dear <strong>{full_name}</strong>,<br/><br/>
+
+                                                Thank you for your interest in the <strong>Bancom Internship Program</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
+
+                                                Attached, you will find a <strong>PDF guide</strong> designed to help you <strong>excel</strong> in the course you've chosen. This guide will provide you with valuable insights into the <strong>overall process</strong> and expectations.<br/><br/>
+
+                                                Please feel free to share this PDF with your friends and batchmates who might also be interested in participating in this program based on their preferences.<br/><br/>
+
+                                                Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
+
+                                                Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
+
+                                                <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
+                                            </div>
+                                        </td></tr>
+                                        <tr><td style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- FOOTER -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle" align="left">
+                                            <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                        </td></tr>
+                                        <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                            <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                            <t t-if="object.user_id.company_id.email">
+                                                | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                            </t>
+                                            <t t-if="object.user_id.company_id.website">
+                                                | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
+                                            </t>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+                        </td></tr>
+                        <!-- POWERED BY -->
+                        <tr><td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                            <tr><td style="text-align: center; font-size: 13px;">
+                                Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                            </td></tr>
                             </table>
-                        </td>
-                    </tr>
-                    <!-- CONTENT -->
-                    <tr>
-                        <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="top" style="font-size: 13px;">
-                                    <div>
-                                        Dear <strong>{full_name}</strong>,<br/><br/>
+                        </td></tr>
+                        </table>
+                        </field>
+                        </html>
+                    """
 
-                                        Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
+                    email_dict = {
+                                'subject': 'Internship Enrollment Request',
+                                'body_html': body,
+                                'email_to': email_id,
+                                'auto_delete': False,
+                                'email_from': 'upskills@bancom.io',
+                    #             'attachment_ids': [(0, 0, {
+                    #             'name': attachment_name,
+                    #             'datas': attachment_content,
+                    #             'type': 'binary',
+                    #             'mimetype': 'application/pdf'
+                    # })]
+                        }
+                    mail_id = request.env['mail.mail'].sudo().create(email_dict)
+                    mail_id.sudo().send()
 
-                                        Attached, you will find a <strong>PDF guide</strong> designed to help you <strong>excel</strong> in the course you've chosen. This guide will provide you with valuable insights into the <strong>overall process</strong> and expectations.<br/><br/>
+                    body1 = f"""
+                        <html>
+                        <field name="body_html" type="html">
+                            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle">
+                                            <span style="font-size: 12px;">BANCOM</span><br/>
+                                            <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                            <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
 
-                                        Please feel free to share this PDF with your friends and batchmates who might also be interested in participating in this program based on their preferences.<br/><br/>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Internship Details Received</span>
+                                        </td><td valign="middle" align="right">
+                                            <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                        </td></tr>
+                                        <tr><td colspan="2" style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- CONTENT -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="top" style="font-size: 13px;">
+                                            <div>
 
-                                        Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
+                                                Dear Admin,<br/> <br/>
 
-                                        Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
+                                                Here are the enrollment details of the candidate for Internship:<br><br>
 
-                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
-                                    </div>
-                                </td></tr>
-                                <tr><td style="text-align:center;">
-                                  <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
-                                </td></tr>
+                                                Candidate Name: {full_name}<br>
+                                                College Name: {college_name}<br>
+                                                Course: {course}<br>
+                                                Email:  {email_id}<br>
+                                                Contact Number: {contact_no}<br>
+                                                message: {message}<br><br>
+
+                                                <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                                            </div>
+                                        </td></tr>
+                                        <tr><td style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- FOOTER -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle" align="left">
+                                            <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                        </td></tr>
+                                        <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                            <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                            <t t-if="object.user_id.company_id.email">
+                                                | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                            </t>
+                                            <t t-if="object.user_id.company_id.website">
+                                                | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                                            </t>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+                        </td></tr>
+                        <!-- POWERED BY -->
+                        <tr><td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                            <tr><td style="text-align: center; font-size: 13px;">
+                                Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                            </td></tr>
                             </table>
-                        </td>
-                    </tr>
-                    <!-- FOOTER -->
-                    <tr>
-                        <td align="center" style="min-width: 590px;">
-                             <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="middle" align="left">
-                                    <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
-                                </td></tr>
-                                <tr><td valign="middle" align="left" style="opacity: 0.7;">
-                                    <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
-                                    <t t-if="object.user_id.company_id.email">
-                                        | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
-                                    </t>
-                                    <t t-if="object.user_id.company_id.website">
-                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
-                                    </t>
-                                </td></tr>
-                            </table>
-                        </td>
-                    </tr>
-                </tbody>
-                </table>
-                </td></tr>
-                <!-- POWERED BY -->
-                <tr><td align="center" style="min-width: 590px;">
-                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
-                      <tr><td style="text-align: center; font-size: 13px;">
-                        Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
-                      </td></tr>
-                    </table>
-                </td></tr>
-                </table>
-                </field>
-                </html>
-            """
+                        </td></tr>
+                        </table>
+                        </field>
+                        </html>
+                    """
 
-            email_dict = {
-                        'subject': 'Internship Enrollment Request',
-                        'body_html': body,
-                        'email_to': email_id,
-                        'auto_delete': False,
-                        'email_from': 'upskills@bancom.io',
-                }
-            mail_id = request.env['mail.mail'].sudo().create(email_dict)
-            mail_id.sudo().send()
+                    admin_email_dict = {
+                                'subject': 'Internship Enrollment Request',
+                                'body_html': body1,
+                                'email_to': 'upskills@bancom.io',
+                                'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                                'auto_delete': False,
+                                'email_from': 'upskills@bancom.io',
+                        }
+                    admin_mail_id = request.env['mail.mail'].sudo().create(admin_email_dict)
+                    admin_mail_id.sudo().send()
 
-            body1 = f"""
-                <html>
-                <field name="body_html" type="html">
-                    <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
-                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
-                    <tbody>
-                        <!-- HEADER -->
-                        <tr>
-                            <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="middle">
-                                    <span style="font-size: 12px;">BANCOM</span><br/>
-                                    <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
-                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
-
-                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Internship Details Received</span>
-                                </td><td valign="middle" align="right">
-                                    <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
-                                </td></tr>
-                                <tr><td colspan="2" style="text-align:center;">
-                                  <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
-                                </td></tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <!-- CONTENT -->
-                    <tr>
-                        <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="top" style="font-size: 13px;">
-                                    <div>
-
-                                        Dear Admin,<br/> <br/>
-
-                                        Here are the enrollment details of the candidate for Internship:<br><br>
-
-                                        Candidate Name: {full_name}<br>
-                                        College Name: {college_name}<br>
-                                        Course: {course}<br>
-                                        Email:  {email_id}<br>
-                                        Contact Number: {contact_no}<br>
-                                        message: {message}<br><br>
-
-                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
-                                    </div>
-                                </td></tr>
-                                <tr><td style="text-align:center;">
-                                  <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
-                                </td></tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <!-- FOOTER -->
-                    <tr>
-                        <td align="center" style="min-width: 590px;">
-                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
-                                <tr><td valign="middle" align="left">
-                                    <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
-                                </td></tr>
-                                <tr><td valign="middle" align="left" style="opacity: 0.7;">
-                                    <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
-                                    <t t-if="object.user_id.company_id.email">
-                                        | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
-                                    </t>
-                                    <t t-if="object.user_id.company_id.website">
-                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
-                                    </t>
-                                </td></tr>
-                            </table>
-                        </td>
-                    </tr>
-                </tbody>
-                </table>
-                </td></tr>
-                <!-- POWERED BY -->
-                <tr><td align="center" style="min-width: 590px;">
-                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
-                      <tr><td style="text-align: center; font-size: 13px;">
-                        Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
-                      </td></tr>
-                    </table>
-                </td></tr>
-                </table>
-                </field>
-                </html>
-            """
-
-            admin_email_dict = {
-                        'subject': 'Internship Enrollment Request',
-                        'body_html': body1,
-                        'email_to': 'upskills@bancom.io',
-                        'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
-                        'auto_delete': False,
-                        'email_from': 'upskills@bancom.io',
-                }
-            admin_mail_id = request.env['mail.mail'].sudo().create(admin_email_dict)
-            admin_mail_id.sudo().send()
-
-            # Compute the payment link
-            payment_link_wizard._compute_link()
-            # Retrieve the generated payment link
-            payment_link = payment_link_wizard.link
-            return json.dumps({'id':res,'redirect_url': payment_link})
+                    # Compute the payment link
+                    payment_link_wizard._compute_link()
+                    # Retrieve the generated payment link
+                    payment_link = payment_link_wizard.link
+                    return json.dumps({'id':res,'redirect_url': payment_link})
 
     @http.route('/mail/action/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)    
     def _handle_mail_action(self,**kwargs): 
