@@ -25,7 +25,7 @@ class TermsAndCondition(http.Controller):
 
 
     @http.route(['/download/terms/condition/<string:model_name>'], auth='public', type='http', website=True, csrf=False)
-    def download_sample_attachment(self, kw):
+    def download_sample_attachment(self):
         """
         This Method relocates download sample file.
         :return: This Method return file download file.
