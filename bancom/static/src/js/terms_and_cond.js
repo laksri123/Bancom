@@ -16,6 +16,7 @@ if (internshipForm && formSubmitBtn) {
     const current_url = window.location.href.split('/')
     const course_name =  current_url[current_url.length-1]
 
+
     if (course_name === 'business-management-internship'){
         setTimeout(function() {
         courseSelect.value = "Business Management Internship"
@@ -48,9 +49,12 @@ if (internshipForm && formSubmitBtn) {
     }
     else if(course_name === 'quality-assurance-internship'){
         setTimeout(function() {
-            courseSelect.value = "quality_assurance_internship"
+            courseSelect.value = "Quality Assurance Internship"
+            pdf_course = "quality_assurance_internship"
         }, 300);
     }
+
+
 
 
     // Show terms and conditions modal
@@ -76,10 +80,10 @@ if (internshipForm && formSubmitBtn) {
 
         // Optionally, you can proceed with form submission here
         if (globalFormData) {
-            console.log("globalFormData",globalFormData)
+            // console.log("globalFormData",globalFormData)
             submitForm(globalFormData);
         } else {
-            console.log("Form data is not available.");
+            // console.log("Form data is not available.");
         }
     });
 
@@ -98,7 +102,7 @@ if (internshipForm && formSubmitBtn) {
     });
     
     function downloadPdf() {
-        console.log("pdf_course_name+===>",pdf_course)
+        // console.log("pdf_course_name+===>",pdf_course)
         
         const url = `/download/terms/condition/${pdf_course}`;
 
@@ -112,7 +116,7 @@ if (internshipForm && formSubmitBtn) {
             if (response.ok) {
                 return response.blob();
             }
-           console.log("response",response)
+        //    console.log("response",response)
             throw new Error('Network response was not ok.');
         })
         .then(blob => {
@@ -133,7 +137,7 @@ if (internshipForm && formSubmitBtn) {
     // Handle course selection change
     setTimeout(function() {
         const selectedCourse = courseSelect.value;
-        console.log("selectedCourse",selectedCourse)
+        // console.log("selectedCourse",selectedCourse)
         // Show content based on selected course
         if (selectedCourse === 'Business Analyst Internship') {
             document.getElementById('course_ba').style.display = 'block';
@@ -207,7 +211,7 @@ if (internshipForm && formSubmitBtn) {
 
 }, 1000);
 } else {
-    console.log("Form, submit button, or terms modal element not found.");
+    // console.log("Form, submit button, or terms modal element not found.");
 }
 
 function validateForm() {
@@ -242,7 +246,7 @@ function submitForm(formData) {
         success: function(result) {
             const response = JSON.parse(result);
             const url = response.redirect_url;
-            console.log("response",response)
+            // console.log("response",response)
             if (url) {
                 window.location = url;
             }
@@ -257,10 +261,10 @@ function submitForm(formData) {
             else if(response.limit_exceed){
                 const error_msg = response.error
                 const error_title = response.error_title
-                console.log("error_msg===>",error_msg)
-                console.log("limit exceeded")
+                // console.log("error_msg===>",error_msg)
+                // console.log("limit exceeded")
                
-                console.log('error_msg_modal', $('#error_text'))
+                // console.log('error_msg_modal', $('#error_text'))
                 $('#error_text')[0].innerText = `${error_msg}`
                 $('#error_title')[0].innerText = `${error_title}`
                 $('#error_modal').modal('show');

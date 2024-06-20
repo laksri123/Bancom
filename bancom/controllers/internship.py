@@ -177,10 +177,8 @@ class InternshipForm(http.Controller):
                     invoice.action_post()
                     sale_order.write({'invoice_ids': [(4, invoice.id)]})
 
-
                     # Send invoice via email
                     template_id = 18
-                    
                     email_from = 'upskills@bancom.io'
                     email_to = partner.email
                     
