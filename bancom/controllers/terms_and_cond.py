@@ -53,7 +53,7 @@ class TermsAndCondition(http.Controller):
                 if attachment:
                     url = 'https://%s/web/content/%s?download=true' % (request.httprequest.host, attachment.id)
                     # url = '/web/content/%s?download=true' % attachment.id
-                    return request.redirect(url)
+                    return redirect(url)
                 else:
                     return request.not_found()
             else:
