@@ -81,7 +81,7 @@
                                                                 <span class="s_website_form_mark"> *</span>
                                                             </label>
                                                             <div class="">
-                                                                <select class="form-control s_website_form_input" name="course" required="1" id="course">
+                                                                <select class="form-control s_website_form_input" style="background-color:lightgrey" name="course" required="1" id="course">
                                                                     <option value="">Select Your Course</option>
                                                                     <option value="Business Analyst Internship">Business Analyst Internship</option>
                                                                     <option value="Quality Assurance Internship">Quality Assurance Internship</option>
@@ -385,7 +385,7 @@
                                                 <p class="fw-medium" id='error_text'>Something went wrong.</p>
                                               </div>
                                               <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="button" class="btn btn-secondary" id="error_modal_close_btn" data-bs-dismiss="modal">Close</button>
                                               </div>
                                             </div>
                                           </div>
