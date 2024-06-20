@@ -16,6 +16,21 @@
                 </div>   
             </xpath>     
        </template>
+
+
+<!-- hiding the back to my account button from payment portal -->
+       <template id="confirm" inherit_id="payment.confirm">
+           <!-- Use XPath to find the specific div and set it to display none -->
+           <xpath expr="//div[@class='col-md-4 offset-md-3 mt-2 ps-0']" position="replace">
+                <div class="col-md-4 offset-md-3 mt-2 ps-0 d-none">
+                    <a role="button"
+                       t-attf-class="btn btn-primary float-end"
+                       href="#">
+                        <i class="fa fa-arrow-circle-right"/> Back to My Account
+                    </a>
+                </div>
+           </xpath>
+       </template>
     </data>
 </odoo>
 
