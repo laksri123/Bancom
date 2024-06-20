@@ -9,6 +9,7 @@ const courseSelect = document.getElementById('course');
 const course_field = document.getElementById('new_course_name')
 const pdf_button = document.querySelectorAll('.pdf_btn')
 error_duplicate_user_modal = document.getElementById('error_modal');
+error_modal_close_btn = document.getElementById('error_modal_close_btn');
 
 
 if (internshipForm && formSubmitBtn) {
@@ -101,6 +102,13 @@ if (internshipForm && formSubmitBtn) {
             downloadPdf();
         });
     });
+
+    error_modal_close_btn.addEventListener('click', function(event) {
+        $('#error_modal').modal('hide');
+        window.location.reload();
+    });
+
+    
     
     function downloadPdf() {
         // console.log("pdf_course_name+===>",pdf_course)
@@ -178,7 +186,7 @@ if (internshipForm && formSubmitBtn) {
             document.getElementById('defaultContent').style.display = 'none';
         }
 
-        else if (selectedCourse === 'Business Management') {
+        else if (selectedCourse === 'Business Management Internship') {
             document.getElementById('course_ba').style.display = 'none';
             document.getElementById('course_qa').style.display = 'none';
             document.getElementById('course_dm').style.display = 'none';
@@ -274,7 +282,8 @@ function submitForm(formData) {
         },
         error: function(xhr, status, error) {
             console.error('Error:', error);
-            window.location.reload()
+                $('#error_modal').modal('show');
+
         }
     });
 }
