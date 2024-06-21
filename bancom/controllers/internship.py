@@ -53,6 +53,7 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
+
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
             invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
@@ -85,7 +86,11 @@ class InternshipForm(http.Controller):
         
                 return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
             else:
-                return json.dumps({'error': "You are already registered with Course : %s" (course), 'error_title':"Already Registered", "duplicate_user": True})
+               return json.dumps({
+                   'error': "You are already registered with Course : %s" % (course),
+                   'error_title': "Already Registered",
+                   'duplicate_user': True
+                                })
         else:
             if intern_count_by_course > 200:
                 inter = intern_ob.sudo().create({
@@ -169,10 +174,8 @@ class InternshipForm(http.Controller):
                     invoice.action_post()
                     sale_order.write({'invoice_ids': [(4, invoice.id)]})
 
-
                     # Send invoice via email
                     template_id = 18
-                    
                     email_from = 'upskills@bancom.io'
                     email_to = partner.email
                     
@@ -300,19 +303,51 @@ class InternshipForm(http.Controller):
                         </html>
                     """
 
+                    course_to_attachment = {
+                        'business_analyst_internship': 'Business Analyst - Process flow.pdf',
+                        'business_management_internship': 'Business Management - Process flow.pdf',
+                        'digital_marketing_internship': 'Digital Marketing - Process flow.pdf',
+                        'human_resource_internship': 'Human Resource - Process flow.pdf',
+                        'information_technology_internship': 'Information Technology - Process flow.pdf',
+                        'quality_assurance_internship': 'Quality Assurance - Process flow.pdf',
+                    }
+
+                    normalized_course_name = course.replace(' ', '_').lower()
+                    # Get the corresponding attachment name
+                    attachment_name = course_to_attachment.get(normalized_course_name)
+                    
+                    # Initialize attachment variables
+                    attachment_id = None
+                    attachment_content = None
+                    
+                    # Retrieve the attachment if it exists
+                    if attachment_name:
+                        attachment = request.env['ir.attachment'].sudo().search([
+                            ('name', '=', attachment_name),
+                            ('res_model', '=', 'crm.lead')
+                        ], limit=1)
+                        if attachment:
+                            attachment_id = attachment.id
+                            attachment_content = attachment.datas
+                    
+                    # Prepare the email dictionary
                     email_dict = {
-                                'subject': 'Internship Enrollment Request',
-                                'body_html': body,
-                                'email_to': email_id,
-                                'auto_delete': False,
-                                'email_from': 'upskills@bancom.io',
-                    #             'attachment_ids': [(0, 0, {
-                    #             'name': attachment_name,
-                    #             'datas': attachment_content,
-                    #             'type': 'binary',
-                    #             'mimetype': 'application/pdf'
-                    # })]
-                        }
+                        'subject': 'Internship Enrollment Request',
+                        'body_html': body,
+                        'email_to': email_id,
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                    }
+                    
+                    # Include the attachment if it exists
+                    if attachment_id:
+                        email_dict['attachment_ids'] = [(0, 0, {
+                            'name': attachment_name,
+                            'datas': attachment_content,
+                            'type': 'binary',
+                            'mimetype': 'application/pdf'
+                        })]
+                    
                     mail_id = request.env['mail.mail'].sudo().create(email_dict)
                     mail_id.sudo().send()
 
