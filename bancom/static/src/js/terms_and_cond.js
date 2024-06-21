@@ -11,7 +11,6 @@ const pdf_button = document.querySelectorAll('.pdf_btn')
 error_duplicate_user_modal = document.getElementById('error_modal');
 error_modal_close_btn = document.getElementById('error_modal_close_btn');
 
-
 if (internshipForm && formSubmitBtn) {
 
     const current_url = window.location.href.split('/')
@@ -56,9 +55,7 @@ if (internshipForm && formSubmitBtn) {
     }
 
 
-
-
-    // Show terms and conditions modal
+    // Show terms and conditions modal on submit btn
     formSubmitBtn.addEventListener('click', function(event) {            
             event.preventDefault();
         if (validateForm()) {    
@@ -235,8 +232,19 @@ function validateForm() {
         }
     });
 
+    // Email verification
+    const emailField = internshipForm.querySelector('input[type="email"]');
+    if (emailField) {
+        const emailValue = emailField.value.trim();
+        const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(emailValue)) {
+            isValid = false;
+        }
+    }
+
     return isValid;
 }
+
 
 function submitForm(formData) {
     // console.log("Submitting Form Data:");
@@ -244,8 +252,10 @@ function submitForm(formData) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
     const model_name = 'student_internship';
-    // const payment_page_url = '/internship/form/' + model_name;
-    const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
+    const payment_page_url = '/internship/form/' + model_name;
+    // const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
+    console.log("loader",$('#custom_loader'))
+    $('#custom_loader').removeClass('d-none');
     $.ajax({
         url: payment_page_url,
         data: formData,
@@ -255,17 +265,16 @@ function submitForm(formData) {
         success: function(result) {
             const response = JSON.parse(result);
             const url = response.redirect_url;
+            $('#custom_loader').addClass('d-none');
             // console.log("response",response)
             if (url) {
                 window.location = url;
             }
+            else if(response.payment_pending == true){
+                openErrorPopup(response)
+            }
             else if(response.duplicate_user == true){
-                const error_msg = response.error
-                const error_title = response.error_title
-                
-                $('#error_text')[0].innerText = `${error_msg}`
-                $('#error_title')[0].innerText = `${error_title}`
-                $('#error_modal').modal('show');
+                openErrorPopup(response)
             }
             else if(response.limit_exceed){
                 const error_msg = response.error
@@ -285,9 +294,19 @@ function submitForm(formData) {
         },
         error: function(xhr, status, error) {
             console.error('Error:', error);
+                $('#custom_loader').addClass('d-none');
                 $('#error_modal').modal('show');
 
         }
     });
 }
 
+
+function openErrorPopup(response){
+    const error_msg = response.error
+    const error_title = response.error_title
+    
+    $('#error_text')[0].innerText = `${error_msg}`
+    $('#error_title')[0].innerText = `${error_title}`
+    $('#error_modal').modal('show'); 
+}
