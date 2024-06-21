@@ -192,8 +192,8 @@ class InternshipForm(http.Controller):
                         'partner_id': partner.id,
                         'invoice_origin': sale_order.name,
                         'invoice_line_ids': invoice_lines,
+                        'course': course,
                     }
-            
                     invoice = request.env['account.move'].sudo().create(invoice_data)
                     invoice.action_post()
                     sale_order.write({'invoice_ids': [(4, invoice.id)]})
