@@ -270,13 +270,16 @@ function submitForm(formData) {
             else if(response.limit_exceed){
                 const error_msg = response.error
                 const error_title = response.error_title
+                const course = response.course_name
+                     
+                window.location.href = `/better-luck/${course}`;
                 // console.log("error_msg===>",error_msg)
                 // console.log("limit exceeded")
                
                 // console.log('error_msg_modal', $('#error_text'))
-                $('#error_text')[0].innerText = `${error_msg}`
-                $('#error_title')[0].innerText = `${error_title}`
-                $('#error_modal').modal('show');
+                // $('#error_text')[0].innerText = `${error_msg}`
+                // $('#error_title')[0].innerText = `${error_title}`
+                // $('#error_modal').modal('show');
                 
             }
         },

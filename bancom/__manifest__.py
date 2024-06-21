@@ -30,12 +30,14 @@
         'views/intership_form.xml',
         'views/student_form.xml',
         'views/terms_and_cond.xml',
+        'views/better_luck_next_time.xml',
 
     ],
 
     'assets': {
         'web.assets_frontend': [
             'bancom/static/src/scss/custom_responsive.css',      
+            'bancom/static/src/scss/better_luck.css', 
             'bancom/static/src/js/internship_form.js',   
             'bancom/static/src/js/terms_and_cond.js',     
             

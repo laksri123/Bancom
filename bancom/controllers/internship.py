@@ -102,8 +102,11 @@ class InternshipForm(http.Controller):
                     'message': message,
                     # 'partner_id':partner.id,
                 })   
+                normalized_course_name = course.replace(' ', '_').lower()
+                # return request.redirect('/better-luck/%s' % kwargs.get('course'))
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
-                return json.dumps({'error':msg,'error_title':"Course Limit Exceed" ,'limit_exceed': True})
+                return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
+                
             elif intern_count > 1000:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
@@ -114,8 +117,9 @@ class InternshipForm(http.Controller):
                     'message': message,
                     # 'partner_id':partner.id,
                 })  
+                normalized_course_name = course.replace(' ', '_').lower()
                 msg = "The total user limit has been exceeded. We have saved your details and will notify you when a spot becomes available."
-                return json.dumps({'error': msg,'error_title':"Users Limit Exceed" ,'limit_exceed': True})
+                return json.dumps({'error': msg,'error_title':"Users Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
     
             else :
                     # creating partner record
@@ -308,7 +312,7 @@ class InternshipForm(http.Controller):
                         'business_management_internship': 'Business Management - Process flow.pdf',
                         'digital_marketing_internship': 'Digital Marketing - Process flow.pdf',
                         'human_resource_internship': 'Human Resource - Process flow.pdf',
-                        'information_technology_internship': 'Information Technology - Process flow.pdf',
+                        'it_internship': 'Information Technology - Process flow.pdf',
                         'quality_assurance_internship': 'Quality Assurance - Process flow.pdf',
                     }
 

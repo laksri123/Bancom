@@ -36,7 +36,7 @@ class TermsAndCondition(http.Controller):
                 'business_management_internship': 'Business Management - Process flow.pdf',
                 'digital_marketing_internship': 'Digital Marketing - Process flow.pdf',
                 'human_resource_internship': 'Human Resource - Process flow.pdf',
-                'information_technology_internship': 'Information Technology - Process flow.pdf',
+                'it_internship': 'Information Technology - Process flow.pdf',
                 'quality_assurance_internship': 'Quality Assurance - Process flow.pdf',
             }
 

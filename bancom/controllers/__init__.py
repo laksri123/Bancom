@@ -11,3 +11,4 @@ from . import internship
 from . import student_registration
 from . import terms_and_cond
 from . import courses
+from . import pages
