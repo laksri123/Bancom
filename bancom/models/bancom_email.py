@@ -63,3 +63,36 @@ class PaymentLinkWizard(models.TransientModel):
                 url_params['provider_id'] = str(payment_link.payment_provider_selection)
             # payment_link.link = f'{base_url}/payment/pay?{urls.url_encode(url_params)}'
             payment_link.link = f'{url}/payment/pay?{urls.url_encode(url_params)}'
+
+
+class AccountMove(models.Model):
+    _inherit = "account.move"
+
+    def payment_action_capture(self):
+        super(AccountMove, self).payment_action_capture()
+        self.send_custom_invoice_mail()        
+
+    def send_custom_invoice_mail(self):
+        print("**************************=========send_custom_invoice_mail called===================================================>>")
+ 
+        email_from = 'upskills@bancom.io'
+        email_to = self.partner_id.email 
+        
+        template_id = 18
+        template = self.env['mail.template'].sudo().browse(template_id)
+        
+        if template:
+            email_values = {
+                'email_to': email_to,
+                'email_from': email_from,
+            }
+            try:
+                template.send_mail(self.id, force_send=True, email_values=email_values)
+                print("EMAIL SEND==========================================================xx")
+            except Exception as e:
+                print(f"Error sending email: {e}")
+                print("ERROE==========================================================xx")
+
+        else:
+            print("Mail template not found or template_id is incorrect")
+            print("ERROE==NOT TEMP========================================================xx")

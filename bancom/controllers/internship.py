@@ -54,14 +54,48 @@ class InternshipForm(http.Controller):
         intern_count = intern_ob.sudo().search_count([])
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
-            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), 
-                                                                    ('move_type', '=', 'out_invoice'), 
-                                                                    ('course', '=', course)], limit=1)
-            if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'not_paid':
+            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
+            payment_pending = request.env['payment.transaction'].sudo().search([
+                ('reference', '=', invoice_id.name),
+                ('state', 'in', ['pending', 'authorized', 'draft'])
+            ])
+            print ("Invoice======>",invoice_id)
+            print("partner_id=====>",partner_id)
+            print("invoice course=====>",invoice_id.course)
+
+
+            
+            payment_confirm = request.env['payment.transaction'].sudo().search([
+                ('reference', '=', invoice_id.name),
+                ('state', 'in', ['done'])
+            ],limit=1)                                                       
+
+            if payment_pending:
+                msg = "Your payment for %s is currently in a pending state. We are processing your transaction, and it will be completed shortly." % (invoice_id.name)
+                print("payment_pending-======>",payment_pending)
+
+                return json.dumps({
+                   'error': msg,
+                   'error_title': "Payment Status",
+                   'pending_state': True
+                                }) 
+
+            elif payment_confirm:
+               return json.dumps({
+                   'error': "You are already registered with Course : %s" % (course),
+                   'error_title': "Already Registered",
+                   'duplicate_user': True
+                                })
+
+            # if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'done':
+
+            else:
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
+
+                
         
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
@@ -81,12 +115,7 @@ class InternshipForm(http.Controller):
                     payment_link = payment_link_wizard.link
         
                 return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
-            else:
-               return json.dumps({
-                   'error': "You are already registered with Course : %s" % (course),
-                   'error_title': "Already Registered",
-                   'duplicate_user': True
-                                })
+
         else:
             if intern_count_by_course > 200:
                 inter = intern_ob.sudo().create({
@@ -174,23 +203,23 @@ class InternshipForm(http.Controller):
                     invoice.action_post()
                     sale_order.write({'invoice_ids': [(4, invoice.id)]})
 
-                    # Send invoice via email
-                    template_id = 18
-                    email_from = 'upskills@bancom.io'
-                    email_to = partner.email
+                    # # Send invoice via email
+                    # template_id = 18
+                    # email_from = 'upskills@bancom.io'
+                    # email_to = partner.email
                     
-                    try:
-                        template = request.env['mail.template'].sudo().browse(template_id)
-                        if template:
-                            email_values = {
-                                'email_to': email_to,
-                                'email_from': email_from,
-                            }
-                            template.send_mail(invoice.id, force_send=True, email_values=email_values)
-                        else:
-                            pass
-                    except Exception as e:
-                        print(f"Error sending email: {e}")
+                    # try:
+                    #     template = request.env['mail.template'].sudo().browse(template_id)
+                    #     if template:
+                    #         email_values = {
+                    #             'email_to': email_to,
+                    #             'email_from': email_from,
+                    #         }
+                    #         template.send_mail(invoice.id, force_send=True, email_values=email_values)
+                    #     else:
+                    #         pass
+                    # except Exception as e:
+                    #     print(f"Error sending email: {e}")
                                         
                     #returning payment page url for redirection
                     # preview_action = invoice.preview_invoice()

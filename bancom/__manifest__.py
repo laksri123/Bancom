@@ -38,6 +38,7 @@
         'web.assets_frontend': [
             'bancom/static/src/scss/custom_responsive.css',      
             'bancom/static/src/scss/better_luck.css', 
+            'bancom/static/src/scss/loader.css',
             'bancom/static/src/js/internship_form.js',   
             'bancom/static/src/js/terms_and_cond.js',     
             
