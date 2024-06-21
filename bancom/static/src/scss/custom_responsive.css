@@ -45,7 +45,9 @@
        line-height: 45px !important;
    }
 
-   .s_title .s_allow_columns p {line-height: 45px !important;}
+   .s_title .s_allow_columns p {
+    line-height: 45px !important;
+  }
 
 }
 
@@ -55,9 +57,9 @@
    .oe_img_bg {
     background-position: 76.0686% 50% !important;
     }
-   .o_default_snippet_text strong span {
+   /*.o_default_snippet_text strong span {
     font-size: 50px !important;
-  }
+  }*/
    .s_text_image .o_default_snippet_text strong span {
     font-size: 50px !important;
   }
