@@ -37,7 +37,6 @@ class InternshipForm(http.Controller):
         response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
         response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
         response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
-
         res = json.dumps(kwargs)
         intern_ob = request.env['student.internship']
         full_name = kwargs.get('full_name')
@@ -53,15 +52,10 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
-
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
-            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
-
-            if invoice_id and invoice_id.state == 'posted' and invoice_id.payment_state == 'not_paid':
-                # print("invoice payment",invoice_id.payment_state)
-                # print("invoice",invoice_id.name)
-                # print("partner_id===>",partner_id)
+            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
+            if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'not_paid':
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
@@ -215,7 +209,6 @@ class InternshipForm(http.Controller):
                             'currency_id': invoice.currency_id.id,
                         })
 
-
                     body = f"""
                         <html>
                         <field name="body_html" type="html">
@@ -231,7 +224,7 @@ class InternshipForm(http.Controller):
                                             <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                             <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
 
-                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Program!</span>
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
                                         </td><td valign="middle" align="right">
                                             <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                         </td></tr>
@@ -249,7 +242,7 @@ class InternshipForm(http.Controller):
                                             <div>
                                                 Dear <strong>{full_name}</strong>,<br/><br/>
 
-                                                Thank you for your interest in the <strong>Bancom Internship Program</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
+                                                Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. We have received your details; our team will review your suitability for the program and will get back to you shortly.<br/><br/>
 
                                                 Attached, you will find a <strong>PDF guide</strong> designed to help you <strong>excel</strong> in the course you've chosen. This guide will provide you with valuable insights into the <strong>overall process</strong> and expectations.<br/><br/>
 
