@@ -54,7 +54,9 @@ class InternshipForm(http.Controller):
         intern_count = intern_ob.sudo().search_count([])
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
-            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
+            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), 
+                                                                    ('move_type', '=', 'out_invoice'), 
+                                                                    ('course', '=', course)], limit=1)
             if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'not_paid':
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
@@ -162,8 +164,8 @@ class InternshipForm(http.Controller):
                         'partner_id': partner.id,
                         'invoice_origin': sale_order.name,
                         'invoice_line_ids': invoice_lines,
+                        'course': course,
                     }
-            
                     invoice = request.env['account.move'].sudo().create(invoice_data)
                     invoice.action_post()
                     sale_order.write({'invoice_ids': [(4, invoice.id)]})
