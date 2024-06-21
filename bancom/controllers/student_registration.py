@@ -137,7 +137,7 @@ class RegistrationForm(http.Controller):
 
                             We are pleased to onboard you to a bright and rewarding career journey with us.<br><br>
 
-                            Whether you are joining us for Internship Program or the Salesforce Training, We cant wait to see the positive impact you will make at BANCOM.<br><br>
+                            Whether you are joining us for Internship Carnival or the Salesforce Training, We cant wait to see the positive impact you will make at BANCOM.<br><br>
 
                             Congratulations and Welcome to BANCOM family!<br><br>
 
