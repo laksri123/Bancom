@@ -58,7 +58,12 @@ class InternshipForm(http.Controller):
             payment_pending = request.env['payment.transaction'].sudo().search([
                 ('reference', '=', invoice_id.name),
                 ('state', 'in', ['pending', 'authorized', 'draft'])
-            ],limit=1)
+            ])
+            print ("Invoice======>",invoice_id)
+            print("partner_id=====>",partner_id)
+            print("invoice course=====>",invoice_id.course)
+
+
             
             payment_confirm = request.env['payment.transaction'].sudo().search([
                 ('reference', '=', invoice_id.name),
