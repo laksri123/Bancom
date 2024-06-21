@@ -37,7 +37,6 @@ class InternshipForm(http.Controller):
         response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
         response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
         response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
-
         res = json.dumps(kwargs)
         intern_ob = request.env['student.internship']
         full_name = kwargs.get('full_name')
@@ -53,15 +52,10 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
-
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
-            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id)], limit=1)
-
-            if invoice_id and invoice_id.state == 'posted' and invoice_id.payment_state == 'not_paid':
-                # print("invoice payment",invoice_id.payment_state)
-                # print("invoice",invoice_id.name)
-                # print("partner_id===>",partner_id)
+            invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
+            if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'not_paid':
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
@@ -214,7 +208,6 @@ class InternshipForm(http.Controller):
                             'partner_id': invoice.partner_id.id,
                             'currency_id': invoice.currency_id.id,
                         })
-
 
                     body = f"""
                         <html>
