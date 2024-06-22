@@ -77,7 +77,7 @@ class InternshipForm(http.Controller):
                 return json.dumps({
                    'error': msg,
                    'error_title': "Payment Status",
-                   'pending_state': True
+                   'payment_pending': True
                                 }) 
 
             elif payment_confirm:
