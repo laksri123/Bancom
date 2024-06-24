@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <template id="intership_website_form" name="Internship Form">
+        <template id="internship_website_form" name="Internship Form">
 
             <t t-call="website.layout">
                 <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
@@ -91,12 +91,13 @@
                                                             <div class="">
                                                                 <select class="form-control s_website_form_input" style="background-color:lightgrey" name="course" required="1" id="course">
                                                                     <option value="">Select Your Course</option>
-                                                                    <option value="Business Analyst Internship">Business Analyst Internship</option>
-                                                                    <option value="Quality Assurance Internship">Quality Assurance Internship</option>
-                                                                    <option value="Digital Marketing Internship">Digital Marketing Internship</option>
-                                                                    <option value="Human Resource Internship">Human Resource Internship</option>
-                                                                    <option value="Business Management Internship">Business Management Internship</option>
-                                                                    <option value="IT Internship">IT Internship</option>
+                                                                    <option value="Business Analyst Internship" t-att-selected="selected_course == 'Business Analyst Internship' and 'selected' or None">Business Analyst Internship</option>
+                                                                    <option value="Quality Assurance Internship" t-att-selected="selected_course == 'Quality Assurance Internship' and 'selected' or None">Quality Assurance Internship</option>
+                                                                    <option value="Digital Marketing Internship" t-att-selected="selected_course == 'Digital Marketing Internship' and 'selected' or None">Digital Marketing Internship</option>
+                                                                    <option value="Human Resource Internship" t-att-selected="selected_course == 'Human Resource Internship' and 'selected' or None">Human Resource Internship</option>
+                                                                    <option value="Business Management Internship" t-att-selected="selected_course == 'Business Management Internship' and 'selected' or None">Business Management Internship</option>
+                                                                    <option value="IT Internship" t-att-selected="selected_course == 'IT Internship' and 'selected' or None">IT Internship</option>
+
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -139,7 +140,7 @@
                                                     </div>
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
-                                                        <button type="submit" class="btn btn-primary btn-lg s_website_form_send" id='submit_btn'>Submit</button>
+                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit</button>
                                                         <span id="s_website_form_result"></span>
                                                     </div>
 
@@ -153,7 +154,7 @@
                                                 <div class="modal-content">
                                                     <div class="modal-header">
                                                         <h1 class="modal-title fs-5 fw-medium" id="staticBackdropLabel">Terms and Condition</h1>
-                                                        <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
                                                         <div id="course_ba" style="display: none;">
@@ -382,7 +383,7 @@
                                         </div>
 
                                         <!-- user already exists error popup modal -->
-                                        <div class="modal" tabindex="-1" id="error_modal" style="display:none">
+                                        <div class="modal" tabindex="-1" id="error_modal"  data-bs-backdrop="static" style="display:none">
                                           <div class="modal-dialog">
                                             <div class="modal-content">
                                               <div class="modal-header">
@@ -393,6 +394,7 @@
                                                 <p class="fw-medium" id='error_text'>Something went wrong.</p>
                                               </div>
                                               <div class="modal-footer">
+                                                <button type="button" class="btn btn-primary d-none" id="error_modal_submit_btn" data-bs-dismiss="modal">Submit</button>
                                                 <button type="button" class="btn btn-secondary" id="error_modal_close_btn" data-bs-dismiss="modal">Close</button>
                                               </div>
                                             </div>
