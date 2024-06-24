@@ -260,7 +260,7 @@ function submitForm(formData) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
     const model_name = 'student_internship';
-    // const payment_page_url = '/internship/form/' + model_name;
+    //const payment_page_url = '/internship/form/' + model_name;
     const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     console.log("loader",$('#custom_loader'))
     $('#custom_loader').removeClass('d-none');
@@ -306,6 +306,18 @@ function submitForm(formData) {
                 $("#error_modal_submit_btn")[0].innerText = "Complete your payment";
                 $("#error_modal_submit_btn").removeClass('d-none')
                 openErrorPopup(response);
+                $("#error_modal_submit_btn").on('click', function() {
+                    const url = response.continue_payment_link;
+                    console.log("continue_payment_link",url)
+                    window.location = url;
+                    $('#custom_loader').addClass('d-none');
+                });
+            }
+            else if(!response.payment){
+                console.log("response payment ",response)
+                $("#error_modal_submit_btn")[0].innerText = "Complete your payment";
+                $("#error_modal_submit_btn").removeClass('d-none')
+                openErrorPopup(response)
                 $("#error_modal_submit_btn").on('click', function() {
                     const url = response.continue_payment_link;
                     console.log("continue_payment_link",url)

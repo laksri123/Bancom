@@ -49,7 +49,7 @@ class InternshipForm(http.Controller):
         fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
-        existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
+        existing_user = intern_ob.sudo().search([('email', '=', email_id)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
 
@@ -69,7 +69,12 @@ class InternshipForm(http.Controller):
             payment_confirm = request.env['payment.transaction'].sudo().search([
                 ('reference', '=', invoice_id.name),
                 ('state', 'in', ['done'])
-            ],limit=1)                                                       
+            ],limit=1)  
+
+            payment_cancelled =  request.env['payment.transaction'].sudo().search([
+                ('reference', '=', invoice_id.name),
+                ('state', 'in', ['cancel','error'])
+            ],limit=1)                                                     
 
             # if payment is in pending ,draft or authorized state 
             if payment_pending:
@@ -91,8 +96,39 @@ class InternshipForm(http.Controller):
                                 })
 
             # if payment state is in error or cancel
-            else:
+            elif payment_cancelled:
                 print("============>payment has been cancelled")
+                existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
+                    ('res_model', '=', 'account.move'),
+                    ('res_id', '=', invoice_id.id)
+                ], limit=1)
+
+                if existing_link_wizard:
+                    payment_link = existing_link_wizard.link
+                else:
+                    # Generate a new payment link
+                    payment_link_wizard = request.env['payment.link.wizard'].sudo().create({
+                        'res_model': 'account.move',
+                        'res_id': invoice_id.id,
+                        'description': invoice_id.name,
+                        'amount': invoice_id.amount_total,
+                        'payment_provider_selection': 'all',
+                        'partner_id': invoice_id.partner_id.id,
+                        'currency_id': invoice_id.currency_id.id,
+                    })
+                    payment_link_wizard._compute_link()
+                    # Retrieve the generated payment link
+                    payment_link = payment_link_wizard.link
+                   
+                return json.dumps({
+                              'id': partner_id.id,
+                              'error': "Your payment has been cancelled. Please click the button below to complete your payment.",
+                              'error_title':"Payment Status: Cancelled",
+                              'continue_payment_link':payment_link,
+                              'payment_cancelled':True})
+
+            # If payment process not done by user. Redirecting again to the payment link.
+            else:
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
@@ -119,10 +155,10 @@ class InternshipForm(http.Controller):
                    
                 return json.dumps({
                               'id': partner_id.id,
-                              'error': "Your payment has been cancelled. Please click the button below to complete your payment.",
-                              'error_title':"Payment Status: Cancelled",
+                              'error': "Your payment process has not been completed yet. Please click the button below to complete your payment.",
+                              'error_title':"Payment Status: Not Completed",
                               'continue_payment_link':payment_link,
-                              'payment_cancelled':True})
+                              'payment':False})
 
         else:
             if intern_count_by_course > 200:
