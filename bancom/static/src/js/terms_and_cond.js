@@ -260,9 +260,9 @@ function submitForm(formData) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
     const model_name = 'student_internship';
-    const payment_page_url = '/internship/form/' + model_name;
-    // const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
-    console.log("loader",$('#custom_loader'))
+    // const payment_page_url = '/internship/form/' + model_name;
+    const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
+    // console.log("loader",$('#custom_loader'))
     $('#custom_loader').removeClass('d-none');
     $.ajax({
         url: payment_page_url,
@@ -279,15 +279,15 @@ function submitForm(formData) {
                 window.location = url;
             }
             else if(response.payment_pending){
-                console.log("response payment pending",response)
+                // console.log("response payment pending",response)
                 openErrorPopup(response)
             }
             else if(response.duplicate_user){
-                console.log("response duplicate_user ",response)
+                // console.log("response duplicate_user ",response)
                 openErrorPopup(response)
             }
             else if(response.limit_exceed){
-                console.log("response limit_exceed ",response)
+                // console.log("response limit_exceed ",response)
                 const error_msg = response.error
                 const error_title = response.error_title
                 const course = response.course_name
@@ -308,26 +308,26 @@ function submitForm(formData) {
                 openErrorPopup(response);
                 $("#error_modal_submit_btn").on('click', function() {
                     const url = response.continue_payment_link;
-                    console.log("continue_payment_link",url)
+                    // console.log("continue_payment_link",url)
                     window.location = url;
                     $('#custom_loader').addClass('d-none');
                 });
             }
             else if(!response.payment){
-                console.log("response payment ",response)
+                // console.log("response payment ",response)
                 $("#error_modal_submit_btn")[0].innerText = "Complete your payment";
                 $("#error_modal_submit_btn").removeClass('d-none')
                 openErrorPopup(response)
                 $("#error_modal_submit_btn").on('click', function() {
                     const url = response.continue_payment_link;
-                    console.log("continue_payment_link",url)
+                    // console.log("continue_payment_link",url)
                     window.location = url;
                     $('#custom_loader').addClass('d-none');
                 });
             }
 
             else{
-                console.log("payment conditon not matched in server")
+                // console.log("payment conditon not matched in server")
             }
         },
         error: function(xhr, status, error) {
