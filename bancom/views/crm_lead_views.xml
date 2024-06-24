@@ -91,6 +91,8 @@
                     <group>  
                       <field name="email"/>
                       <field name="course"/>
+                      <field name="internship_session"/>
+                      
                     </group>
                     <group> 
                       <field name="contact_no"/>
@@ -118,6 +120,7 @@
                       <field name="college_name"/>
                       <field name="email"/>
                       <field name="course"/>
+                      <field name="internship_session"/>
                       <field name="contact_no"/>
                       <!-- <field name="address"/>   -->                    
                       <field name="message"/>

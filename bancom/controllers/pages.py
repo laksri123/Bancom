@@ -36,5 +36,4 @@ class BetterLuckMessage(http.Controller):
         }
 
         course = course_dict.get(course_name)
-        print("course found",course)
         return http.request.render('bancom.better_luck_next_time', {'course': course})

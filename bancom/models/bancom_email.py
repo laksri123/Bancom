@@ -69,12 +69,10 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     def payment_action_capture(self):
-        super(AccountMove, self).payment_action_capture()
-        self.send_custom_invoice_mail()        
+        super(AccountMove, self).payment_action_capture()   
+        self.send_custom_invoice_mail()  
 
-    def send_custom_invoice_mail(self):
-        print("**************************=========send_custom_invoice_mail called===================================================>>")
- 
+    def send_custom_invoice_mail(self): 
         email_from = 'upskills@bancom.io'
         email_to = self.partner_id.email 
         
@@ -88,11 +86,8 @@ class AccountMove(models.Model):
             }
             try:
                 template.send_mail(self.id, force_send=True, email_values=email_values)
-                print("EMAIL SEND==========================================================xx")
             except Exception as e:
                 print(f"Error sending email: {e}")
-                print("ERROE==========================================================xx")
 
         else:
             print("Mail template not found or template_id is incorrect")
-            print("ERROE==NOT TEMP========================================================xx")

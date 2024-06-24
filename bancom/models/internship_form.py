@@ -28,6 +28,10 @@ class Internship(models.Model):
       message=fields.Text(string="message")
       payments_count = fields.Integer(compute="_compute_payments")
       partner_id = fields.Many2one('res.partner',string="Partner")
+      internship_session = fields.Selection([
+            ('summer', 'Summer'),
+            ('winter', 'Winter')
+        ], string='Type', default='summer')
 
       @api.model
       def create(self, vals):

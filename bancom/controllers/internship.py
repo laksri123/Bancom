@@ -58,7 +58,7 @@ class InternshipForm(http.Controller):
             payment_pending = request.env['payment.transaction'].sudo().search([
                 ('invoice_ids', 'in', invoice_id.id),
                 ('state', 'in', ['pending', 'authorized'])
-            ]) 
+            ])
             payment_confirm = request.env['payment.transaction'].sudo().search([
                 ('invoice_ids', 'in', invoice_id.id),
                 ('state', 'in', ['done'])
@@ -159,7 +159,7 @@ class InternshipForm(http.Controller):
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
                 return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
                 
-            elif intern_count > 1000:
+            elif intern_count > 1:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
