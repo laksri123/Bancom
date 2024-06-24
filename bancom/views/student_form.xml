@@ -154,7 +154,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="phone_no" type="text" class="form-control s_website_form_input" name="phone_no" />
+                                                                    <input id="phone_no" type="number" class="form-control s_website_form_input" name="phone_no" min="10" max="10" required="1"/>
                                                                 </div>
                                                             </div>
                                                         </div>

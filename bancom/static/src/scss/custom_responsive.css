@@ -76,3 +76,10 @@
       justify-content: center !important;
       flex-direction: column !important;
    }*/
+
+@media (max-width: 1480px) {
+    /* Your responsive styles go here */
+  section.s_text_image.o_colored_level.bg-900.pt160.pb200.d-lg-block.d-none.o_snippet_mobile_invisible.oe_img_bg.o_bg_img_center{
+    height: 630px;
+  }
+}

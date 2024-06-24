@@ -24,7 +24,7 @@ from werkzeug import urls
 class InternshipForm(http.Controller):
     @http.route('/internship/enroll', auth='public', type='http', website=True)
     def customer_reg(self):
-        return http.request.render('bancom.intership_website_form')
+        return http.request.render('bancom.internship_website_form')
 
     @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_website_form(self, model_name, **kwargs):
@@ -52,41 +52,29 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
-
-
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
             invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
-
             payment_pending = request.env['payment.transaction'].sudo().search([
-                ('reference', '=', invoice_id.name),
+                ('invoice_ids', 'in', invoice_id.id),
                 ('state', 'in', ['pending', 'authorized'])
             ])
-            print ("Invoice======>",invoice_id)
-            print("partner_id=====>",partner_id)
-            print("invoice course=====>",invoice_id.course)
- 
             payment_confirm = request.env['payment.transaction'].sudo().search([
-                ('reference', '=', invoice_id.name),
+                ('invoice_ids', 'in', invoice_id.id),
                 ('state', 'in', ['done'])
-            ],limit=1)  
-
+            ],limit=1)
             payment_cancelled =  request.env['payment.transaction'].sudo().search([
-                ('reference', '=', invoice_id.name),
+                ('invoice_ids', 'in', invoice_id.id),
                 ('state', 'in', ['cancel','error'])
-            ],limit=1)                                                     
-
+            ],limit=1)
             # if payment is in pending ,draft or authorized state 
             if payment_pending:
                 msg = "Your payment for %s is currently in a pending state. We are processing your transaction, and it will be completed shortly." % (invoice_id.name)
-                print("payment_pending-======>",payment_pending)
-
                 return json.dumps({
                    'error': msg,
                    'error_title': "Payment Status: Pending",
                    'payment_pending': True
                                 }) 
-
             # if payment is already done 
             elif payment_confirm:
                return json.dumps({
@@ -94,15 +82,12 @@ class InternshipForm(http.Controller):
                    'error_title': "Already Registered",
                    'duplicate_user': True
                                 })
-
             # if payment state is in error or cancel
             elif payment_cancelled:
-                print("============>payment has been cancelled")
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
-
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
                 else:
@@ -134,8 +119,6 @@ class InternshipForm(http.Controller):
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
 
-                
-        
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
                 else:

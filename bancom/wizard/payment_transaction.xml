@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="cancel_transaction_form" model="ir.ui.view">
+    <field name="name">Cancel Payment Transactions</field>
+    <field name="model">transaction.approve</field>
+    <field name="arch" type="xml">
+      <form string="Cancel Transaction" duplicate="false" delete="false">
+          <header>
+              <field name="state" invisible="1"/>
+              <button name="action_cancel_transaction"
+                    string="Cancel Transaction"
+                    type="object"
+                    class="btn-success"
+                    attrs="{'invisible': [('state', '!=', 'draft')]}"
+                    />
+              <field name="state" widget="statusbar"
+                         statusbar_visible="draft,cancel"/>
+          </header>
+          <sheet>
+            <h2><field name="name" readonly="1" force_save="1"/></h2>
+            <notebook>
+              <page name="transaction_line" string="Transaction">
+                  <field name="transaction_line_ids">
+                    <tree>
+                      <field name="trans_id"/>
+                      <field name="reference"/>
+                      <field name="create_date"/>
+                      <field name="provider_id"/>
+                      <field name="partner_id"/>
+                      <field name="partner_name"/>
+                      <field name="amount"/>
+                      <field name="fees"/>
+                      <field name="state"/>
+                    </tree>
+                  </field>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+              <field name="message_follower_ids"/>
+              <field name="activity_ids"/>
+              <field name="message_ids"/>
+          </div>
+      </form>
+    </field>
+  </record>
+
+  <record id="cancel_transaction_tree" model="ir.ui.view">
+    <field name="name">Cancel Payment Transactions</field>
+    <field name="model">transaction.approve</field>
+    <field name="priority" eval="1"/>
+    <field name="arch" type="xml">
+      <tree string="Cancel Payment Transactions">
+          <field name="name"/>
+          <field name="state"/>  
+      </tree>
+    </field>
+  </record>
+
+  <record id="action_cancel_transaction" model="ir.actions.act_window">
+      <field name="name">Cancel Payment Transactions</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">transaction.approve</field>
+      <field name="view_mode">tree,form</field>
+  </record>
+
+  <menuitem id="menu_cancel_transaction" sequence="1" name="Cancel Payment Transactions" parent="account.menu_finance_receivables"  action="action_cancel_transaction"/>
+</odoo>
