@@ -52,9 +52,12 @@ class InternshipForm(http.Controller):
         existing_user = intern_ob.sudo().search([('email', '=', email_id), ('course', '=', course)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
+
+
         if existing_user:
             partner_id = request.env['res.partner'].sudo().search([('email', '=', existing_user.email)], limit=1)
             invoice_id = request.env['account.move'].sudo().search([('partner_id', '=', partner_id.id), ('move_type', '=', 'out_invoice')], limit=1)
+
             payment_pending = request.env['payment.transaction'].sudo().search([
                 ('reference', '=', invoice_id.name),
                 ('state', 'in', ['pending', 'authorized', 'draft'])
@@ -62,24 +65,24 @@ class InternshipForm(http.Controller):
             print ("Invoice======>",invoice_id)
             print("partner_id=====>",partner_id)
             print("invoice course=====>",invoice_id.course)
-
-
-            
+ 
             payment_confirm = request.env['payment.transaction'].sudo().search([
                 ('reference', '=', invoice_id.name),
                 ('state', 'in', ['done'])
             ],limit=1)                                                       
 
+            # if payment is in pending ,draft or authorized state 
             if payment_pending:
                 msg = "Your payment for %s is currently in a pending state. We are processing your transaction, and it will be completed shortly." % (invoice_id.name)
                 print("payment_pending-======>",payment_pending)
 
                 return json.dumps({
                    'error': msg,
-                   'error_title': "Payment Status",
+                   'error_title': "Payment Status: Pending",
                    'payment_pending': True
                                 }) 
 
+            # if payment is already done 
             elif payment_confirm:
                return json.dumps({
                    'error': "You are already registered with Course : %s" % (course),
@@ -87,9 +90,9 @@ class InternshipForm(http.Controller):
                    'duplicate_user': True
                                 })
 
-            # if invoice_id and invoice_id.state == 'posted' and  invoice_id.payment_state == 'done':
-
+            # if payment state is in error or cancel
             else:
+                print("============>payment has been cancelled")
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
@@ -113,8 +116,13 @@ class InternshipForm(http.Controller):
                     payment_link_wizard._compute_link()
                     # Retrieve the generated payment link
                     payment_link = payment_link_wizard.link
-        
-                return json.dumps({'id': partner_id.id, 'redirect_url': payment_link})
+                   
+                return json.dumps({
+                              'id': partner_id.id,
+                              'error': "Your payment has been cancelled. Please click the button below to complete your payment.",
+                              'error_title':"Payment Status: Cancelled",
+                              'continue_payment_link':payment_link,
+                              'payment_cancelled':True})
 
         else:
             if intern_count_by_course > 200:

@@ -20,26 +20,50 @@ from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
 
 class InternshipForm(http.Controller):
-    @http.route('/internship/enroll/business-analyst-internship', auth='public', type='http', website=True)
-    def ba_reg(self):
-        return http.request.render('bancom.intership_website_form')
 
-    @http.route('/internship/enroll/business-management-internship', auth='public', type='http', website=True)
-    def bm_reg(self):
-        return http.request.render('bancom.intership_website_form')
+    @http.route('/internship/enroll/<string:course_name>', auth='public', type='http', website=True)
+    def enroll(self, course_name):
+        # Map the URL course name to the dropdown value
+        course_dict = {
+            'business-analyst-internship': 'Business Analyst Internship',
+            'business-management-internship': 'Business Management Internship',
+            'digital-marketing-internship': 'Digital Marketing Internship',
+            'human-resource-internship': 'Human Resource Internship',
+            'it-internship': 'IT Internship',
+            'quality-assurance-internship': 'Quality Assurance Internship',
+        }
 
-    @http.route('/internship/enroll/digital-marketing-internship', auth='public', type='http', website=True)
-    def dm_reg(self):
-        return http.request.render('bancom.intership_website_form')
+        course_display_name = course_dict.get(course_name, '')  # Default to empty string if not found
+
+        return http.request.render('bancom.internship_website_form', {
+            'selected_course': course_display_name
+        })
+
+
+    # @http.route('/internship/enroll/business-analyst-internship', auth='public', type='http', website=True)
+    # def ba_reg(self):
+    #     return http.request.render('bancom.intership_website_form')
+
+    # @http.route('/internship/enroll/business-management-internship', auth='public', type='http', website=True)
+    # def bm_reg(self):
+    #     return http.request.render('bancom.intership_website_form')
+
+    # @http.route('/internship/enroll/digital-marketing-internship', auth='public', type='http', website=True)
+    # def dm_reg(self):
+    #     return http.request.render('bancom.intership_website_form')
         
-    @http.route('/internship/enroll/human-resource-internship', auth='public', type='http', website=True)
-    def hr_reg(self):
-        return http.request.render('bancom.intership_website_form')
+    # @http.route('/internship/enroll/human-resource-internship', auth='public', type='http', website=True)
+    # def hr_reg(self):
+    #     return http.request.render('bancom.intership_website_form')
 
-    @http.route('/internship/enroll/it-internship', auth='public', type='http', website=True)
-    def it_reg(self):
-        return http.request.render('bancom.intership_website_form')
+    # @http.route('/internship/enroll/it-internship', auth='public', type='http', website=True)
+    # def it_reg(self):
+    #     selected_course = "IT Internship" 
+    #     return http.request.render('bancom.intership_website_form', {'selected_course': selected_course})
 
-    @http.route('/internship/enroll/quality-assurance-internship', auth='public', type='http', website=True)
-    def qa_reg(self):
-        return http.request.render('bancom.intership_website_form')
+    # @http.route('/internship/enroll/quality-assurance-internship', auth='public', type='http', website=True)
+    # def qa_reg(self):
+    #     return http.request.render('bancom.intership_website_form')
+
+
+
