@@ -22,7 +22,6 @@
     'data': [
         'security/ir.model.access.csv',
         'data/sequence.xml',
-        'wizard/payment_transaction.xml',
         'views/crm_lead_views.xml',   
         # 'views/website_form.xml',  
         'views/registration_button.xml', 
@@ -32,7 +31,9 @@
         'views/student_form.xml',
         'views/terms_and_cond.xml',
         'views/better_luck_next_time.xml',
+
     ],
+
     'assets': {
         'web.assets_frontend': [
             'bancom/static/src/scss/custom_responsive.css',      
@@ -42,7 +43,10 @@
             'bancom/static/src/js/terms_and_cond.js',     
             
         ],
+        
+        
     },
+
     'license': 'AGPL-3',
     'installable': True,
     'application': False,
