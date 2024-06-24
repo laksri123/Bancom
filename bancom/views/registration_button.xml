@@ -17,7 +17,6 @@
             </xpath>     
        </template>
 
-
 <!-- hiding the back to my account button from payment portal -->
        <template id="confirm" inherit_id="payment.confirm">
            <!-- Use XPath to find the specific div and set it to display none -->
@@ -37,23 +36,20 @@
                 <div class="custom-info border mt-4 p-2">
                     <h4 class="fwb">Payment Instructions:</h4>
                     <ul type="disc">
-                        <li>You will be redirected to a 3rd party payment gateway.</li>
-                        <li>Do not refresh the page during the payment process.</li>
-                        <li>The payment may take up to 10 minutes to process.</li>
-                        <li>If the payment is stuck at the payment screen, please go back and try again.</li>
-                        <li>If your payment is deducted but the transaction fails, we will revert the payment within 7 business days.</li>
+                        <li>You will be redirected to a secure third-party payment gateway.</li>
+                        <li>Please avoid refreshing the page while your payment is being processed.</li>
+                        <li>Payment processing may take up to 10 minutes. If the screen appears stuck, please go back and try again.</li>
+                        <li>If your payment is deducted but fails to process, the amount will be refunded within 7 business days.</li>
                     </ul>
-                    </div>
+                </div>
             </xpath>
         </template>
-
 
         <!-- <template id="website_form_status_success_customization" inherit_id="website.s_website_form_status_success">
             <xpath expr="//span[@id='s_website_form_result']" position="replace">
                 <span id="s_website_form_result" class="text-success ml8"></span>
             </xpath>
         </template> -->
-
 
     </data>
 </odoo>
