@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_student_internship_user,student.internship,model_student_internship,base.group_user,1,1,1,1
 access_student_registration,student.registration,model_student_registration,base.group_user,1,1,1,1
+access_transaction_approve_user,transaction.approve,model_transaction_approve,base.group_user,1,1,1,1
+access_transaction_approve_line_user,transaction.approve.line,model_transaction_approve_line,base.group_user,1,1,1,1
