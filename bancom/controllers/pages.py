@@ -28,7 +28,7 @@ class BetterLuckMessage(http.Controller):
 
         course_dict = {
             'business_analyst_internship': 'Business Analyst Internship',
-            'business_management_internship': 'Quality Assurance Internship',
+            'business_management_internship': 'Business Management Internship',
             'digital_marketing_internship': 'Digital Marketing Internship',
             'human_resource_internship': 'Human Resource Internship',
             'it_internship': 'IT Internship',

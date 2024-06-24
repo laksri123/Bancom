@@ -1,3 +1,11 @@
+$(window).on('load', function() {
+    console.log("Window loaded");
+});
+
+$(document).ready(function() {
+    console.log("Document ready",$(window));
+});
+
 const internshipForm = document.getElementById('intern_contactus_form');
 const formSubmitBtn = document.getElementById('submit_btn');
 const termsModal = document.getElementById('termsModal');
@@ -17,42 +25,42 @@ if (internshipForm && formSubmitBtn) {
     const course_name =  current_url[current_url.length-1]
 
 
-    if (course_name === 'business-management-internship'){
-        setTimeout(function() {
-        courseSelect.value = "Business Management Internship"
-        pdf_course = "business_management_internship" 
-    }, 300);
-    }
-    else if(course_name === 'business-analyst-internship'){
-        setTimeout(function() {
-            courseSelect.value = "Business Analyst Internship"
-            pdf_course = "business_analyst_internship" 
-        }, 300);
-    }
-    else if(course_name === 'digital-marketing-internship'){
-        setTimeout(function() {
-            courseSelect.value = "Digital Marketing Internship"
-            pdf_course = "digital_marketing_internship"
-        }, 300);
-    }
-    else if(course_name === 'human-resource-internship'){
-        setTimeout(function() {
-            courseSelect.value = "Human Resource Internship"
-            pdf_course = "human_resource_internship"
-        }, 300);
-    }
-    else if(course_name === 'it-internship'){
-        setTimeout(function() {
-            courseSelect.value = "IT Internship"
-            pdf_course = "information_technology_internship"
-        }, 300);
-    }
-    else if(course_name === 'quality-assurance-internship'){
-        setTimeout(function() {
-            courseSelect.value = "Quality Assurance Internship"
-            pdf_course = "quality_assurance_internship"
-        }, 300);
-    }
+    // if (course_name === 'business-management-internship'){
+    //     setTimeout(function() {
+    //     courseSelect.value = "Business Management Internship"
+    //     pdf_course = "business_management_internship" 
+    // }, 300);
+    // }
+    // else if(course_name === 'business-analyst-internship'){
+    //     setTimeout(function() {
+    //         courseSelect.value = "Business Analyst Internship"
+    //         pdf_course = "business_analyst_internship" 
+    //     }, 300);
+    // }
+    // else if(course_name === 'digital-marketing-internship'){
+    //     setTimeout(function() {
+    //         courseSelect.value = "Digital Marketing Internship"
+    //         pdf_course = "digital_marketing_internship"
+    //     }, 300);
+    // }
+    // else if(course_name === 'human-resource-internship'){
+    //     setTimeout(function() {
+    //         courseSelect.value = "Human Resource Internship"
+    //         pdf_course = "human_resource_internship"
+    //     }, 300);
+    // }
+    // else if(course_name === 'it-internship' && courseSelect){
+    //     // setTimeout(function() {
+    //         courseSelect.value = "IT Internship"
+    //         pdf_course = "information_technology_internship"
+    //     // }, 300);
+    // }
+    // else if(course_name === 'quality-assurance-internship'){
+    //     setTimeout(function() {
+    //         courseSelect.value = "Quality Assurance Internship"
+    //         pdf_course = "quality_assurance_internship"
+    //     }, 300);
+    // }
 
 
     // Show terms and conditions modal on submit btn
@@ -89,7 +97,7 @@ if (internshipForm && formSubmitBtn) {
         event.preventDefault();
         // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
-        window.location.reload();
+        // window.location.reload();
     });
 
     pdf_button.forEach(item => {
@@ -102,7 +110,7 @@ if (internshipForm && formSubmitBtn) {
 
     error_modal_close_btn.addEventListener('click', function(event) {
         $('#error_modal').modal('hide');
-        window.location.reload();
+        // window.location.reload();
     });
 
     
@@ -270,13 +278,16 @@ function submitForm(formData) {
             if (url) {
                 window.location = url;
             }
-            else if(response.payment_pending == true){
+            else if(response.payment_pending){
+                console.log("response payment pending",response)
                 openErrorPopup(response)
             }
-            else if(response.duplicate_user == true){
+            else if(response.duplicate_user){
+                console.log("response duplicate_user ",response)
                 openErrorPopup(response)
             }
             else if(response.limit_exceed){
+                console.log("response limit_exceed ",response)
                 const error_msg = response.error
                 const error_title = response.error_title
                 const course = response.course_name
@@ -290,6 +301,21 @@ function submitForm(formData) {
                 // $('#error_title')[0].innerText = `${error_title}`
                 // $('#error_modal').modal('show');
                 
+            }
+            else if(response.payment_cancelled){
+                $("#error_modal_submit_btn")[0].innerText = "Complete your payment";
+                $("#error_modal_submit_btn").removeClass('d-none')
+                openErrorPopup(response);
+                $("#error_modal_submit_btn").on('click', function() {
+                    const url = response.continue_payment_link;
+                    console.log("continue_payment_link",url)
+                    window.location = url;
+                    $('#custom_loader').addClass('d-none');
+                });
+            }
+
+            else{
+                console.log("payment conditon not matched in server")
             }
         },
         error: function(xhr, status, error) {
@@ -308,5 +334,8 @@ function openErrorPopup(response){
     
     $('#error_text')[0].innerText = `${error_msg}`
     $('#error_title')[0].innerText = `${error_title}`
+    $('#custom_loader').addClass('d-none');
     $('#error_modal').modal('show'); 
 }
+
+
