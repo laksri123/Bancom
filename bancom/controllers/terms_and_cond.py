@@ -32,12 +32,12 @@ class TermsAndCondition(http.Controller):
             """
             # Mapping dictionary with course name formats
             course_to_attachment = {
-                'business_analyst_internship': 'Business Analyst - Process flow.pdf',
-                'business_management_internship': 'Business Management - Process flow.pdf',
-                'digital_marketing_internship': 'Digital Marketing - Process flow.pdf',
-                'human_resource_internship': 'Human Resource - Process flow.pdf',
-                'it_internship': 'Information Technology - Process flow.pdf',
-                'quality_assurance_internship': 'Quality Assurance - Process flow.pdf',
+                'business-analyst-internship': 'Business Analyst - Process flow.pdf',
+                'business-management-internship': 'Business Management - Process flow.pdf',
+                'digital-marketing-internship': 'Digital Marketing - Process flow.pdf',
+                'human-resource-internship': 'Human Resource - Process flow.pdf',
+                'it-internship': 'Information Technology - Process flow.pdf',
+                'quality-assurance-internship': 'Quality Assurance - Process flow.pdf',
             }
 
             # Get the corresponding attachment name

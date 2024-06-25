@@ -118,7 +118,7 @@ if (internshipForm && formSubmitBtn) {
     function downloadPdf() {
         // console.log("pdf_course_name+===>",pdf_course)
         
-        const url = `/download/terms/condition/${pdf_course}`;
+        const url = `/download/terms/condition/${course_name}`;
 
         fetch(url, {
             method: 'GET',
