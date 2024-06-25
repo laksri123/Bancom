@@ -179,7 +179,7 @@
                                  <h1> Payment Status: </h1> 
                                  <h1 class="msg_text" style="color:red;"> Failed</h1>  
                              </div>
-                                        <p>YAn error occurred during the processing of your payment for <strong t-esc="tx.reference"> </strong> </p>
+                                        <p>An error occurred during the processing of your payment for <strong t-esc="tx.reference"> </strong> </p>
                     </div>
                     <!-- <t t-set="status_message">
                         <p>An error occurred during the processing of your payment.</p>

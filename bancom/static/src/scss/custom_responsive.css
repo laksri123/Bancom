@@ -13,7 +13,7 @@
 @media (max-width: 768px) {
     /* Your responsive styles go here */
    .oe_img_bg {
-    /background-image: none !important;/
+    background-image: none !important;
     }
 
    .s_allow_columns h2{
