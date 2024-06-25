@@ -54,12 +54,121 @@ class Transaction_Approve_Cancel(models.TransientModel):
 
     transaction_line_ids = fields.One2many('transaction.approve.line', 'line_id')
 
+    # def action_cancel_transaction(self):
+    #     for record in self.mapped('transaction_line_ids'):
+    #         record.write({'state': 'cancel'})
+    #         record.trans_id.write({'state': 'cancel'})
+    #     self.write({'state': 'cancel'})
+    #     return True
+
     def action_cancel_transaction(self):
+        print("action_payment_called")
+
+        # Collect invoices to be processed
+        invoices_to_process = self.env['account.move']
+
+        # Iterate through transaction lines and gather related invoices
         for record in self.mapped('transaction_line_ids'):
-            record.write({'state': 'cancel'})
-            record.trans_id.write({'state': 'cancel'})
-        self.write({'state': 'cancel'})
+            if hasattr(record, 'reference') and record.reference:
+                invoice = self.env['account.move'].search([('name', '=', record.reference)], limit=1)
+                if invoice:
+                    invoices_to_process |= invoice
+        print("invoices_to_process", invoices_to_process)
+
+        # Filter invoices to exclude those with any 'done' transactions
+        invoices_to_notify = self.env['account.move']
+        for invoice in invoices_to_process:
+            transaction_lines = self.env['transaction.approve.line'].search([('line_id', 'in', invoice.ids)])
+            if all(line.state != 'done' for line in transaction_lines):
+                invoices_to_notify |= invoice
+
+        # Cancel the transactions
+        for record in self.mapped('transaction_line_ids'):
+            print("record", record)
+        #     record.write({'state': 'cancel'})
+        #     record.trans_id.write({'state': 'cancel'})
+        # self.write({'state': 'cancel'})
+        print("invoices_to_notify", invoices_to_notify)
+
+        # Send email notifications
+        for invoice in invoices_to_notify:
+            if invoice.partner_id.email:
+                self.send_cancel_notification(invoice)
+
         return True
+
+    def send_cancel_notification(self,invoice):
+        # Ensure partner has an email address
+        if not invoice.partner_id.email:
+            return
+
+        # Prepare HTML body using Mako templating
+        body = f"""
+            <html>
+            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family: Verdana, Arial, sans-serif; color: #454748; width: 100%; border-collapse: separate;">
+            <tr>
+                <td align="center">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse: separate;">
+                        <tbody>
+                            <!-- HEADER -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse: separate;">
+                                        <tr>
+                                            <td valign="middle">
+                                                <span style="font-size: 12px;">BANCOM</span><br/>
+                                                <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                                <span style="font-size: 12px;">Tech Zone 4, Near D-Mart, Greater Noida, UP</span><br/><br/>
+
+                                                <span style="font-size: 16px; font-weight: 600;">Dear {invoice.partner_id.name or ''},</span><br/><br/>
+                                                
+                                                We regret to inform you that your payment transaction for the invoice (Ref {invoice.name or 'n/a'}) has been canceled.<br/><br/>
+                                                
+                                                If you have any questions, please contact us at {self.env.user.company_id.email or self.env.user.email}.<br/><br/>
+
+                                                Best regards,<br/>
+                                                {self.env.user.company_id.name}
+                                            </td>
+                                            <td valign="middle" align="right">
+                                                <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" alt="{self.env.user.company_id.name}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="text-align:center;">
+                                                <hr width="100%" style="background-color:rgb(204, 204, 204); border: medium none; clear: both; display: block; font-size: 0px; min-height: 1px; line-height: 0; margin: 16px 0px 16px 0px;"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            </table>
+            </html>
+        """
+
+        # Prepare email values
+        email_values = {
+            'email_from': 'upskills@bancom.io',
+            'email_to': invoice.partner_id.email,
+            'subject': f"{self.env.user.company_id.name} Payment Cancellation for Invoice (Ref {invoice.name or 'n/a'})",
+            'body_html': body,
+            'partner_ids': [(4, invoice.partner_id.id)],  # Notify the partner
+            'attachment_ids': [],  # Optional: Attachments IDs if any
+        }
+
+        try:
+            # Create and send the email using mail.mail model
+            mail_id = self.env['mail.mail'].create(email_values)
+            mail_id.send()
+
+            self.env.cr.commit()  # Commit transaction
+        except Exception as e:
+            print(f"Error sending email: {e}")
+
+    
 
 
 class Transaction_Cancel_line(models.TransientModel):

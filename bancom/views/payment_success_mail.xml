@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <!-- Mail template are declared in a NOUPDATE block
+         so users can freely customize/delete them -->
+    <data >
+
+        <record id="custom_payment_success_mail_temp" model="mail.template">
+            <field name="name">Payment Confirmation: Invoice</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <!-- <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field> -->
+            <field name="subject">{{ object.company_id.name }} Payment Confirmation for Invoice (Ref {{ object.name or 'n/a' }})</field>
+            <field name="description">Payment confirmation sent to customers with their invoice attached</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear
+                        <t t-if="object.partner_id.parent_id">
+                            <t t-out="object.partner_id.name or ''">Customer Name</t> (<t t-out="object.partner_id.parent_id.name or ''">Parent Company Name</t>),
+                        </t>
+                        <t t-else="">
+                            <t t-out="object.partner_id.name or ''">Customer Name</t>,
+                        </t>
+                        <br /><br />
+                        This is to confirm that your payment for
+                        <t t-if="object.name">
+                            invoice <span style="font-weight:bold;" t-out="object.name or ''">INV/2021/05/0005</span>
+                        </t>
+                        <t t-else="">
+                            invoice
+                        </t>
+                        <!-- <t t-if="object.invoice_origin">
+                            (with reference: <t t-out="object.invoice_origin or ''">SUB003</t>)
+                        </t> -->
+                        amounting to <span style="font-weight:bold;" t-out="format_amount(object.amount_total, object.currency_id) or ''">$0.00</span>
+                        has been successfully processed.
+                        <br /><br />
+                        Do not hesitate to contact us if you have any questions.
+                        <br /><br />
+                        <t t-if="not is_html_empty(object.invoice_user_id.signature)">
+                            <br />
+                            <t t-out="object.invoice_user_id.signature or ''">--<br/>Bancom</t>
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="report_template" ref="account.account_invoices"/>
+            <field name="report_name">Invoice_{{ (object.name or '').replace('/','_') }}{{ object.state == 'draft' and '_draft' or '' }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+
+</odoo>
