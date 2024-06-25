@@ -37,3 +37,9 @@
   @keyframes l24 {
     100% {transform: rotate(1turn)}
   }
+
+
+/* for highlighting wrong inputs fields in the form */
+  .invalid-field {
+    border: 2px solid red;
+}

@@ -144,7 +144,7 @@ class InternshipForm(http.Controller):
                               'payment':False})
 
         else:
-            if intern_count_by_course > 200:
+            if intern_count_by_course > 20:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -159,7 +159,7 @@ class InternshipForm(http.Controller):
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
                 return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
                 
-            elif intern_count > 1:
+            elif intern_count > 20:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,

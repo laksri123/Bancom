@@ -117,7 +117,7 @@ if (internshipForm && formSubmitBtn) {
     
     function downloadPdf() {
         // console.log("pdf_course_name+===>",pdf_course)
-        
+        $('#custom_loader').removeClass('d-none');
         const url = `/download/terms/condition/${course_name}`;
 
         fetch(url, {
@@ -128,6 +128,7 @@ if (internshipForm && formSubmitBtn) {
         })
         .then(response => {
             if (response.ok) {
+                $('#custom_loader').addClass('d-none');
                 return response.blob();
             }
         //    console.log("response",response)
@@ -236,7 +237,10 @@ function validateForm() {
 
     requiredFields.forEach(field => {
         if (!field.value.trim()) {
+            field.classList.add('invalid-field');
             isValid = false;
+        } else {
+            field.classList.remove('invalid-field');
         }
     });
 
@@ -246,9 +250,28 @@ function validateForm() {
         const emailValue = emailField.value.trim();
         const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         if (!emailPattern.test(emailValue)) {
+            emailField.classList.add('invalid-field');
             isValid = false;
+        } else {
+            emailField.classList.remove('invalid-field');
         }
     }
+
+    // Number verification
+    const numberFields = internshipForm.querySelectorAll('input[type="text"][data-validation="number"]');
+    numberFields.forEach(field => {
+        const numberValue = field.value.trim();
+        const numberPattern = /^\d+$/; // Regular expression to allow only digits
+
+        if (numberValue && !numberPattern.test(numberValue)) {
+            field.classList.add('invalid-field');
+            isValid = false;
+            console.log("number is invalid");
+        } else {
+            console.log("number is valid");
+            field.classList.remove('invalid-field');
+        }
+    });
 
     return isValid;
 }

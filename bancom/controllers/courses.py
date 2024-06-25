@@ -23,7 +23,6 @@ class InternshipForm(http.Controller):
 
     @http.route('/internship/enroll/<string:course_name>', auth='public', type='http', website=True)
     def enroll(self, course_name):
-        # Map the URL course name to the dropdown value
         course_dict = {
             'business-analyst-internship': 'Business Analyst Internship',
             'business-management-internship': 'Business Management Internship',

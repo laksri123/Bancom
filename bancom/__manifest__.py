@@ -31,6 +31,8 @@
         'views/intership_form.xml',
         'views/student_form.xml',
         'views/terms_and_cond.xml',
+        'views/payment_success_mail.xml',
+        'views/payment_cancel_mail.xml',
         'views/better_luck_next_time.xml',
 
     ],
