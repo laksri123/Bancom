@@ -69,7 +69,19 @@
         </xpath>
        </template>
 
-
+       <template id="custom_checkout_inherit" inherit_id="payment.checkout">
+            <xpath expr="//form[@name='o_payment_checkout']" position="before">
+                <div class="custom-info border mt-4 p-2">
+                    <h4 class="fwb">Payment Instructions:</h4>
+                    <ul type="disc">
+                        <li>You will be redirected to a secure third-party payment gateway.</li>
+                        <li>Please avoid refreshing the page while your payment is being processed.</li>
+                        <li>Payment processing may take up to 10 minutes. If the screen appears stuck, please go back and try again.</li>
+                        <li>If your payment is deducted but fails to process, the amount will be refunded within 7 business days.</li>
+                    </ul>
+                </div>
+            </xpath>
+        </template>
 
         <template id="confirm_inherit" inherit_id="payment.confirm">
             <!-- Use XPath to locate and remove the transaction_status call -->
