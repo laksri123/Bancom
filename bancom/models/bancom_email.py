@@ -73,26 +73,22 @@ class AccountMove(models.Model):
         self.send_success_enrollment_mail_to_intern()
         self.send_success_enrollment_mail_to_admin()
         super(AccountMove, self).payment_action_capture()   
-  
 
-    def send_custom_invoice_mail(self):    
+
+    def send_custom_invoice_mail(self):
         email_from = 'upskills@bancom.io'
         email_to = self.partner_id.email 
-        
         template_id = self.env.ref('bancom.custom_payment_success_mail_temp').id
         template = self.env['mail.template'].sudo().browse(template_id)
-        
         if template:
                 email_values = {
                     'email_to': email_to,
                     'email_from': email_from,
                 }
-    
                 try:
                     template.send_mail(self.id, force_send=True, email_values=email_values)
                 except Exception as e:
-                    print(f"Error sending email: {e}")        
-
+                    print(f"Error sending email: {e}")
         else:
             print("Mail template not found or template_id is incorrect")
 
