@@ -21,16 +21,17 @@
             <notebook>
               <page name="transaction_line" string="Transaction">
                   <field name="transaction_line_ids">
-                    <tree>
-                      <field name="trans_id"/>
-                      <field name="reference"/>
-                      <field name="create_date"/>
-                      <field name="provider_id"/>
-                      <field name="partner_id"/>
-                      <field name="partner_name"/>
-                      <field name="amount"/>
-                      <field name="fees"/>
-                      <field name="state"/>
+                    <tree editable="bottom">
+                      <field name="select"/>
+                      <field name="trans_id" readonly="1" force_save="1"/>
+                      <field name="reference" readonly="1" force_save="1"/>
+                      <field name="create_date" readonly="1" force_save="1"/>
+                      <field name="provider_id" readonly="1" force_save="1"/>
+                      <field name="partner_id" readonly="1" force_save="1"/>
+                      <field name="partner_name" readonly="1" force_save="1"/>
+                      <field name="amount" readonly="1" force_save="1"/>
+                      <field name="fees" readonly="1" force_save="1"/>
+                      <field name="state" readonly="1" force_save="1"/>
                     </tree>
                   </field>
               </page>
