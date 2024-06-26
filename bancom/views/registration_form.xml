@@ -63,7 +63,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" />
+                                                                    <input id="contact2"  type="number" class="form-control s_website_form_input" required="1" name="phone" />
                                                                 </div>
                                                             </div>
                                                         </div> 
@@ -74,7 +74,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="contact3" type="email" class="form-control s_website_form_input" name="email_from" required="" />
+                                                                    <input id="contact3" type="email" class="form-control s_website_form_input" name="email_from" required="1" />
                                                                 </div>
                                                             </div>
                                                         </div>

@@ -62,7 +62,6 @@ class Transaction_Approve_Cancel(models.TransientModel):
     #     return True
 
     def action_cancel_transaction(self):
-        print("action_payment_called")
 
         # Collect invoices to be processed
         invoices_to_process = self.env['account.move']
@@ -73,7 +72,6 @@ class Transaction_Approve_Cancel(models.TransientModel):
                 invoice = self.env['account.move'].search([('name', '=', record.reference)], limit=1)
                 if invoice:
                     invoices_to_process |= invoice
-        print("invoices_to_process", invoices_to_process)
 
         # Filter invoices to exclude those with any 'done' transactions
         invoices_to_notify = self.env['account.move']
@@ -84,11 +82,9 @@ class Transaction_Approve_Cancel(models.TransientModel):
 
         # Cancel the transactions
         for record in self.mapped('transaction_line_ids'):
-            print("record", record)
         #     record.write({'state': 'cancel'})
         #     record.trans_id.write({'state': 'cancel'})
         # self.write({'state': 'cancel'})
-        print("invoices_to_notify", invoices_to_notify)
 
         # Send email notifications
         for invoice in invoices_to_notify:

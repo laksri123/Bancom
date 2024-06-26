@@ -1,11 +1,3 @@
-$(window).on('load', function() {
-    console.log("Window loaded");
-});
-
-$(document).ready(function() {
-    console.log("Document ready",$(window));
-});
-
 const internshipForm = document.getElementById('intern_contactus_form');
 const formSubmitBtn = document.getElementById('submit_btn');
 const termsModal = document.getElementById('termsModal');
@@ -102,7 +94,6 @@ if (internshipForm && formSubmitBtn) {
 
     pdf_button.forEach(item => {
         item.addEventListener('click', function(event) {
-            console.log("pdf_button called");
             event.preventDefault();       
             downloadPdf();
         });
@@ -266,9 +257,7 @@ function validateForm() {
         if (numberValue && !numberPattern.test(numberValue)) {
             field.classList.add('invalid-field');
             isValid = false;
-            console.log("number is invalid");
         } else {
-            console.log("number is valid");
             field.classList.remove('invalid-field');
         }
     });
