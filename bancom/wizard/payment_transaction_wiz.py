@@ -80,7 +80,6 @@ class Transaction_Approve_Cancel(models.TransientModel):
         # Cancel the transactions
         for record in self.mapped('transaction_line_ids'):
             if record.select:
-                print("record", record)
                 record.write({'state': 'cancel'})
                 record.trans_id.write({'state': 'cancel'})
         self.write({'state': 'cancel'})
@@ -112,17 +111,22 @@ class Transaction_Approve_Cancel(models.TransientModel):
                                                 <span style="font-size: 12px;">BANCOM</span><br/>
                                                 <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                                 <span style="font-size: 12px;">Tech Zone 4, Near D-Mart, Greater Noida, UP</span><br/><br/>
-
+        
                                                 <span style="font-size: 16px; font-weight: 600;">Dear {invoice.partner_id.name or ''},</span><br/><br/>
                                                 
                                                 We regret to inform you that your payment transaction for the invoice (Ref {invoice.name or 'n/a'}) has been canceled.<br/><br/>
                                                 
-                                                If you have any questions, please contact us at {self.env.user.company_id.email or self.env.user.email}.<br/><br/>
-
+                                                To ensure that your payment is processed correctly, please follow the instructions below to repay:<br/><br/>
+                                            
+                                                1. Visit our website and re-submit the internship form again.<br/>
+                                                2. Select the option to make a payment and follow the steps to complete the transaction.<br/><br/>
+                                                
+                                                If you encounter any issues, please contact us at {self.env.user.company_id.email or self.env.user.email}.<br/><br/>
+        
                                                 Best regards,<br/>
                                                 {self.env.user.company_id.name}
                                             </td>
-                                            <td valign="middle" align="right">
+                                            <td valign="middle" align="right" style="display:flex">
                                                 <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" alt="{self.env.user.company_id.name}"/>
                                             </td>
                                         </tr>
@@ -134,6 +138,7 @@ class Transaction_Approve_Cancel(models.TransientModel):
                                     </table>
                                 </td>
                             </tr>
+
                         </tbody>
                     </table>
                 </td>
@@ -141,6 +146,7 @@ class Transaction_Approve_Cancel(models.TransientModel):
             </table>
             </html>
         """
+        
 
         # Prepare email values
         email_values = {

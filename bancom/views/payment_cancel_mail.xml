@@ -1,26 +1,71 @@
 <?xml version="1.0" ?>
 <odoo>
-    <data noupdate="1">
+    <data>
        <record id="custom_payment_cancel_mail_temp" model="mail.template">
             <field name="name">Payment Cancellation: Invoice</field>
             <field name="model_id" ref="account.model_account_move"/>
             <field name="subject">{{ object.company_id.name }} Payment Cancellation for Invoice (Ref {{ object.name or 'n/a' }})</field>
             <field name="description">Notification sent when payment transaction for invoice is canceled</field>
             <field name="body_html" type="html">
-                <div style="margin: 0px; padding: 0px;">
-                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
-                        Dear {{ object.partner_id.name or 'Customer' }},
-                        <br /><br />
-                        We regret to inform you that your payment transaction for
-                        invoice <span style="font-weight:bold;">{{ object.name or 'n/a' }}</span> has been canceled.
-                        <br /><br />
-                        If you have any questions, please contact us at {{ object.company_id.email or user.email }}.
-                        <br /><br />
-                        Best regards,
-                        <br/>
-                        {{ object.company_id.name }}
-                    </p>
-                </div>
+                  <div style="margin: 0px; padding: 0px;">
+                            <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle">
+                                            <span style="font-size: 12px;">BANCOM</span><br/>
+                                            <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                            <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
+
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
+                                        </td><td valign="middle" align="right">
+                                            <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                        </td></tr>
+                                        <tr><td colspan="2" style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                            Dear {{ object.partner_id.name or 'Customer' }},
+                            <br /><br />
+                            We regret to inform you that your payment transaction for
+                            invoice <span style="font-weight:bold;">{{ object.name or 'n/a' }}</span> has been canceled.
+                            <br /><br />
+                            To ensure that your payment is processed correctly, please follow the instructions below to repay:
+                            <br /><br />
+                            1. Visit our website and submit the internship enrollment form again.
+                            <br />
+                            2. Select the option to make a payment and follow the steps to complete the transaction.
+                            <br /><br />
+                            If you encounter any issues, please contact our support team at {{ object.company_id.email or user.email }} or call us at [Phone Number].
+                            <br /><br />
+                            We appreciate your prompt attention to this matter and apologize for any inconvenience caused.
+                            <br /><br />
+                            Best regards,
+                            <br/>
+                            {{ object.company_id.name }}
+                        </p>
+
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle" align="left">
+                                            <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                        </td></tr>
+                                        <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                            <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                            <t t-if="object.user_id.company_id.email">
+                                                | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                            </t>
+                                            <t t-if="object.user_id.company_id.website">
+                                                | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
+                                            </t>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                    </div>
             </field>
             <field name="lang">{{ object.partner_id.lang }}</field>
             <field name="auto_delete" eval="True"/>

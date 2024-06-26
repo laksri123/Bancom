@@ -25,6 +25,7 @@ class BetterLuckMessage(http.Controller):
 
     @http.route('/better-luck/<string:course_name>', auth='public', type='http', website=True, csrf=False)
     def redirect_to_better_luck(self,course_name):
+        print("===========course limit page")
 
         course_dict = {
             'business_analyst_internship': 'Business Analyst Internship',
@@ -37,3 +38,8 @@ class BetterLuckMessage(http.Controller):
 
         course = course_dict.get(course_name)
         return http.request.render('bancom.better_luck_next_time', {'course': course})
+
+
+    @http.route('/enrollment/full', auth='public', type='http', website=True, csrf=False)
+    def redirect_to_enrollment_full(self):
+        return http.request.render('bancom.enrollment_full_temp')    

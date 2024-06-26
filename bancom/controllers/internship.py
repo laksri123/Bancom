@@ -144,7 +144,7 @@ class InternshipForm(http.Controller):
                               'payment':False})
 
         else:
-            if intern_count_by_course > 20:
+            if intern_count_by_course > 5:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -157,9 +157,9 @@ class InternshipForm(http.Controller):
                 normalized_course_name = course.replace(' ', '_').lower()
                 # return request.redirect('/better-luck/%s' % kwargs.get('course'))
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
-                return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
+                return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'course_limit_exceed': True})
                 
-            elif intern_count > 20:
+            elif intern_count > 10:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -171,7 +171,7 @@ class InternshipForm(http.Controller):
                 })  
                 normalized_course_name = course.replace(' ', '_').lower()
                 msg = "The total user limit has been exceeded. We have saved your details and will notify you when a spot becomes available."
-                return json.dumps({'error': msg,'error_title':"Users Limit Exceed","course_name":normalized_course_name ,'limit_exceed': True})
+                return json.dumps({'error': msg,'error_title':"Users Limit Exceed","course_name":normalized_course_name ,'total_limit_exceed': True})
     
             else :
                     # creating partner record

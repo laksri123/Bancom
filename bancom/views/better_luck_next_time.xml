@@ -27,7 +27,7 @@
                             <div class="content">
                               <div class="wrapper-1">
                                 <div class="wrapper-2">
-                                     <h1 id="better_luck_title">Better luck next time!</h1>
+                                     <h1 class="better_luck_title">Better luck next time!</h1>
                                         <p>
                                             Unfortunately, the registration for the <strong><t t-esc="course"/></strong> is currently full. 
                         

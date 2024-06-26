@@ -23,7 +23,7 @@
     padding :30px;
     text-align:center;
   }
-  #better_luck_title{
+  .better_luck_title{
     font-family: 'Kaushan Script', cursive;
     font-size:4em;
     letter-spacing:3px;
