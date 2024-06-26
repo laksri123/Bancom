@@ -62,39 +62,32 @@ class Transaction_Approve_Cancel(models.TransientModel):
     #     return True
 
     def action_cancel_transaction(self):
-        print("action_payment_called")
-
         # Collect invoices to be processed
         invoices_to_process = self.env['account.move']
-
         # Iterate through transaction lines and gather related invoices
         for record in self.mapped('transaction_line_ids'):
-            if hasattr(record, 'reference') and record.reference:
-                invoice = self.env['account.move'].search([('name', '=', record.reference)], limit=1)
-                if invoice:
-                    invoices_to_process |= invoice
-        print("invoices_to_process", invoices_to_process)
-
+            if record.select:
+                if hasattr(record, 'reference') and record.reference:
+                    invoice = self.env['account.move'].search([('name', '=', record.reference.split('-')[0])], limit=1)
+                    if invoice:
+                        invoices_to_process |= invoice
         # Filter invoices to exclude those with any 'done' transactions
         invoices_to_notify = self.env['account.move']
         for invoice in invoices_to_process:
             transaction_lines = self.env['transaction.approve.line'].search([('line_id', 'in', invoice.ids)])
             if all(line.state != 'done' for line in transaction_lines):
                 invoices_to_notify |= invoice
-
         # Cancel the transactions
         for record in self.mapped('transaction_line_ids'):
-            print("record", record)
-        #     record.write({'state': 'cancel'})
-        #     record.trans_id.write({'state': 'cancel'})
-        # self.write({'state': 'cancel'})
-        print("invoices_to_notify", invoices_to_notify)
-
+            if record.select:
+                print("record", record)
+                record.write({'state': 'cancel'})
+                record.trans_id.write({'state': 'cancel'})
+        self.write({'state': 'cancel'})
         # Send email notifications
         for invoice in invoices_to_notify:
             if invoice.partner_id.email:
                 self.send_cancel_notification(invoice)
-
         return True
 
     def send_cancel_notification(self,invoice):
@@ -158,7 +151,6 @@ class Transaction_Approve_Cancel(models.TransientModel):
             'partner_ids': [(4, invoice.partner_id.id)],  # Notify the partner
             'attachment_ids': [],  # Optional: Attachments IDs if any
         }
-
         try:
             # Create and send the email using mail.mail model
             mail_id = self.env['mail.mail'].create(email_values)
@@ -203,3 +195,4 @@ class Transaction_Cancel_line(models.TransientModel):
     fees = fields.Monetary(
         string="Fees", currency_field='currency_id',
         help="The fees amount; set by the system as it depends on the provider",)
+    select = fields.Boolean(string="Select #")
