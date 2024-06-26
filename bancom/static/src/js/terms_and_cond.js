@@ -250,6 +250,20 @@ function validateForm() {
         }
     }
 
+    // College name validation (no hyperlinks, paragraphs, numbers, special characters, etc.)
+    const collegeNameField = internshipForm.querySelector('input[name="college_name"]');
+    if (collegeNameField) {
+        const collegeNameValue = collegeNameField.value.trim();
+        const invalidCharacters = /^[a-zA-Z\s]+$/;
+        console.log('College Name:', collegeNameValue);
+        if (!invalidCharacters.test(collegeNameValue)) {
+            collegeNameField.classList.add('invalid-field');
+            isValid = false;
+        } else {
+            collegeNameField.classList.remove('invalid-field');
+        }
+    }
+
     // Message verification (no hyperlinks, paragraphs, numbers, special characters)
     const messageField = internshipForm.querySelector('textarea[name="message"]');
     if (messageField) {
