@@ -236,6 +236,34 @@ function validateForm() {
         }
     });
 
+    // name verification( no hyperlinks, paragraphs, numbers, special characters)
+    const nameField = internshipForm.querySelector('input[name="full_name"]');
+    if (nameField) {
+        const nameValue = nameField.value.trim();
+        const namePattern = /^[a-zA-Z\s]+$/;
+
+        if (!namePattern.test(nameValue)) {
+            nameField.classList.add('invalid-field');
+            isValid = false;
+        } else {
+            nameField.classList.remove('invalid-field');
+        }
+    }
+
+    // Message verification (no hyperlinks, paragraphs, numbers, special characters)
+    const messageField = internshipForm.querySelector('textarea[name="message"]');
+    if (messageField) {
+        const messageValue = messageField.value.trim();
+        const messagePattern = /^[a-zA-Z\s]+$/; // Regular expression to allow only letters and spaces
+
+        if (!messagePattern.test(messageValue)) {
+            messageField.classList.add('invalid-field');
+            isValid = false;
+        } else {
+            messageField.classList.remove('invalid-field');
+        }
+    }
+
     // Email verification
     const emailField = internshipForm.querySelector('input[type="email"]');
     if (emailField) {
@@ -249,19 +277,19 @@ function validateForm() {
         }
     }
 
-    // Number verification
-    const numberFields = internshipForm.querySelectorAll('input[type="text"][data-validation="number"]');
-    numberFields.forEach(field => {
-        const numberValue = field.value.trim();
-        const numberPattern = /^\d+$/; // Regular expression to allow only digits
+    // Contact number verification
+    const contactField = internshipForm.querySelector('input[name="contact_no"]');
+    if (contactField) {
+        const contactValue = contactField.value.trim();
+        const contactPattern = /^\d{10}$/; 
 
-        if (numberValue && !numberPattern.test(numberValue)) {
-            field.classList.add('invalid-field');
+        if (!contactPattern.test(contactValue)) {
+            contactField.classList.add('invalid-field');
             isValid = false;
         } else {
-            field.classList.remove('invalid-field');
+            contactField.classList.remove('invalid-field');
         }
-    });
+    }
 
     return isValid;
 }
@@ -298,21 +326,21 @@ function submitForm(formData) {
                 // console.log("response duplicate_user ",response)
                 openErrorPopup(response)
             }
-            else if(response.limit_exceed){
-                // console.log("response limit_exceed ",response)
+            else if(response.course_limit_exceed){
+                // console.log("course limit_exceed ",response)
+                const error_msg = response.error
+                const error_title = response.error_title
+                const course = response.course_name
+                    
+                window.location.href = `/better-luck/${course}`;
+            }
+            else if (response.total_limit_exceed){
+                // console.log("total limit exceed ",response)
                 const error_msg = response.error
                 const error_title = response.error_title
                 const course = response.course_name
                      
-                window.location.href = `/better-luck/${course}`;
-                // console.log("error_msg===>",error_msg)
-                // console.log("limit exceeded")
-               
-                // console.log('error_msg_modal', $('#error_text'))
-                // $('#error_text')[0].innerText = `${error_msg}`
-                // $('#error_title')[0].innerText = `${error_title}`
-                // $('#error_modal').modal('show');
-                
+                window.location.href = `/enrollment/full`;
             }
             else if(response.payment_cancelled){
                 $("#error_modal_submit_btn")[0].innerText = "Complete your payment";

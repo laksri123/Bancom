@@ -83,3 +83,18 @@
     height: 630px;
   }
 }
+
+
+@media (min-width: 1440px){
+
+  section.s_text_image.o_colored_level.o_snippet_mobile_invisible.oe_img_bg.o_bg_img_center{
+
+    height: 630px !important;
+  
+  }
+ 
+ h1 .text-800 span {
+        font-size: 50px !important;
+        }
+
+    }
