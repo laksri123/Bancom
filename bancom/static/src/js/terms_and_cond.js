@@ -119,7 +119,6 @@ if (internshipForm && formSubmitBtn) {
         })
         .then(response => {
             if (response.ok) {
-                $('#custom_loader').addClass('d-none');
                 return response.blob();
             }
         //    console.log("response",response)
@@ -134,6 +133,8 @@ if (internshipForm && formSubmitBtn) {
             document.body.appendChild(a);
             a.click();
             window.URL.revokeObjectURL(url);
+            $('#custom_loader').addClass('d-none');
+            
         })
         .catch(error => {
             console.error('There was a problem with the fetch operation:', error);
