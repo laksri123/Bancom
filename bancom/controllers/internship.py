@@ -35,31 +35,33 @@ class InternshipForm(http.Controller):
     # /internship/form/<string:model_name>
     @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def website_form(self, model_name, **kwargs):
+        return self._handle_internship_form(model_name, **kwargs)
         # Partial CSRF check, only performed when session is authenticated, as there
         # is no real risk for unauthenticated sessions here. It's a common case for
         # embedded forms now: SameSite policy rejects the cookies, so the session
         # is lost, and the CSRF check fails, breaking the post for no good reason.
-        csrf_token = request.params.pop('csrf_token', None)
-        if request.session.uid and not request.validate_csrf(csrf_token):
-            raise BadRequest('Session expired (invalid CSRF token)')
+        
+        # csrf_token = request.params.pop('csrf_token', None)
+        # if request.session.uid and not request.validate_csrf(csrf_token):
+        #     raise BadRequest('Session expired (invalid CSRF token)')
 
-        try:
-            # The except clause below should not let what has been done inside
-            # here be committed. It should not either roll back everything in
-            # this controller method. Instead, we use a savepoint to roll back
-            # what has been done inside the try clause.
-            with request.env.cr.savepoint():
-                if request.env['ir.http']._verify_request_recaptcha_token('website_form'):
-                    # request.params was modified, update kwargs to reflect the changes
-                    kwargs = dict(request.params)
-                    kwargs.pop('model_name')
-                    return self._handle_internship_form(model_name, **kwargs)
-            error = _("Suspicious activity detected by Google reCaptcha.")
-        except (ValidationError, UserError) as e:
-            error = e.args[0]
-        return json.dumps({
-            'error': error,
-        })
+        # try:
+        #     # The except clause below should not let what has been done inside
+        #     # here be committed. It should not either roll back everything in
+        #     # this controller method. Instead, we use a savepoint to roll back
+        #     # what has been done inside the try clause.
+        #     with request.env.cr.savepoint():
+        #         if request.env['ir.http']._verify_request_recaptcha_token('website_form'):
+        #             # request.params was modified, update kwargs to reflect the changes
+        #             kwargs = dict(request.params)
+        #             kwargs.pop('model_name')
+        #             return self._handle_internship_form(model_name, **kwargs)
+        #     error = _("Suspicious activity detected by Google reCaptcha.")
+        # except (ValidationError, UserError) as e:
+        #     error = e.args[0]
+        # return json.dumps({
+        #     'error': error,
+        # })
 
     def _handle_internship_form(self, model_name, **kwargs):
         # Set CORS headers
