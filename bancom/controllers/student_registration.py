@@ -42,7 +42,7 @@ class RegistrationForm(http.Controller):
             # this controller method. Instead, we use a savepoint to roll back
             # what has been done inside the try clause.
             with request.env.cr.savepoint():
-                if request.env['ir.http']._verify_request_recaptcha_token('student_registration_website_form'):
+                if request.env['ir.http']._verify_request_recaptcha_token('website_form'):
                     # request.params was modified, update kwargs to reflect the changes
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
