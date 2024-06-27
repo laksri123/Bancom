@@ -138,6 +138,31 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <!-- <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                        <div style="width: 200px;" class="s_website_form_label"></div>
+                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit</button>
+                                                        <span id="s_website_form_result"></span>
+                                                    </div> -->
+
+
+                                                    <div class="col-12 s_website_form_recaptcha" data-name="Recaptcha Legal">
+                                                        <div style="width: auto" class="s_website_form_label"></div>
+                                                        <div class="col-sm">
+                                                            <small class="o_recaptcha_legal_terms">
+                                                                Protected by reCAPTCHA,
+                                                                <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+                                                                &amp;
+                                                                <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+                                                                apply.
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                        <div style="width: 200px;" class="s_website_form_label"></div>
+                                                        <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send" data-bs-original-title="" title="">Submit</a>
+                                                        <span id="s_website_form_result"></span>
+                                                    </div> -->
+
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
                                                         <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit</button>
