@@ -53,7 +53,7 @@ class InternshipForm(http.Controller):
                     # request.params was modified, update kwargs to reflect the changes
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
-                    return self._handle_internship_form(**kwargs)
+                    return self._handle_internship_form(model_name, **kwargs)
             error = _("Suspicious activity detected by Google reCaptcha.")
         except (ValidationError, UserError) as e:
             error = e.args[0]
@@ -61,7 +61,7 @@ class InternshipForm(http.Controller):
             'error': error,
         })
 
-    def _handle_internship_form(self,**kwargs):
+    def _handle_internship_form(self, model_name, **kwargs):
         # Set CORS headers
         response = http.Response()
         response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
