@@ -31,7 +31,9 @@ class InternshipForm(http.Controller):
     #     return  self._handle_internship_form(**kwargs)
 
 
-    @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
+
+    # /internship/form/<string:model_name>
+    @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def website_form(self, model_name, **kwargs):
         # Partial CSRF check, only performed when session is authenticated, as there
         # is no real risk for unauthenticated sessions here. It's a common case for

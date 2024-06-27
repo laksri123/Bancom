@@ -315,8 +315,8 @@ function submitForm(formData) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
     const model_name = 'student_internship';
-    // const payment_page_url = '/internship/form/' + model_name;
-    const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
+    // const payment_page_url = '/internship/form/' + model_name;  /form/website/<string:model_name>
+    const payment_page_url = 'https://bancom.io/form/website/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
         url: payment_page_url,
