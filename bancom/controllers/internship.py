@@ -26,21 +26,21 @@ class InternshipForm(http.Controller):
     def customer_reg(self):
         return http.request.render('bancom.internship_website_form')
 
-    # @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
-    # def internship_website_form(self, model_name, **kwargs):
-    #     return  self._handle_internship_form(**kwargs)
+    @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
+    def internship_website_form(self, model_name, **kwargs):
+        return  self._handle_internship_form(**kwargs)
 
 
 
     # /internship/form/<string:model_name>
-    @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
-    def website_form(self, model_name, **kwargs):
-        return self._handle_internship_form(model_name, **kwargs)
+    # @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
+    # def website_form(self, model_name, **kwargs):
+    #     return self._handle_internship_form(model_name, **kwargs)
         # Partial CSRF check, only performed when session is authenticated, as there
         # is no real risk for unauthenticated sessions here. It's a common case for
         # embedded forms now: SameSite policy rejects the cookies, so the session
         # is lost, and the CSRF check fails, breaking the post for no good reason.
-        
+
         # csrf_token = request.params.pop('csrf_token', None)
         # if request.session.uid and not request.validate_csrf(csrf_token):
         #     raise BadRequest('Session expired (invalid CSRF token)')
@@ -63,7 +63,7 @@ class InternshipForm(http.Controller):
         #     'error': error,
         # })
 
-    def _handle_internship_form(self, model_name, **kwargs):
+    def _handle_internship_form(self, **kwargs):
         # Set CORS headers
         response = http.Response()
         response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
