@@ -52,11 +52,11 @@
                                                     </div>
                                                 </div>    -->
 
-
+                                        <!-- <script src="https://www.google.com/recaptcha/api.js?render=6LcuxgEqAAAAAEPOWaEmQu7UJ7Qf1F6QAUlJ-jdt"></script> -->
 
                                         <div class="container">
                                             <form id="intern_contactus_form" action="/mail/action/student_internship" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-pre-fill="true">
-
+ 
                                                 <!-- <form id="intern_contactus_form" data-mark="*" data-model_name="mail.mail" data-pre-fill="true"> -->
                                                 <div class="s_website_form_rows row s_col_no_bgcolor">
                                                     <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="char">
@@ -122,7 +122,7 @@
                                                                 <span class="s_website_form_mark"> *</span>
                                                             </label>
                                                             <div class="">
-                                                                <input id="contact_no" type="number" class="form-control s_website_form_input" data-validation="number" name="contact_no" required="1" />
+                                                                <input id="contact_no" type="text" maxlength="10" pattern="\d{10}" class="form-control s_website_form_input" data-validation="number" name="contact_no" required="1" />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -138,44 +138,96 @@
                                                             </div>
                                                         </div>
                                                     </div>
+
+
+                                                    <div class="col-12 s_website_form_recaptcha" data-name="Recaptcha Legal">
+                                                        <div style="width: auto" class="s_website_form_label"></div>
+                                                        <div class="col-sm">
+                                                            <small class="o_recaptcha_legal_terms">
+                                                                Protected by reCAPTCHA,
+                                                                <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+                                                                &amp;
+                                                                <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+                                                                apply.
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                        <div style="width: 200px;" class="s_website_form_label"></div>
+                                                        <a href="#"   id='submit_btn' role="button" class="btn btn-primary btn-lg s_website_form_send" data-bs-original-title="" title="">Submit</a>
+                                                        <span id="s_website_form_result"></span>
+                                                    </div> -->
+
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
+                                                         <!-- <input type="text" class="d-none" name="recaptcha_token" id="recaptcha_token"/> -->
                                                         <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit</button>
                                                         <span id="s_website_form_result"></span>
                                                     </div>
+                                                                                                        
 
                                                 </div>
                                             </form>
+<!-- <script>
+            document.getElementById('intern_contactus_form').addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent the default form submission
+            
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LcuxgEqAAAAAEPOWaEmQu7UJ7Qf1F6QAUlJ-jdt', {action: 'submit'}).then(function(token) {
+                        // Add the token to the hidden input
+                        document.getElementById('recaptcha_token').value = token;
+            
+                        // Submit the form
+                        document.getElementById('intern_contactus_form').submit();
+                    });
+                });
+            });
+</script> -->
                                         </div>
 
                                         <!-- terms and conditon modal starts here -->
                                         <div class="modal fade" id="termsModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                             <div class="modal-dialog">
-                                                <div class="modal-content">
+                                                    document.getElementById('course_ba').style.display = 'flex';            <div class="modal-content">
                                                     <div class="modal-header">
                                                         <h1 class="modal-title fs-5 fw-medium" id="staticBackdropLabel">Terms and Condition</h1>
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <div id="course_ba" style="display: none;">
-                                                            <p>
+                                                        <div id="course_ba" class="d-flex gap-3 flex-column" >
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -186,32 +238,47 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
                                                             <!-- <div class="text-center">
                                                                 <button class="btn btn-primary pdf_btn">Download Course Details</button>
                                                             </div> -->
                                                         </div>
 
-                                                        <div id="course_qa" style="display: none;">
-                                                            <p> 
+                                                        <!-- <div id="course_qa" style="display: none;" class="d-flex gap-3 flex-column">
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -222,29 +289,45 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
-                                                        </div>
-
-                                                        <div id="course_dm" style="display: none;">
-                                                            <p> 
+                                                        </div> -->
+<!-- 
+                                                        <div id="course_dm" style="display: none;" class="d-flex gap-3 flex-column" >
+                                                          
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -255,32 +338,46 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
-                                                            <!-- <div class="text-center">
-                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
-                                                            </div> -->
-                                                        </div>
-
-                                                        <div id="course_hm" style="display: none;">
-                                                            <p> 
+                                                           
+                                                        </div> -->
+<!-- 
+                                                        <div id="course_hm" style="display: none;" class="d-flex gap-3 flex-column">
+                                                            
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -291,32 +388,47 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
-                                                            <!-- <div class="text-center">
-                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
-                                                            </div> -->
-                                                        </div>
-
-                                                        <div id="course_bm" style="display: none;">
-                                                            <p> 
+                                                            
+                                            
+                                                        </div> -->
+<!-- 
+                                                        <div id="course_bm" style="display: none;" class="d-flex gap-3 flex-column">
+                                                            
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -327,32 +439,46 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
-                                                            <!-- <div class="text-center">
-                                                                <button class="btn btn-primary pdf_btn">Download PDF</button>
-                                                            </div> -->
-                                                        </div>
-
-                                                        <div id="course_it" style="display: none;">
-                                                            <p> 
+                                    
+                                                        </div> -->
+<!-- 
+                                                        <div id="course_it" style="display: none;" class="d-flex gap-3 flex-column">
+                                                            
                                                                 <body>
-                                                                   <h4>Attendance</h4>
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
                                                                    <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
-                                                                   <h4>Course Duration</h4>
+                                                                </div> 
+                                                                <div>  
+                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
                                                                    <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
-                                                                   <h4>Fees</h4>
+                                                                </div> 
+                                                                <div>     
+                                                                   <p class='fs-5 fw-bold'>Fees:</p>
                                                                    <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
-                                                                   <h4>Work Policy</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
                                                                    <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
-                                                                   <h4>Equipment</h4>
+                                                                </div> 
+                                                                <div>       
+                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
                                                                    <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
-                                                                   <h4>Intellectual Property</h4>
+                                                                </div> 
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
                                                                    <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
-                                                                   <h4>Conduct</h4>
+                                                                </div>   
+                                                                <div>   
+                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
                                                                    <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
-                                                                   <h4>Additional Policies</h4>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
                                                                    <ul>
                                                                       <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
                                                                       <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
@@ -363,9 +489,10 @@
                                                                       <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
                                                                       <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
                                                                    </ul>
+                                                                </div>
                                                                 </body>
-                                                            </p>
-                                                        </div>
+                                                            
+                                                        </div> -->
 
                                                         <!-- Default content if no course is selected -->
                                                         <div id="defaultContent" style="display: none;">
