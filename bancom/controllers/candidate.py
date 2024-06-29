@@ -44,15 +44,15 @@ class CandidateRegistrationForm(http.Controller):
                     # request.params was modified, update kwargs to reflect the changes
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
-                    return self._handle_registration_form(model_name, **kwargs)
-            error = _("Suspicious activity detected by Google reCaptcha.")
+                    return self._handle_candidate_registration_form(model_name, **kwargs)
+            error = _("Suspicious activity detected by Google reCaptcha Hellooooo.")
         except (ValidationError, UserError) as e:
             error = e.args[0]
         return json.dumps({
             'error': error,
         })
 
-    def _handle_registration_form(self,model_name,**kwargs):
+    def _handle_candidate_registration_form(self,model_name,**kwargs):
             email_from = kwargs.get('email_from')
             vals = json.loads(json.dumps(kwargs))
             crm_ob = request.env['crm.lead'].browse(vals.get('id')).sudo()

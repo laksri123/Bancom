@@ -47,7 +47,7 @@ class RegistrationForm(http.Controller):
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
                     return self._handle_student_registration_form(model_name, **kwargs)
-            error = _("Suspicious activity detected by Google reCaptcha.")
+            error = _("Suspicious activity detected by Google reCaptcha ywewescds.")
         except (ValidationError, UserError) as e:
             error = e.args[0]
         return json.dumps({

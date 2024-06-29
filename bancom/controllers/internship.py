@@ -28,42 +28,12 @@ class InternshipForm(http.Controller):
 
     @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_website_form(self, model_name, **kwargs):
+        print("kwargs====>",kwargs)
         return  self._handle_internship_form(**kwargs)
 
 
-
-    # /internship/form/<string:model_name>
-    # @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
-    # def website_form(self, model_name, **kwargs):
-    #     return self._handle_internship_form(model_name, **kwargs)
-        # Partial CSRF check, only performed when session is authenticated, as there
-        # is no real risk for unauthenticated sessions here. It's a common case for
-        # embedded forms now: SameSite policy rejects the cookies, so the session
-        # is lost, and the CSRF check fails, breaking the post for no good reason.
-
-        # csrf_token = request.params.pop('csrf_token', None)
-        # if request.session.uid and not request.validate_csrf(csrf_token):
-        #     raise BadRequest('Session expired (invalid CSRF token)')
-
-        # try:
-        #     # The except clause below should not let what has been done inside
-        #     # here be committed. It should not either roll back everything in
-        #     # this controller method. Instead, we use a savepoint to roll back
-        #     # what has been done inside the try clause.
-        #     with request.env.cr.savepoint():
-        #         if request.env['ir.http']._verify_request_recaptcha_token('website_form'):
-        #             # request.params was modified, update kwargs to reflect the changes
-        #             kwargs = dict(request.params)
-        #             kwargs.pop('model_name')
-        #             return self._handle_internship_form(model_name, **kwargs)
-        #     error = _("Suspicious activity detected by Google reCaptcha.")
-        # except (ValidationError, UserError) as e:
-        #     error = e.args[0]
-        # return json.dumps({
-        #     'error': error,
-        # })
-
-    def _handle_internship_form(self, **kwargs):
+    def _handle_internship_form(self,**kwargs):
+        
         # Set CORS headers
         response = http.Response()
         response.headers['Access-Control-Allow-Origin'] = 'https://bancom.io'
@@ -81,7 +51,7 @@ class InternshipForm(http.Controller):
         fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
-        existing_user = intern_ob.sudo().search([('email', '=', email_id)])
+        existing_user = partner_obj.sudo().search([('email', '=', email_id)])
         intern_count_by_course = intern_ob.sudo().search_count([('course', '=', course)])
         intern_count = intern_ob.sudo().search_count([])
         if existing_user:
@@ -176,7 +146,7 @@ class InternshipForm(http.Controller):
                               'payment':False})
 
         else:
-            if intern_count_by_course > 5:
+            if intern_count_by_course > 4:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -188,10 +158,110 @@ class InternshipForm(http.Controller):
                 })   
                 normalized_course_name = course.replace(' ', '_').lower()
                 # return request.redirect('/better-luck/%s' % kwargs.get('course'))
+                body = f"""
+                        <html>
+                        <field name="body_html" type="html">
+                            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle">
+                                            <span style="font-size: 12px;">BANCOM</span><br/>
+                                            <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                            <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
+
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
+                                        </td><td valign="middle" align="right">
+                                            <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                        </td></tr>
+                                        <tr><td colspan="2" style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- CONTENT -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="top" style="font-size: 13px;">
+                                            <div>
+                                                Dear <strong>{full_name}</strong>,<br/><br/>
+                                            
+                                                Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. We regret to inform you that we currently have 200 seats for the <strong>{course}</strong> course, and they are all taken. However, don’t worry! We offer many similar courses that you can consider.<br/><br/>
+
+                                                We understand how important this is for you, and we are here to help. Please reach out to our team for more information and assistance in finding the right course for you. Your satisfaction is our priority, and we will do our best to meet your needs.<br/><br/>
+                                            
+                                                We encourage you to explore other available courses and opportunities in our program. You can find more details and apply for other courses on our website: <a href="http://www.bancom.io">www.bancom.io</a>.<br/><br/>
+                                            
+                                                Please feel free to share this information with your friends and batchmates who might also be interested in participating in our program based on their preferences.<br/><br/>
+                                            
+                                                Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
+                                            
+                                                Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
+                                            
+                                                <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
+                                            </div>
+                                        </td></tr>
+                                        <tr><td style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- FOOTER -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle" align="left">
+                                            <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                        </td></tr>
+                                        <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                            <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                            <t t-if="object.user_id.company_id.email">
+                                                | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                            </t>
+                                            <t t-if="object.user_id.company_id.website">
+                                                | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
+                                            </t>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+                        </td></tr>
+                        <!-- POWERED BY -->
+                        <tr><td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                            <tr><td style="text-align: center; font-size: 13px;">
+                                Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                            </td></tr>
+                            </table>
+                        </td></tr>
+                        </table>
+                        </field>
+                        </html>
+                    """
+
+                # Prepare the email dictionary
+                email_dict = {
+                        'subject': 'Internship Enrollment Request',
+                        'body_html': body,
+                        'email_to': email_id,
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                }    
+                mail_id = request.env['mail.mail'].sudo().create(email_dict)
+                mail_id.sudo().send()                
+                
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
                 return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'course_limit_exceed': True})
-                
-            elif intern_count > 10:
+
+            elif intern_count > 50:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -200,7 +270,106 @@ class InternshipForm(http.Controller):
                     'course': course,
                     'message': message,
                     # 'partner_id':partner.id,
-                })  
+                })
+
+                body = f"""
+                        <html>
+                        <field name="body_html" type="html">
+                            <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                            <tbody>
+                                <!-- HEADER -->
+                                <tr>
+                                    <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle">
+                                            <span style="font-size: 12px;">BANCOM</span><br/>
+                                            <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                            <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/><br/>
+
+                                            <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Thank you for Applying for the BANCOM Internship Carnival!</span>
+                                        </td><td valign="middle" align="right">
+                                            <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                        </td></tr>
+                                        <tr><td colspan="2" style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- CONTENT -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="top" style="font-size: 13px;">
+                                            <div>
+                                                Dear <strong>{full_name}</strong>,<br/><br/>
+                                            
+                                                Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. Unfortunately, we regret to inform you that the registration limit has been reached and we are unable to accept more users at this time.<br/><br/>
+                                            
+                                                We encourage you to stay updated for future opportunities and new programs that we may offer. You can find more details and keep an eye on upcoming opportunities on our website: <a href="http://www.bancom.io">www.bancom.io</a>.<br/><br/>
+                                            
+                                                Please feel free to share this information with your friends and batchmates who might also be interested in participating in our future programs.<br/><br/>
+                                            
+                                                Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
+                                            
+                                                Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
+                                            
+                                                <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
+                                            </div>
+
+                                        </td></tr>
+                                        <tr><td style="text-align:center;">
+                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- FOOTER -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                        <tr><td valign="middle" align="left">
+                                            <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                        </td></tr>
+                                        <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                            <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                            <t t-if="object.user_id.company_id.email">
+                                                | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                            </t>
+                                            <t t-if="object.user_id.company_id.website">
+                                                | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://www.bancom.io</a>
+                                            </t>
+                                        </td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+                        </td></tr>
+                        <!-- POWERED BY -->
+                        <tr><td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                            <tr><td style="text-align: center; font-size: 13px;">
+                                Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                            </td></tr>
+                            </table>
+                        </td></tr>
+                        </table>
+                        </field>
+                        </html>
+                    """
+
+                # Prepare the email dictionary
+                email_dict = {
+                        'subject': 'Internship Enrollment Request',
+                        'body_html': body,
+                        'email_to': email_id,
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                }    
+                mail_id = request.env['mail.mail'].sudo().create(email_dict)
+                mail_id.sudo().send()
                 normalized_course_name = course.replace(' ', '_').lower()
                 msg = "The total user limit has been exceeded. We have saved your details and will notify you when a spot becomes available."
                 return json.dumps({'error': msg,'error_title':"Users Limit Exceed","course_name":normalized_course_name ,'total_limit_exceed': True})

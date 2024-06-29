@@ -16,53 +16,45 @@ if (internshipForm && formSubmitBtn) {
     const current_url = window.location.href.split('/')
     const course_name =  current_url[current_url.length-1]
 
-
-    // if (course_name === 'business-management-internship'){
-    //     setTimeout(function() {
-    //     courseSelect.value = "Business Management Internship"
-    //     pdf_course = "business_management_internship" 
-    // }, 300);
-    // }
-    // else if(course_name === 'business-analyst-internship'){
-    //     setTimeout(function() {
-    //         courseSelect.value = "Business Analyst Internship"
-    //         pdf_course = "business_analyst_internship" 
-    //     }, 300);
-    // }
-    // else if(course_name === 'digital-marketing-internship'){
-    //     setTimeout(function() {
-    //         courseSelect.value = "Digital Marketing Internship"
-    //         pdf_course = "digital_marketing_internship"
-    //     }, 300);
-    // }
-    // else if(course_name === 'human-resource-internship'){
-    //     setTimeout(function() {
-    //         courseSelect.value = "Human Resource Internship"
-    //         pdf_course = "human_resource_internship"
-    //     }, 300);
-    // }
-    // else if(course_name === 'it-internship' && courseSelect){
-    //     // setTimeout(function() {
-    //         courseSelect.value = "IT Internship"
-    //         pdf_course = "information_technology_internship"
-    //     // }, 300);
-    // }
-    // else if(course_name === 'quality-assurance-internship'){
-    //     setTimeout(function() {
-    //         courseSelect.value = "Quality Assurance Internship"
-    //         pdf_course = "quality_assurance_internship"
-    //     }, 300);
-    // }
-
-
     // Show terms and conditions modal on submit btn
-    formSubmitBtn.addEventListener('click', function(event) {            
+    formSubmitBtn.addEventListener('click', function(event) {  
+
             event.preventDefault();
-        if (validateForm()) {    
-            globalFormData = new FormData(internshipForm);
-            $('#termsModal').modal('show');
-        }
-        });
+            if (validateForm()) {    
+                globalFormData = new FormData(internshipForm);
+                $('#termsModal').modal('show');
+
+            }
+ 
+        });   
+
+        // function captchaValidation(globalFormData){
+        //     grecaptcha.ready(function() {
+        //         grecaptcha.execute('6LcuxgEqAAAAAEPOWaEmQu7UJ7Qf1F6QAUlJ-jdt', { action: 'submit' }).then(function(token) {
+        //             document.getElementById("recaptcha_token").value = token
+        //             globalFormData.append('recaptcha_token', token);
+
+        //             fetch('/mail/action/student_internship', {
+        //                 method: 'POST',
+        //                 data: globalFormData,
+        //                 body:globalFormData
+
+        //             }).then(response => response.json())
+        //                 .then(data => {
+        //                     if (data.status === 'success') {
+        //                         console.log("Captch worked")
+        //                         submitForm(globalFormData);
+        //                         alert('Form submitted successfully');
+        //                     } else {
+        //                         console.log("captcha data",data)
+        //                         alert('reCaptcha verification failed');
+        //                     }
+        //                 }).catch(error => {
+        //                     console.error('Error:', error);
+        //                 });
+        //         });
+        //     });
+        // }
 
     courseSelect.addEventListener('mousedown', function(e) {
             e.preventDefault();
@@ -78,8 +70,10 @@ if (internshipForm && formSubmitBtn) {
 
         // Optionally, you can proceed with form submission here
         if (globalFormData) {
-            // console.log("globalFormData",globalFormData)
-            submitForm(globalFormData);
+            console.log("globalFormData",globalFormData)
+            submitForm(globalFormData)
+            // captchaValidation(globalFormData)
+            
         } else {
             // console.log("Form data is not available.");
         }
@@ -141,84 +135,78 @@ if (internshipForm && formSubmitBtn) {
         });
     }
 
-    // Handle course selection change
-    setTimeout(function() {
-        const selectedCourse = courseSelect.value;
-        // console.log("selectedCourse",selectedCourse)
-        // Show content based on selected course
-        if (selectedCourse === 'Business Analyst Internship') {
-            document.getElementById('course_ba').style.display = 'block';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'none';
-            
-            // document.getElementById('defaultContent').style.display = 'none';
-        } else if (selectedCourse === 'Quality Assurance Internship') {
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'block';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'none';
-        }
-          else if (selectedCourse === 'Digital Marketing Internship') {
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'block';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'none';
-        }
-        else if (selectedCourse === 'Human Resource Internship') {
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'block';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'none';
-        }
+//     // Handle course selection change
+//     setTimeout(function() {
+//         const selectedCourse = courseSelect.value;
+//         if (selectedCourse === 'Business Analyst Internship') {
+//             document.getElementById('course_ba').style.display = 'flex';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         } else if (selectedCourse === 'Quality Assurance Internship') {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'block';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         }
+//           else if (selectedCourse === 'Digital Marketing Internship') {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'block';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         }
+//         else if (selectedCourse === 'Human Resource Internship') {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'block';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         }
 
-        else if (selectedCourse === 'Business Management Internship') {
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'block';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'none';
-        }
-        else if (selectedCourse === 'IT Internship') {
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_it').style.display = 'block';
-            document.getElementById('defaultContent').style.display = 'none';
-        }
+//         else if (selectedCourse === 'Business Management Internship') {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'block';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         }
+//         else if (selectedCourse === 'IT Internship') {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'block';
+//             document.getElementById('defaultContent').style.display = 'none';
+//         }
 
-        else {
-            // Default content if no course is selected
-            document.getElementById('course_ba').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_dm').style.display = 'none';
-            document.getElementById('course_hm').style.display = 'none';
-            document.getElementById('course_bm').style.display = 'none';
-            document.getElementById('course_qa').style.display = 'none';
-            document.getElementById('course_it').style.display = 'none';
-            document.getElementById('defaultContent').style.display = 'block';
-        }
-    // });
+//         else {
+//             document.getElementById('course_ba').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_dm').style.display = 'none';
+//             document.getElementById('course_hm').style.display = 'none';
+//             document.getElementById('course_bm').style.display = 'none';
+//             document.getElementById('course_qa').style.display = 'none';
+//             document.getElementById('course_it').style.display = 'none';
+//             document.getElementById('defaultContent').style.display = 'block';
+//         }
 
-}, 1000);
+// }, 1000);
 } else {
-    // console.log("Form, submit button, or terms modal element not found.");
+
 }
 
 function validateForm() {
@@ -310,7 +298,7 @@ function validateForm() {
 
 
 function submitForm(formData) {
-    // console.log("Submitting Form Data:");
+    console.log("Submitting Form Data:",formData);
     // for (const pair of formData.entries()) {
     //     console.log(pair[0] + ': ' + pair[1]);
     // }
