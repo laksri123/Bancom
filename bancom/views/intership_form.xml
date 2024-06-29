@@ -152,9 +152,9 @@
                                                             </small>
                                                         </div>
                                                     </div>
-                                                    <!-- <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
+                                                   <!--  <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
-                                                        <a href="#"   id='submit_btn' role="button" class="btn btn-primary btn-lg s_website_form_send" data-bs-original-title="" title="">Submit</a>
+                                                        <a href="#" id='submit_btn' role="button" class="btn btn-primary btn-lg s_website_form_send" data-bs-original-title="" title="">Submit</a>
                                                         <span id="s_website_form_result"></span>
                                                     </div> -->
 
