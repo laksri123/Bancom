@@ -138,7 +138,7 @@ function validateForm() {
     const messageField = internshipForm.querySelector('textarea[name="message"]');
     if (messageField) {
         const messageValue = messageField.value.trim();
-        const messagePattern = /^[a-zA-Z0-9?!@#$%^&*()\s]+$/; // Regular expression to allow only letters and spaces
+        const messagePattern = /^[a-zA-Z0-9?!@#$%^&*(),\s]+$/; // Regular expression to allow only letters and spaces
         if (!messagePattern.test(messageValue)) {
             messageField.classList.add('invalid-field');
             isValid = false;
@@ -179,6 +179,8 @@ function validateForm() {
 
 function submitForm(formData) {
     const model_name = 'student_internship';
+    // const payment_page_url = '/internship/form/' + model_name;
+    
     const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
