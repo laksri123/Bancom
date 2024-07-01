@@ -5,7 +5,7 @@
             <field name="name">Payment Cancellation: Invoice</field>
             <field name="model_id" ref="account.model_account_move"/>
             <field name="subject">{{ object.company_id.name }} Payment Cancellation for Invoice (Ref {{ object.name or 'n/a' }})</field>
-            <field name="description">Notification sent when payment transaction for invoice is canceled</field>
+            <field name="description">Notification sent when payment transaction for invoice is cancelled</field>
             <field name="body_html" type="html">
                   <div style="margin: 0px; padding: 0px;">
                             <tr>
@@ -30,7 +30,7 @@
                             Dear {{ object.partner_id.name or 'Customer' }},
                             <br /><br />
                             We regret to inform you that your payment transaction for
-                            invoice <span style="font-weight:bold;">{{ object.name or 'n/a' }}</span> has been canceled.
+                            invoice <span style="font-weight:bold;">{{ object.name or 'n/a' }}</span> has been cancelled.
                             <br /><br />
                             To ensure that your payment is processed correctly, please follow the instructions below to repay:
                             <br /><br />

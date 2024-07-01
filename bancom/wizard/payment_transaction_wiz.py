@@ -114,7 +114,7 @@ class Transaction_Approve_Cancel(models.TransientModel):
         
                                                 <span style="font-size: 16px; font-weight: 600;">Dear {invoice.partner_id.name or ''},</span><br/><br/>
                                                 
-                                                We regret to inform you that your payment transaction for the invoice (Ref {invoice.name or 'n/a'}) has been canceled.<br/><br/>
+                                                We regret to inform you that your payment transaction for the invoice (Ref {invoice.name or 'n/a'}) has been cancelled.<br/><br/>
                                                 
                                                 To ensure that your payment is processed correctly, please follow the instructions below to repay:<br/><br/>
                                             
@@ -187,7 +187,7 @@ class Transaction_Cancel_line(models.TransientModel):
     state = fields.Selection(
         string="Status",
         selection=[('draft', "Draft"), ('pending', "Pending"), ('authorized', "Authorized"),
-                   ('done', "Confirmed"), ('cancel', "Canceled"), ('error', "Error")],
+                   ('done', "Confirmed"), ('cancel', "Cancelled"), ('error', "Error")],
         default='draft', required=True, copy=False, index=True)
     amount = fields.Monetary(
         string="Amount", currency_field='currency_id', required=True)
