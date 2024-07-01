@@ -70,9 +70,9 @@ class AccountMove(models.Model):
 
     def payment_action_capture(self):
         self.send_custom_invoice_mail()
-        # self.send_success_enrollment_mail_to_intern()
-        # self.send_success_enrollment_mail_to_admin()
-        # super(AccountMove, self).payment_action_capture()   
+        self.send_success_enrollment_mail_to_intern()
+        self.send_success_enrollment_mail_to_admin()
+        super(AccountMove, self).payment_action_capture()   
 
 
     def send_custom_invoice_mail(self):

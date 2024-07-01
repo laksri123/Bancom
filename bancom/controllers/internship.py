@@ -116,11 +116,13 @@ class InternshipForm(http.Controller):
 
             # If payment process not done by user. Redirecting again to the payment link.
             else:
+                course = kwargs.get('course')
+                intern_ob = intern_ob.sudo().search([('email', '=', email_id)], limit=1, order="id desc")
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
-
+                intern_ob.write({'course': course})
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
                 else:
@@ -146,7 +148,7 @@ class InternshipForm(http.Controller):
                               'payment':False})
 
         else:
-            if intern_count_by_course > 4:
+            if intern_count_by_course > 3:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
@@ -250,7 +252,7 @@ class InternshipForm(http.Controller):
                 msg = "The enrollment limit for this course has been exceeded. We have saved your details and will notify you when a spot becomes available"
                 return json.dumps({'error':msg,'error_title':"Course Limit Exceed","course_name":normalized_course_name ,'course_limit_exceed': True})
 
-            elif intern_count > 50:
+            elif intern_count > 23:
                 inter = intern_ob.sudo().create({
                     'full_name': full_name,
                     'college_name': college_name,
