@@ -121,7 +121,7 @@ class Transaction_Approve_Cancel(models.TransientModel):
                                                 1. Visit our website and re-submit the internship form again.<br/>
                                                 2. Select the option to make a payment and follow the steps to complete the transaction.<br/><br/>
                                                 
-                                                If you encounter any issues, please contact us at {self.env.user.company_id.email or self.env.user.email}.<br/><br/>
+                                                If you encounter any issues, please contact us at upskills@bancom.io<br/><br/>
         
                                                 Best regards,<br/>
                                                 {self.env.user.company_id.name}
