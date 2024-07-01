@@ -28,7 +28,6 @@ class InternshipForm(http.Controller):
 
     @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_website_form(self, model_name, **kwargs):
-        print("kwargs====>",kwargs)
         return  self._handle_internship_form(**kwargs)
 
 
@@ -188,22 +187,11 @@ class InternshipForm(http.Controller):
                                 <td align="center" style="min-width: 590px;">
                                     <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
                                         <tr><td valign="top" style="font-size: 13px;">
-                                            <div>
-                                                Dear <strong>{full_name}</strong>,<br/><br/>
-                                            
-                                                Thank you for your interest in the <strong>Bancom Internship Carnival</strong>. We regret to inform you that we currently have 200 seats for the <strong>{course}</strong> course, and they are all taken. However, don’t worry! We offer many similar courses that you can consider.<br/><br/>
-
-                                                We understand how important this is for you, and we are here to help. Please reach out to our team for more information and assistance in finding the right course for you. Your satisfaction is our priority, and we will do our best to meet your needs.<br/><br/>
-                                            
-                                                We encourage you to explore other available courses and opportunities in our program. You can find more details and apply for other courses on our website: <a href="http://www.bancom.io">www.bancom.io</a>.<br/><br/>
-                                            
-                                                Please feel free to share this information with your friends and batchmates who might also be interested in participating in our program based on their preferences.<br/><br/>
-                                            
-                                                Get a sneak peek of our office culture and hear from past students on YouTube: <a href="https://www.youtube.com/@bancomio">https://www.youtube.com/@bancomio</a> and Instagram: <a href="https://www.instagram.com/bancom.io">https://www.instagram.com/bancom.io</a><br/><br/>
-                                            
-                                                Have questions about <strong>Bancom courses</strong> and how they work? Visit our website to learn more: <a href="http://www.bancom.io">www.bancom.io</a> and keep your queries for us.<br/><br/>
-                                            
-                                                <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br/>Bancom Team<br/></t>
+                                            <h1 style="text-align: center;">Oops! We've Hit the 200 Mark!</h1>
+                                            <p>We can consider only <span style="font-weight: bold;">top 200 applicants</span> for this course, and they are all taken. As we already mentioned in our terms & conditions clause, we can consider only top 200 applicants on a first come, first serve basis. However, don’t worry! We offer many other programs that you can consider. If you still want to do an internship, don’t lose hope. Please <span style="font-weight: bold;">reach out to our team</span>, and they can suggest the best options available for you. We understand how important this is for you, and we are here to help. Your satisfaction is our priority, and we will do our best to meet your needs.</p>
+                                            <div style="margin-top: 20px;">
+                                                <p><span style="font-weight: bold;">Email:</span> upskills@bancom.io <br/>
+                                                <span style="font-weight: bold;">Phone:</span> +91 8306723901</p>
                                             </div>
                                         </td></tr>
                                         <tr><td style="text-align:center;">
@@ -249,7 +237,7 @@ class InternshipForm(http.Controller):
 
                 # Prepare the email dictionary
                 email_dict = {
-                        'subject': 'Internship Enrollment Request',
+                        'subject': 'Bancom Internship Application',
                         'body_html': body,
                         'email_to': email_id,
                         'auto_delete': False,

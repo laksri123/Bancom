@@ -31,7 +31,6 @@ class RegistrationForm(http.Controller):
         # embedded forms now: SameSite policy rejects the cookies, so the session
         # is lost, and the CSRF check fails, breaking the post for no good reason.
         csrf_token = request.params.pop('csrf_token', None)
-        print("csrf_token=======>",csrf_token)
         if request.session.uid and not request.validate_csrf(csrf_token):
             raise BadRequest('Session expired (invalid CSRF token)')
 
@@ -41,16 +40,13 @@ class RegistrationForm(http.Controller):
             # this controller method. Instead, we use a savepoint to roll back
             # what has been done inside the try clause.
             with request.env.cr.savepoint():
-                print("request.env['ir.http']._verify_request_recaptcha_token('enquiry_form'):====>",request.env['ir.http']._verify_request_recaptcha_token('enquiry_form'))
                 if request.env['ir.http']._verify_request_recaptcha_token('website_form'):
-                    print("token is verifried=====>")
                     # request.params was modified, update kwargs to reflect the changes
                     kwargs = dict(request.params)
                     kwargs.pop('model_name')
                     return self._handle_registration_form(model_name, **kwargs)
             error = _("Suspicious activity detected by Google reCaptcha.")
         except (ValidationError, UserError) as e:
-            print("error-msg=====>",e)
             error = e.args[0]
         return json.dumps({
             'error': error,

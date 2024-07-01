@@ -25,7 +25,6 @@ class BetterLuckMessage(http.Controller):
 
     @http.route('/better-luck/<string:course_name>', auth='public', type='http', website=True, csrf=False)
     def redirect_to_better_luck(self,course_name):
-        print("===========course limit page")
 
         course_dict = {
             'business_analyst_internship': 'Business Analyst Internship',
