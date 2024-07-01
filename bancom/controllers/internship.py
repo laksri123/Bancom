@@ -86,6 +86,13 @@ class InternshipForm(http.Controller):
                                 })
             # if payment state is in error or cancel
             elif payment_cancelled:
+                intern_ob = intern_ob.sudo().search([('email', '=', email_id)], limit=1, order="id desc")
+                intern_ob.write({'full_name': full_name})
+                intern_ob.write({'email': email_id})
+                intern_ob.write({'course': course})
+                intern_ob.write({'college_name': college_name})
+                intern_ob.write({'contact_no': contact_no})
+                intern_ob.write({'message': message})
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
