@@ -78,7 +78,7 @@ class AccountMove(models.Model):
     def send_custom_invoice_mail(self):
         email_from = 'upskills@bancom.io'
         email_to = self.partner_id.email 
-        template_id = self.env.ref('bancom.custom_payment_success_mail_temp').id
+        template_id = self.env.ref('bancom.custom_payment_success_mail_template').id
         template = self.env['mail.template'].sudo().browse(template_id)
         if template:
                 email_values = {
@@ -94,7 +94,7 @@ class AccountMove(models.Model):
 
 
     def send_success_enrollment_mail_to_intern(self):
-        intern_obj = self.env['student.internship'].sudo().search([('email','=',self.partner_id.email)])
+        intern_obj = self.env['student.internship'].sudo().search([('email','=',self.partner_id.email)],limit=1)
         body = f"""
                         <html>
                         <field name="body_html" type="html">
@@ -231,7 +231,7 @@ class AccountMove(models.Model):
         mail_id.sudo().send()
 
     def send_success_enrollment_mail_to_admin(self):
-        intern_obj = self.env['student.internship'].sudo().search([('email','=',self.partner_id.email)])
+        intern_obj = self.env['student.internship'].sudo().search([('email','=',self.partner_id.email)],limit=1)
         body1 = f"""
                         <html>
                         <field name="body_html" type="html">
