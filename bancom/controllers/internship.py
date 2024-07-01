@@ -87,12 +87,16 @@ class InternshipForm(http.Controller):
             # if payment state is in error or cancel
             elif payment_cancelled:
                 intern_ob = intern_ob.sudo().search([('email', '=', email_id)], limit=1, order="id desc")
+                invoice_id.write({'course':course })
                 intern_ob.write({'full_name': full_name})
                 intern_ob.write({'email': email_id})
                 intern_ob.write({'course': course})
                 intern_ob.write({'college_name': college_name})
                 intern_ob.write({'contact_no': contact_no})
                 intern_ob.write({'message': message})
+                partner_id.write({'name': full_name})
+                partner_id.write({'email': email_id})
+                partner_id.write({'phone': contact_no})
                 existing_link_wizard = request.env['payment.link.wizard'].sudo().search([
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
@@ -129,12 +133,16 @@ class InternshipForm(http.Controller):
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
+                invoice_id.write({'course':course })
                 intern_ob.write({'full_name': full_name})
                 intern_ob.write({'email': email_id})
                 intern_ob.write({'course': course})
                 intern_ob.write({'college_name': college_name})
                 intern_ob.write({'contact_no': contact_no})
                 intern_ob.write({'message': message})
+                partner_id.write({'name': full_name})
+                partner_id.write({'email': email_id})
+                partner_id.write({'phone': contact_no})
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
                 else:
