@@ -197,46 +197,46 @@
                                                         <div id="course_ba" class="d-flex gap-3 flex-column" >
                                                                 <body>
                                                                 <div>
-                                                                   <p class='fs-5 fw-bold'>Attendance:</p>
-                                                                   <p><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Attendance:</p>
+                                                                   <p class='fs-6 grey_text'><span style="font-weight:bold">Mandatory 90% attendance</span> during the 8 hours of comprehensive training is required. This ensures that all trainees receive the full benefit of the course content and interactions.</p>
                                                                 </div> 
                                                                 <div>  
-                                                                   <p class='fs-5 fw-bold'>Course Duration:</p>
-                                                                   <p>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Course Duration:</p>
+                                                                   <p class='fs-6 grey_text'>The duration of the course spans <span style="font-weight:bold">6 months</span>. Trainees are expected to commit to this period to complete the program successfully.</p>
                                                                 </div> 
                                                                 <div>     
-                                                                   <p class='fs-5 fw-bold'>Fees:</p>
-                                                                   <p>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
+                                                                   <p class='fs-6 fw-bold grey_text'>Fees:</p>
+                                                                   <p class='fs-6 grey_text'>There is <span style="font-weight:bold">no additional fee</span> apart from the Registration fee. The registration fee covers all course materials and administrative costs.
                                                                    </p>
                                                                 </div>   
                                                                 <div>   
-                                                                   <p class='fs-5 fw-bold'>Work Policy:</p>
-                                                                   <p>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Work Policy:</p>
+                                                                   <p class='fs-6 grey_text'>Bancom has a <span style="font-weight:bold">No Work from Home policy</span>. All training sessions and work must be conducted on-site to facilitate better learning and collaboration.</p>
                                                                 </div> 
                                                                 <div>       
-                                                                   <p class='fs-5 fw-bold'>Equipment:</p>
-                                                                   <p>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Equipment:</p>
+                                                                   <p class='fs-6 grey_text'>You are required to bring your own machine during the internship. <span style="font-weight:bold">No machine will be provided by BANCOM</span>. Ensure your machine meets the technical requirements specified by the course.</p>
                                                                 </div> 
                                                                 <div>   
-                                                                   <p class='fs-5 fw-bold'>Intellectual Property:</p>
-                                                                   <p>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Intellectual Property:</p>
+                                                                   <p class='fs-6 grey_text'>All intellectual property created during the course or internship will be owned by <span style="font-weight:bold">Bancom</span>. Trainees must agree to assign any such intellectual property rights to Bancom.</p>
                                                                 </div>   
                                                                 <div>   
-                                                                   <p class='fs-5 fw-bold'>Conduct:</p>
-                                                                   <p>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Conduct:</p>
+                                                                   <p class='fs-6 grey_text'>Trainees are expected to maintain <span style="font-weight:bold">respectful communication</span> with fellow trainees and seniors. This includes adhering to professional standards of behavior and interaction at all times.</p>
                                                                 </div>
                                                                 
                                                                 <div>
-                                                                   <p class='fs-5 fw-bold'>Additional Policies:</p>
+                                                                   <p class='fs-6 fw-bold grey_text'>Additional Policies:</p>
                                                                    <ul>
-                                                                      <li><span style="font-weight:bold">Enrollment Requirements:</span> Trainees must meet specified prerequisites before enrolling in the course.</li>
-                                                                      <li><span style="font-weight:bold">Code of Conduct:</span> Detailed expectations for trainee behavior will be outlined and must be adhered to.</li>
-                                                                      <li><span style="font-weight:bold">Privacy Policy:</span> Personal information will be handled according to our privacy policy.</li>
-                                                                      <li><span style="font-weight:bold">Cancellation and Refund Policy:</span> There is <span style="font-weight:bold">no cancellation and refund</span> for the enrollment fee under any condition.</li>
-                                                                      <li><span style="font-weight:bold">Assessment and Certification:</span> Criteria for passing the course and receiving certification are defined.</li>
-                                                                      <li><span style="font-weight:bold">Non-Disclosure Agreement (NDA):</span> Confidentiality requirements regarding course materials and company information must be respected.</li>
-                                                                      <li><span style="font-weight:bold">Liability Limitation:</span> Bancom's liability concerning the training program is limited and specified.</li>
-                                                                      <li><span style="font-weight:bold">Amendments:</span> Terms and conditions may be updated, and such amendments will be communicated to trainees.</li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Enrollment Requirements:</span> <span class='fs-6 grey_text'> Trainees must meet specified prerequisites before enrolling in the course. </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Code of Conduct:</span> <span class='fs-6 grey_text'> Detailed expectations for trainee behavior will be outlined and must be adhered to.  </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Privacy Policy:</span> <span class='fs-6 grey_text'> Personal information will be handled according to our privacy policy.  </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Cancellation and Refund Policy:</span> <span class='fs-6 grey_text'> There is <span class='fs-6 grey_text fw-bold'>no cancellation and refund</span> for the enrollment fee under any condition.  </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Assessment and Certification:</span>  <span class='fs-6 grey_text'> Criteria for passing the course and receiving certification are defined. </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Non-Disclosure Agreement (NDA):</span> <span class='fs-6 grey_text'> Confidentiality requirements regarding course materials and company information must be respected.  </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Liability Limitation:</span> <span class='fs-6 grey_text'> Bancom's liability concerning the training program is limited and specified.  </span> </li>
+                                                                      <li><span class='fs-6 fw-bold grey_text'>Amendments:</span> <span class='fs-6 grey_text'> Terms and conditions may be updated, and such amendments will be communicated to trainees.  </span> </li>
                                                                    </ul>
                                                                 </div>
                                                                 </body>

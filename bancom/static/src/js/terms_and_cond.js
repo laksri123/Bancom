@@ -3,7 +3,7 @@ const formSubmitBtn = document.getElementById('submit_btn');
 const termsModal = document.getElementById('termsModal');
 const acceptTermsBtn = document.getElementById('acceptTermsBtn');
 const rejectTermsBtn = document.getElementById('rejectTermsBtn');
-let globalFormData = null;  // Variable to store form data
+let globalFormData = null;
 let pdf_course = null;
 const courseSelect = document.getElementById('course');
 const course_field = document.getElementById('new_course_name')
@@ -16,7 +16,6 @@ if (internshipForm && formSubmitBtn) {
     const current_url = window.location.href.split('/')
     const course_name =  current_url[current_url.length-1]
 
-    // Show terms and conditions modal on submit btn
     formSubmitBtn.addEventListener('click', function(event) {  
 
             event.preventDefault();
@@ -25,65 +24,27 @@ if (internshipForm && formSubmitBtn) {
                 $('#termsModal').modal('show');
 
             }
- 
         });   
-
-        // function captchaValidation(globalFormData){
-        //     grecaptcha.ready(function() {
-        //         grecaptcha.execute('6LcuxgEqAAAAAEPOWaEmQu7UJ7Qf1F6QAUlJ-jdt', { action: 'submit' }).then(function(token) {
-        //             document.getElementById("recaptcha_token").value = token
-        //             globalFormData.append('recaptcha_token', token);
-
-        //             fetch('/mail/action/student_internship', {
-        //                 method: 'POST',
-        //                 data: globalFormData,
-        //                 body:globalFormData
-
-        //             }).then(response => response.json())
-        //                 .then(data => {
-        //                     if (data.status === 'success') {
-        //                         console.log("Captch worked")
-        //                         submitForm(globalFormData);
-        //                         alert('Form submitted successfully');
-        //                     } else {
-        //                         console.log("captcha data",data)
-        //                         alert('reCaptcha verification failed');
-        //                     }
-        //                 }).catch(error => {
-        //                     console.error('Error:', error);
-        //                 });
-        //         });
-        //     });
-        // }
 
     courseSelect.addEventListener('mousedown', function(e) {
             e.preventDefault();
             this.blur();
             return false;
     });    
-    
 
     acceptTermsBtn.addEventListener('click', function(event) {
         event.preventDefault();
-        // Hide modal when user accepts terms
         $('#termsModal').modal('hide');
 
-        // Optionally, you can proceed with form submission here
         if (globalFormData) {
-            console.log("globalFormData",globalFormData)
-            submitForm(globalFormData)
-            // captchaValidation(globalFormData)
-            
+            submitForm(globalFormData)       
         } else {
-            // console.log("Form data is not available.");
         }
     });
 
     rejectTermsBtn.addEventListener('click', function(event) {
         event.preventDefault();
-        // Hide modal when user rejects terms
         $('#termsModal').modal('hide');
-        // window.location.reload();
     });
 
     pdf_button.forEach(item => {
@@ -95,13 +56,9 @@ if (internshipForm && formSubmitBtn) {
 
     error_modal_close_btn.addEventListener('click', function(event) {
         $('#error_modal').modal('hide');
-        // window.location.reload();
     });
 
-    
-    
     function downloadPdf() {
-        // console.log("pdf_course_name+===>",pdf_course)
         $('#custom_loader').removeClass('d-none');
         const url = `/download/terms/condition/${course_name}`;
 
@@ -115,7 +72,6 @@ if (internshipForm && formSubmitBtn) {
             if (response.ok) {
                 return response.blob();
             }
-        //    console.log("response",response)
             throw new Error('Network response was not ok.');
         })
         .then(blob => {
@@ -134,84 +90,11 @@ if (internshipForm && formSubmitBtn) {
             console.error('There was a problem with the fetch operation:', error);
         });
     }
-
-//     // Handle course selection change
-//     setTimeout(function() {
-//         const selectedCourse = courseSelect.value;
-//         if (selectedCourse === 'Business Analyst Internship') {
-//             document.getElementById('course_ba').style.display = 'flex';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         } else if (selectedCourse === 'Quality Assurance Internship') {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'block';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         }
-//           else if (selectedCourse === 'Digital Marketing Internship') {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'block';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         }
-//         else if (selectedCourse === 'Human Resource Internship') {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'block';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         }
-
-//         else if (selectedCourse === 'Business Management Internship') {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'block';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         }
-//         else if (selectedCourse === 'IT Internship') {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'block';
-//             document.getElementById('defaultContent').style.display = 'none';
-//         }
-
-//         else {
-//             document.getElementById('course_ba').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_dm').style.display = 'none';
-//             document.getElementById('course_hm').style.display = 'none';
-//             document.getElementById('course_bm').style.display = 'none';
-//             document.getElementById('course_qa').style.display = 'none';
-//             document.getElementById('course_it').style.display = 'none';
-//             document.getElementById('defaultContent').style.display = 'block';
-//         }
-
-// }, 1000);
 } else {
 
 }
 
 function validateForm() {
-    // Implement your form validation logic here
-    // Example: Check if all required fields are filled
     const requiredFields = internshipForm.querySelectorAll('[required]');
     let isValid = true;
 
@@ -243,7 +126,6 @@ function validateForm() {
     if (collegeNameField) {
         const collegeNameValue = collegeNameField.value.trim();
         const invalidCharacters = /^[a-zA-Z\s]+$/;
-        console.log('College Name:', collegeNameValue);
         if (!invalidCharacters.test(collegeNameValue)) {
             collegeNameField.classList.add('invalid-field');
             isValid = false;
@@ -256,8 +138,7 @@ function validateForm() {
     const messageField = internshipForm.querySelector('textarea[name="message"]');
     if (messageField) {
         const messageValue = messageField.value.trim();
-        const messagePattern = /^[a-zA-Z\s]+$/; // Regular expression to allow only letters and spaces
-
+        const messagePattern = /^[a-zA-Z0-9?!@#$%^&*()\s]+$/; // Regular expression to allow only letters and spaces
         if (!messagePattern.test(messageValue)) {
             messageField.classList.add('invalid-field');
             isValid = false;
@@ -296,14 +177,8 @@ function validateForm() {
     return isValid;
 }
 
-
 function submitForm(formData) {
-    console.log("Submitting Form Data:",formData);
-    // for (const pair of formData.entries()) {
-    //     console.log(pair[0] + ': ' + pair[1]);
-    // }
     const model_name = 'student_internship';
-    // const payment_page_url = '/internship/form/' + model_name;  /form/website/<string:model_name>
     const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
@@ -316,20 +191,16 @@ function submitForm(formData) {
             const response = JSON.parse(result);
             const url = response.redirect_url;
             $('#custom_loader').addClass('d-none');
-            // console.log("response",response)
             if (url) {
                 window.location = url;
             }
             else if(response.payment_pending){
-                // console.log("response payment pending",response)
                 openErrorPopup(response)
             }
             else if(response.duplicate_user){
-                // console.log("response duplicate_user ",response)
                 openErrorPopup(response)
             }
             else if(response.course_limit_exceed){
-                // console.log("course limit_exceed ",response)
                 const error_msg = response.error
                 const error_title = response.error_title
                 const course = response.course_name
@@ -337,7 +208,6 @@ function submitForm(formData) {
                 window.location.href = `/better-luck/${course}`;
             }
             else if (response.total_limit_exceed){
-                // console.log("total limit exceed ",response)
                 const error_msg = response.error
                 const error_title = response.error_title
                 const course = response.course_name
@@ -350,19 +220,16 @@ function submitForm(formData) {
                 openErrorPopup(response);
                 $("#error_modal_submit_btn").on('click', function() {
                     const url = response.continue_payment_link;
-                    // console.log("continue_payment_link",url)
                     window.location = url;
                     $('#custom_loader').addClass('d-none');
                 });
             }
             else if(!response.payment){
-                // console.log("response payment ",response)
                 $("#error_modal_submit_btn")[0].innerText = "Complete your payment";
                 $("#error_modal_submit_btn").removeClass('d-none')
                 openErrorPopup(response)
                 $("#error_modal_submit_btn").on('click', function() {
                     const url = response.continue_payment_link;
-                    // console.log("continue_payment_link",url)
                     window.location = url;
                     $('#custom_loader').addClass('d-none');
                 });
@@ -380,8 +247,6 @@ function submitForm(formData) {
         }
     });
 }
-
-
 function openErrorPopup(response){
     const error_msg = response.error
     const error_title = response.error_title

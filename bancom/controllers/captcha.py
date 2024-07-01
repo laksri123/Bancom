@@ -28,17 +28,13 @@ class ReCaptcha(http.Controller):
     
     @http.route('/mail/action/student_internship', type='http', auth='public', methods=['POST'], csrf=False)
     def verify_recaptcha(self, **post):
-        print("captcha method called")
         token = post.get('recaptcha_token')
-        print("token",token)
-        print("post",post)
         
         response = requests.post('https://www.google.com/recaptcha/api/siteverify', data={
             'secret': self.SECRET_KEY,
             'response': token
         })
         result = response.json()
-        print("result=====>",result)
     
         if result['success']:
             # Token is valid, process the form data here

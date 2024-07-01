@@ -18,7 +18,7 @@
                         <!-- <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website.s_banner_default_image'); background-position: 50% 0;"/>
                             <div class="o_we_bg_filter bg-black-50"/> -->
                         <div class="container">
-                            <h1 >Internship registration is full</h1>
+                            <h1 >Internship Registrations for this course are full</h1>
                         </div>
                     </section> 
                     <section>
@@ -27,15 +27,12 @@
                             <div class="content">
                               <div class="wrapper-1">
                                 <div class="wrapper-2">
-                                     <h1 class="better_luck_title">Better luck next time!</h1>
-                                        <p>
-                                            Unfortunately, the registration for the <strong><t t-esc="course"/></strong> is currently full. 
-                        
-                                        </p>
-                                        <p>
-                                            Please check back later or consider enrolling in another course. 
-                                            Thank you for your interest and understanding.
-                                        </p>
+                                     <h1 class="better_luck_title" style="font-size:3em">Oops! We've Hit the 200 Mark!</h1>
+                                      <p class="grey_text" style="font-size:17px; text-align:left;">We can consider only <span class="grey_text" style="font-weight: bold;">top 200 applicants</span> for the <strong><t t-esc="course"/></strong> course, and they are all taken.
+                                         As we already mentioned in our terms and conditions clause, we can consider only top 200 applicants on a first come, first serve basis.
+                                         However, don’t worry! We offer many other programs that you can consider. If you still want to do an internship, don’t lose hope. 
+                                         Please <span style="font-weight: bold;">reach out to our team</span>, and they can suggest the best options available for you. 
+                                         We understand how important this is for you, and we are here to help. Your satisfaction is our priority, and we will do our best to meet your needs.</p>
                                   <!-- <button class="go-home">
                                   <a href="/"> </a>
                                   go home
