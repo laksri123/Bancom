@@ -122,7 +122,12 @@ class InternshipForm(http.Controller):
                     ('res_model', '=', 'account.move'),
                     ('res_id', '=', invoice_id.id)
                 ], limit=1)
+                intern_ob.write({'full_name': full_name})
+                intern_ob.write({'email': email_id})
                 intern_ob.write({'course': course})
+                intern_ob.write({'college_name': college_name})
+                intern_ob.write({'contact_no': contact_no})
+                intern_ob.write({'message': message})
                 if existing_link_wizard:
                     payment_link = existing_link_wizard.link
                 else:
