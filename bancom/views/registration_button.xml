@@ -200,6 +200,56 @@
         </template>
 
 
+        <template id="custom_header_injection" inherit_id="website.layout">
+            <xpath expr="//head" position="inside">
+                <t t-if="request.httprequest.path == '/internship'">
+                    <!-- Your custom HTML/JS/CSS here -->
+                    <script type="application/ld+json">
+                    {
+                      "@context": "https://schema.org/",
+                      "@type": "JobPosting",
+                      "title": "Bancom Internship Carnival with Stipend",
+                      "description": "Join BANCOM's Internship Carnival for 2024! Explore paid internships across various domains including IT, Business Analysis, Digital Marketing, and more. Gain hands-on experience, professional mentorship, and receive a stipend along with a completion certificate. Launch your career with us today.",
+                      "hiringOrganization" : {
+                        "@type": "Organization",
+                        "name": "Bancom",
+                        "sameAs": "https://bancom.io/internship",
+                        "logo": "https://bancom.io/web/image/website/1/logo/Bancom?unique=a1e0c46"
+                      },
+                      "industry": "Education",
+                      "employmentType": "INTERN",
+                      "workHours": "9:30pm-6:30pm",
+                      "datePosted": "2024-07-02",
+                      "validThrough": "",
+                      "jobLocation": {
+                        "@type": "place",
+                        "address": {
+                          "@type": "PostalAddress",
+                          "streetAddress": "12th Floor, Tower-1, Artha Sez, Tech Zone IV, Amrapali Dream Valley, Greater Noida, Uttar Pradesh 201308",
+                          "addressLocality": "Greater Noida",
+                          "postalCode": "201308",
+                          "addressCountry": "IN"
+                        }
+                      },
+                      "baseSalary": {
+                        "@type": "MonetaryAmount",
+                        "currency": "INR",
+                        "value": {
+                          "@type": "QuantitativeValue",
+                          "minValue": 7000,
+                          "maxValue": 10000,
+                          "unitText": "MONTH"
+                        }
+                      },
+                      "skills": "Good Communication, Critical Thinking, Time Management, Basic Computer, Creativity, Research",
+                      "qualifications": "Bachelor Degree, Masters Degree, College Passout, Graduate, Non- Graduate",
+                      "educationRequirements": "BBA, BCA, MCA, B.Tech, any Graduation",
+                      "experienceRequirements": "No"
+                    }
+                    </script>
+                </t>
+            </xpath>
+        </template>
     </data>
 </odoo>
 
