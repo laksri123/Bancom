@@ -248,13 +248,17 @@
                     }
                     </script>
                 </t>
+                <t t-if="request.httprequest.path == '/contactus-thank-you'">
+                    <!-- Google tag (gtag.js) event -->
+                    <script>
+                      gtag('event', 'conversion_event_submit_lead_form', {
+                      });
+                    </script>
+                </t>
             </xpath>
         </template>
     </data>
 </odoo>
-
-
-
 
 <!-- <?xml version="1.0" encoding="utf-8"?>
 <odoo>
