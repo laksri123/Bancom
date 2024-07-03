@@ -138,7 +138,7 @@ function validateForm() {
     const messageField = internshipForm.querySelector('textarea[name="message"]');
     if (messageField) {
         const messageValue = messageField.value.trim();
-        const messagePattern = /^[a-zA-Z0-9?!@#$%^&*(),\s]+$/; // Regular expression to allow only letters and spaces
+        const messagePattern = /^[a-zA-Z0-9?!@#$%^&*().,\s]+$/; // Regular expression to allow only letters and spaces
         if (!messagePattern.test(messageValue)) {
             messageField.classList.add('invalid-field');
             isValid = false;
