@@ -161,7 +161,7 @@
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
                                                          <!-- <input type="text" class="d-none" name="recaptcha_token" id="recaptcha_token"/> -->
-                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit &amp; Pay 118 Rs.</button>
+                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit &amp; Pay 118 Rs. Registration Fees</button>
                                                         <span id="s_website_form_result"></span>
                                                     </div>
                                                                                                         
@@ -502,7 +502,7 @@
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button class="btn btn-primary pdf_btn">Download Course Details</button>
-                                                        <button type="button" id='acceptTermsBtn' class="btn btn-primary" data-bs-dismiss="modal">Accept &amp; Pay 118 Rs.</button>
+                                                        <button type="button" id='acceptTermsBtn' class="btn btn-primary" data-bs-dismiss="modal">Accept &amp; Pay 118 Rs. Registration Fees</button>
                                                         <button type="button" id='rejectTermsBtn' class="btn btn-secondary">Reject</button>
                                                     </div>
                                                 </div>
