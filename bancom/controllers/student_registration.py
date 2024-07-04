@@ -20,11 +20,11 @@ from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
 
 class RegistrationForm(http.Controller):
-    @http.route('/registration-form', auth='public', type='http', website=True)
+    @http.route('/registration-form', auth='user', type='http', website=True)
     def customer_reg(self):
         return http.request.render('bancom.student_registration_website_form')
 
-    @http.route('/form/registration-form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
+    @http.route('/form/registration-form/<string:model_name>', type='http', auth="user", methods=['POST'], website=True, csrf=False)
     def student_registration_website_form(self, model_name, **kwargs):
         # Partial CSRF check, only performed when session is authenticated, as there
         # is no real risk for unauthenticated sessions here. It's a common case for

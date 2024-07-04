@@ -20,9 +20,9 @@ from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
 
 class CandidateRegistrationForm(http.Controller):
-    @http.route('/registration', auth='public', type='http', website=True)
-    def customer_reg(self):
-        return http.request.render('bancom.candidate_registration_website_form')
+    # @http.route('/registration', auth='public', type='http', website=True)
+    # def customer_reg(self):
+    #     return http.request.render('bancom.candidate_registration_website_form')
 
     @http.route('/form/website/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def website_form(self, model_name, **kwargs):
