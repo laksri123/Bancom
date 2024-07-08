@@ -8,10 +8,9 @@
              <form string="Joining Email Wizard">
                 <group>
                     <group>
-                        <field name="joining_date" required="1"/>                        
+                        <field name="joining_date" required="1"/>
                     </group>
                 </group>
-
                 <field name="joining_intern_ids" >
                     <tree editable="bottom" create="false" delete="false">
                         <field name="name"/>
@@ -25,21 +24,17 @@
                         <field name="intern_id"/>
                     </tree>
                 </field>
-                
-
                 <footer>
-                    <!-- <button name="merge_orders" string="Merge Orders" type="object"
-                        class="btn-primary"/> -->
-                    <button string="Send Email" class="btn-default" name="action_send_email" type="object"/>
-                    <button string="Cancel" class="btn-default" special="cancel"/>
+                    <button string="Send Email" class="btn-success" name="action_send_email" type="object"/>
+                    <button string="Cancel" class="btn-danger" special="cancel"/>
                 </footer>
             </form>
         </field>
     </record>
 
-    <!-- Action of Merge Purchase Order -->
+    <!-- Action of Send joining email -->
     <record id="action_view_joining_wizard" model="ir.actions.act_window">
-        <field name="name">Send mail for joining</field>
+        <field name="name">Send joining email</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">joining.email.wizard</field>
         <field name="view_mode">form</field>
