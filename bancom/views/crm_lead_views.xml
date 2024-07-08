@@ -67,45 +67,96 @@
         <field name="name">internship Enroll</field>
         <field name="model">student.internship</field>
         <field name="arch" type="xml">            
-        <form string="Internship Student Enroll">
-            <!-- <h2>Internship Inquiry</h2> -->
-            <sheet>
+            <form string="Internship Student Enroll">
+                <!-- <h2>Internship Inquiry</h2> -->
+                <header>
+                    <button string="Invite Email"
+                        name="send_invitation_email"
+                        type="object"
+                        class="btn-success"
+                        attrs="{'invisible': [('state','!=','enrolled')]}"
+                        confirm="Are you sure to send the invitation for exam ?"
+                        />
+                    <button string="Appear"
+                        name="appear_exam"
+                        type="object"
+                        class="btn-success"
+                        attrs="{'invisible': [('state','!=','invited')]}"
+                        />
+                    <button string="Missed Exam"
+                        name="missed_exam"
+                        type="object"
+                        class="btn-danger"
+                        attrs="{'invisible': [('state','!=','invited')]}"
+                        />
+                    <button string="Selected"
+                        name="selected_in_exam"
+                        type="object"
+                        class="btn-success"
+                        attrs="{'invisible': [('state','!=','exam')]}"
+                        />
+                    <button string="Rejected"
+                        name="rejected_in_exam"
+                        type="object"
+                        class="btn-danger"
+                        attrs="{'invisible': [('state','!=','exam')]}"
+                        />
+                    <button string="Join"
+                        name="accept_joining"
+                        type="object"
+                        class="btn-success"
+                        attrs="{'invisible': [('state','!=','selected')]}"
+                        />
+                    <button string="Joining Missed"
+                        name="decline_joining"
+                        type="object"
+                        class="btn-danger"
+                        attrs="{'invisible': [('state','!=','selected')]}"
+                        />
+                    <button string="Reinvite Email"
+                        name="send_invitation_email"
+                        type="object"
+                        class="btn-success"
+                        attrs="{'invisible': [('state','!=','missed_exam')]}"
+                        confirm="Are you sure to send the reinvitation for exam ?"
+                        />
+                    <field name="state" widget="statusbar" readonly="1" statusbar_visible="enrolled,invited,exam,missed_exam,selected,joining,missed_joining"/>
+                </header>
+                <sheet>
+                <div class="oe_button_box" name="button_box">    
+                    <button class="oe_stat_button" type="object" name="action_view_payments"
+                        icon="fa-credit-card" >
+                        <field string="Payments" name="payments_count" widget="statinfo"/>
+                    </button>
+                </div>
 
-            <div class="oe_button_box" name="button_box" >    
-                <button class="oe_stat_button" type="object" name="action_view_payments"
-                    icon="fa-credit-card" >
-                    <field string="Payments" name="payments_count" widget="statinfo" />
-                </button>
-            </div>    
-
-            <div class="oe_title">
-               <h1>
-                  <field name="name" readonly="1" force_save="1"/>
-               </h1>
-            </div>
-                <group>
-                   <group>
-                      <field name="full_name"/>
-                      <field name="college_name"/>
+                <div class="oe_title">
+                   <h1>
+                      <field name="name" readonly="1" force_save="1"/>
+                   </h1>
+                </div>
+                    <group>
+                       <group>
+                          <field name="full_name" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="college_name" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="contact_no" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="message" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                        </group>
+                        <group>
+                          <field name="email" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="course" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="internship_session" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="invite_date" attrs="{'readonly': [('state','not in',('enrolled', 'missed_exam'))]}"/>
+                          <field name="joining_date" attrs="{'readonly': [('state','!=','selected')]}"/>
+                        </group>
                     </group>
-                    <group>  
-                      <field name="email"/>
-                      <field name="course"/>
-                      <field name="internship_session"/>
-                      
-                    </group>
-                    <group> 
-                      <field name="contact_no"/>
-                      <field name="message"/>
-                    </group>  
-                    <!-- <group>                      
-                      <field name="address"/>
-                   </group> -->
-                </group>
-                
-            </sheet>
-
-        </form>
+                </sheet>
+                 <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                 </div>
+            </form>
         </field>
     </record>
 
@@ -115,18 +166,16 @@
         <field name="priority" eval="1"/>
         <field name="arch" type="xml">
         <tree string="Intership Tree">
-                      <field name="name"/>
-                      <field name="full_name"/>
-                      <field name="college_name"/>
-                      <field name="email"/>
-                      <field name="course"/>
-                      <field name="internship_session"/>
-                      <field name="contact_no"/>
-                      <!-- <field name="address"/>   -->                    
-                      <field name="message"/>
-                      
+          <field name="name"/>
+          <field name="full_name"/>
+          <field name="college_name"/>
+          <field name="email"/>
+          <field name="course"/>
+          <field name="internship_session"/>
+          <field name="contact_no"/>
+          <field name="message"/>
+          <field name="state"/>
         </tree>
-
     </field>
     </record>
     <!-- internship action -->
@@ -195,10 +244,7 @@
                       <field name="subject"/>
                       <field name="yop"/>
                       <field name="percentage"/>
-
-                      
                     </group>
-
 
                     <group>
                       <field name="current_address"/>
