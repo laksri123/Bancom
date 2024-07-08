@@ -27,12 +27,50 @@ class InternshipForm(http.Controller):
         return http.request.render('bancom.internship_website_form')
 
     @http.route('/basic/pass/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
-    def internship_website_form(self, model_name, **kwargs):
+    def internship_basic_pass_form(self, model_name, **kwargs):
+        print()
         return  self._handle_basic_internship_form(**kwargs)
 
 
     def _handle_basic_internship_form(self,**kwargs):
+        res = json.dumps(kwargs)
+        intern_ob = request.env['student.internship']
+        full_name = kwargs.get('full_name')
+        college_name = kwargs.get('college_name')
+        contact_no = kwargs.get('contact_no')
+        email_id = kwargs.get('email_id')
+        email_id = kwargs.get('email_id').lower() if kwargs.get('email_id') else None
+        course = kwargs.get('course')
+        message = kwargs.get('message')
+        fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
+        partner_obj = request.env['res.partner']
+        sale_order_obj = request.env['sale.order']
+        existing_user = intern_ob.sudo().search([('email', '=', email_id)])
         print("Basic Pass Details*****",kwargs)
+
+        if existing_user:
+           return json.dumps({
+                   'error': "You are already registered with this email.",
+                   'error_title': "Already Registered",
+                   'duplicate_user': True
+                                })
+
+        else:
+            #creating internship record 
+            inter = intern_ob.sudo().create({
+                'full_name': full_name,
+                'college_name': college_name,
+                'contact_no': contact_no,
+                'email': email_id, 
+                'course': course,
+                'message': message,
+                # 'partner_id':partner.id,
+                'internship_pass':'basic'
+            }) 
+            return  json.dumps({
+                     'redirect_page':'/contactus-thank-you'
+            }) 
+        
 
     @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_website_form(self, model_name, **kwargs):
@@ -410,6 +448,7 @@ class InternshipForm(http.Controller):
                         'course': course,
                         'message': message,
                         'partner_id':partner.id,
+                        'internship_pass':'premium'
                     })  
 
                     #creating sales order against the partner 
