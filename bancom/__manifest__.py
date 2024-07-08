@@ -23,6 +23,7 @@
         'security/ir.model.access.csv',
         'data/sequence.xml',
         'wizard/payment_transaction.xml',
+        'wizard/joining_email_wizard.xml',
         'views/crm_lead_views.xml',   
         # 'views/website_form.xml',  
         'views/registration_button.xml', 
@@ -35,6 +36,7 @@
         'views/payment_cancel_mail.xml',
         'views/better_luck_next_time.xml',
         'views/enrollment_full.xml',
+
 
     ],
 

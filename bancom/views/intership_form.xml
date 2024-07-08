@@ -161,7 +161,10 @@
                                                     <div class="mb-0 py-2 col-12 s_website_form_submit" data-name="Submit Button">
                                                         <div style="width: 200px;" class="s_website_form_label"></div>
                                                          <!-- <input type="text" class="d-none" name="recaptcha_token" id="recaptcha_token"/> -->
-                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit &amp; Pay 118 Rs. Registration Fees</button>
+                                                        <button type="submit" class="btn btn-primary btn-lg " id='basic_submit_btn'>Submit For Basic Pass</button>
+                                                        <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit For Premium Pass</button>
+                                                         
+                                                        <!-- <button type="submit" class="btn btn-primary btn-lg " id='submit_btn'>Submit &amp; Pay 118 Rs. Registration Fees</button> -->
                                                         <span id="s_website_form_result"></span>
                                                     </div>
                                                                                                         
