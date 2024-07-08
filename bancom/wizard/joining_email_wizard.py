@@ -6,7 +6,8 @@
 #
 ##############################################################################
 
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 
 class JoiningWizard(models.TransientModel):
     _name = 'joining.email.wizard'
@@ -21,7 +22,9 @@ class JoiningWizard(models.TransientModel):
         internship_records = self.env['student.internship'].browse(self._context.get('active_ids', []))
         update_line = []
         for line in internship_records:
-            print("line*****", line)
+            if line.state not in ['selected']:
+                raise ValidationError(_("You can only select the internship record which is in selected state."))
+        for line in internship_records:
             update_line.append((0, 0, {
                 'name': line.name,
                 'full_name': line.full_name,
@@ -39,9 +42,102 @@ class JoiningWizard(models.TransientModel):
 
     def action_send_email(self):
         for record in self.joining_intern_ids:
-            print("record****",record)
             record.intern_id.joining_date = self.joining_date
-            
+            body = f"""
+                    <html>
+                    <field name="body_html" type="html">
+                    <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                    <tbody>
+                        <!-- HEADER -->
+                        <tr>
+                            <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle">
+                                    <span style="font-size: 12px;">BANCOM</span><br/>
+                                    <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
+                                    <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
+
+                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Schedule Exam Notification</span>
+                                </td><td valign="middle" align="right">
+                                    <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
+                                </td></tr>
+                                <tr><td colspan="2" style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,20`4,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- CONTENT -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="top" style="font-size: 13px;">
+                                    <div>
+                                        Dear {record.full_name},<br/> <br/>
+                                        Your Exam will be scheduled Please check the exam detail below <br/><br/>
+                                        Full Name: {record.full_name} <br/>
+                                        College Name: {record.college_name} <br/>
+                                        Contact No: {record.contact_no} <br/>
+                                        Email id: {record.email}<br/>
+                                        Course Name: {record.course_name} <br/>
+                                        Internship Session: {record.internship_session}<br/>
+                                        Schedule Exam Date: {record.joining_date}<br/>
+                                        Message: {record.message} <br/><br/>
+                                        <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
+                                    </div>
+                                </td></tr>
+                                <tr><td style="text-align:center;">
+                                  <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- FOOTER -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                <tr><td valign="middle" align="left">
+                                    <t t-out="object.user_id.company_id.name or ''">BANCOM</t>
+                                </td></tr>
+                                <tr><td valign="middle" align="left" style="opacity: 0.7;">
+                                    <t t-out="object.user_id.company_id.phone or ''">+91 (830) 6723-901</t>
+                                    <t t-if="object.user_id.company_id.email">
+                                        | <a t-attf-href="'mailto:%s' % {{ object.user_id.company_id.email }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.email or ''">upskills@bancom.io</a>
+                                    </t>
+                                    <t t-if="object.user_id.company_id.website">
+                                        | <a t-attf-href="'%s' % {{ object.user_id.company_id.website }}" style="text-decoration:none; color: #454748;" t-out="object.user_id.company_id.website or ''">https://bancom.io</a>
+                                    </t>
+                                </td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+                </table>
+                </td></tr>
+                <!-- POWERED BY -->
+                <tr><td align="center" style="min-width: 590px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                      <tr><td style="text-align: center; font-size: 13px;">
+                        Powered by <a target="_blank" href="https://bancom.io" style="color: #875A7B;">Bancom</a>
+                      </td></tr>
+                    </table>
+                </td></tr>
+                </table>
+            </field>
+            </html>
+            """
+            email_admin = {
+                        'subject': 'Student Joining Notification',
+                        'body_html': body,
+                        'email_to': record.email,
+                        'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                        'auto_delete': False,
+                        'email_from': 'upskills@bancom.io',
+                }
+            mail_id = self.env['mail.mail'].sudo().create(email_admin)
+            mail_id.sudo().send()
+            record.intern_id.state = 'joining'
 
 class InternsDetails(models.TransientModel):
     _name = "intern.details"
