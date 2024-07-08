@@ -1,5 +1,6 @@
 const internshipForm = document.getElementById('intern_contactus_form');
 const formSubmitBtn = document.getElementById('submit_btn');
+const basic_pass_submit_btn = document.getElementById('basic_submit_btn');
 const termsModal = document.getElementById('termsModal');
 const acceptTermsBtn = document.getElementById('acceptTermsBtn');
 const rejectTermsBtn = document.getElementById('rejectTermsBtn');
@@ -24,7 +25,9 @@ if (internshipForm && formSubmitBtn) {
                 $('#termsModal').modal('show');
 
             }
-        });   
+        }); 
+        
+        
 
     courseSelect.addEventListener('mousedown', function(e) {
             e.preventDefault();

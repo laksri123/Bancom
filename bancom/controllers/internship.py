@@ -26,6 +26,13 @@ class InternshipForm(http.Controller):
     def customer_reg(self):
         return http.request.render('bancom.internship_website_form')
 
+    @http.route('/basic/pass/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
+    def internship_website_form(self, model_name, **kwargs):
+        return  self._handle_basic_internship_form(**kwargs)
+
+
+    def _handle_basic_internship_form(self,**kwargs):
+        print("Basic Pass Details*****",kwargs)
 
     @http.route('/internship/form/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_website_form(self, model_name, **kwargs):
