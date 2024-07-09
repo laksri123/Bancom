@@ -59,8 +59,7 @@ class ExamScheduleWizard(models.TransientModel):
                                     <span style="font-size: 12px;">BANCOM</span><br/>
                                     <span style="font-size: 12px;">Floor 12th, Tower-1, Artha Sez,</span><br/>
                                     <span style="font-size: 12px;">Tech Zone 4, Near D-Mart,Greater Noida, UP</span><br/>
-
-                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Schedule Exam Notification</span>
+                                    <span style="font-size: 16px; font-weight: 600;" t-out="object.user_id.name or ''">Scheduled Exam for Bancom Internship Program</span>
                                 </td><td valign="middle" align="right">
                                     <img src="https://bancom.io/web/image/711-ba907610/BANCOM-header-logo.png" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="object.user_id.company_id.name"/>
                                 </td></tr>
@@ -76,16 +75,13 @@ class ExamScheduleWizard(models.TransientModel):
                             <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
                                 <tr><td valign="top" style="font-size: 13px;">
                                     <div>
-                                        Dear {record.full_name},<br/> <br/>
-                                        Your Exam will be scheduled Please check the exam detail below <br/><br/>
-                                        Full Name: {record.full_name} <br/>
-                                        College Name: {record.college_name} <br/>
-                                        Contact No: {record.contact_no} <br/>
-                                        Email id: {record.email}<br/>
-                                        Course Name: {record.course_name} <br/>
-                                        Internship Session: {record.internship_session}<br/>
-                                        Schedule Exam Date: {record.schedule_exam_date}<br/>
-                                        Message: {record.message} <br/><br/>
+                                        Dear {record.full_name},<br/>
+                                        <p>Thank you for your interest in the BANCOM Internship Program. We have reviewed your application, and are excited to take the next step in our selection process.</p>
+                                        <p>We are pleased to inform you that your exam has been scheduled as follows:</p>
+                                        <p>Schedule Exam Date & Time: {record.schedule_exam_date}</p>
+                                        <p>Location: Floor 12th, Tower-1, Artha Sez,<br/>Tech Zone 4, Near D-Mart,<br/>Greater Noida, UP</p>
+                                        <p>Please Note: Arrive at least 15 minutes early and bring a valid ID. This exam will be the final step for your enrollment in the internship. For any query, feel free to reach out to us.</p>
+                                        <p>We wish you all the best in your exam and look forward to seeing you soon!</p>
                                         <t t-out="object.wizard_id.welcome_message or ''">Warm Regards,<br>BANCOM Team <br> www.bancom.io</t>
                                     </div>
                                 </td></tr>
@@ -130,7 +126,7 @@ class ExamScheduleWizard(models.TransientModel):
                             </html>
                             """
             email_admin = {
-                        'subject': 'Exam Schedule Date Notification',
+                        'subject': 'Scheduled Exam for Bancom Internship Program',
                         'body_html': body,
                         'email_to': record.email,
                         'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
