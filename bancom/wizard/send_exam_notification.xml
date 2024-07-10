@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form view of Merge Purchase order -->
+    <record id="view_send_exam_notificatione" model="ir.ui.view">
+        <field name="name">Exam Schedule Wizard</field>
+        <field name="model">exam.schedule.wizard</field>
+        <field name="arch" type="xml">
+             <form string="Send Exam Notification">
+                <group>
+                    <group>
+                        <field name="schedule_exam_date" required="1"/>
+                    </group>
+                </group>
+
+                <field name="intern_ids">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="name"/>
+                        <field name="full_name"/>
+                        <field name="college_name"/>
+                        <field name="contact_no"/>
+                        <field name="course_name"/>
+                        <field name="email"/>
+                        <field name="internship_session"/>
+                        <field name="schedule_exam_date"/>
+                        <field name="message"/>
+                        <field name="intern_id"/>
+                    </tree>
+                </field>
+                
+                <footer>
+                    <button string="Send Email" class="btn-success" name="action_send_email" type="object"/>
+                    <button string="Cancel" class="btn-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action of Merge Purchase Order -->
+    <record id="action_view_send_exam_notificatione" model="ir.actions.act_window">
+        <field name="name">Exam Schedule Wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">exam.schedule.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_send_exam_notificatione"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="bancom.model_student_internship"/>
+    </record>
+</odoo>

@@ -26,7 +26,6 @@ if (internshipForm && formSubmitBtn) {
 
             }
         }); 
-    console.log("basic_submit_btn====",basic_pass_submit_btn)
     basic_pass_submit_btn.addEventListener('click', function(event) {  
             console.log("Basic bUtton clicked")
             event.preventDefault();
@@ -192,8 +191,7 @@ function validateForm() {
 
 function basicSubmitForm(formData) {
     console.log("formData*****",formData)
-    const model_name = 'student_internship';
-    
+    const model_name = 'student_internship';    
     const page_url = '/basic/pass/' + model_name;
     
     // const page_url = 'https://bancom.io/internship/form/' + model_name;
@@ -231,7 +229,6 @@ function submitForm(formData) {
 
     const model_name = 'student_internship';
     const payment_page_url = '/internship/form/' + model_name;
-    
     // const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
