@@ -192,9 +192,9 @@ function validateForm() {
 function basicSubmitForm(formData) {
     console.log("formData*****",formData)
     const model_name = 'student_internship';    
-    const page_url = '/basic/pass/' + model_name;
+    // const page_url = '/basic/pass/' + model_name;
     
-    // const page_url = 'https://bancom.io/internship/form/' + model_name;
+    const page_url = 'https://bancom.io/basic/pass/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
         url: page_url,
@@ -228,8 +228,8 @@ function basicSubmitForm(formData) {
 function submitForm(formData) {
 
     const model_name = 'student_internship';
-    const payment_page_url = '/internship/form/' + model_name;
-    // const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
+    // const payment_page_url = '/internship/form/' + model_name;
+    const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
         url: payment_page_url,
