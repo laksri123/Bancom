@@ -28,7 +28,6 @@ class InternshipForm(http.Controller):
 
     @http.route('/basic/pass/<string:model_name>', type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def internship_basic_pass_form(self, model_name, **kwargs):
-        print()
         return  self._handle_basic_internship_form(**kwargs)
 
 
