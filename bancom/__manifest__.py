@@ -13,17 +13,19 @@
     """,
     'summary': """Catch Weight Management In Manufacturing Module""",
     'version': '16.0.1.0.0',
-    'author': 'CSL',
-    'company': 'CSL',
-    'maintainer': 'CSL',
+    'author': 'Cloud Science Labs',
+    'company': 'Cloud Science Labs',
+    'maintainer': 'Cloud Science Labs',
     'website': 'https://www.cloudsciencelabs.com/',
     'category': 'Email',
     'depends': ['base', 'crm'],
     'data': [
         'security/ir.model.access.csv',
         'data/sequence.xml',
+        'wizard/send_exam_notification.xml',
         'wizard/payment_transaction.xml',
-        'views/crm_lead_views.xml',   
+        'wizard/joining_email_wizard.xml',
+        'views/crm_lead_views.xml',
         # 'views/website_form.xml',  
         'views/registration_button.xml', 
         'views/registration_form.xml',
@@ -35,26 +37,19 @@
         'views/payment_cancel_mail.xml',
         'views/better_luck_next_time.xml',
         'views/enrollment_full.xml',
-
     ],
-
     'assets': {
         'web.assets_frontend': [
-            'bancom/static/src/scss/custom_responsive.css',      
-            'bancom/static/src/scss/better_luck.css', 
+            'bancom/static/src/scss/custom_responsive.css',
+            'bancom/static/src/scss/better_luck.css',
             'bancom/static/src/scss/loader.css',
             'bancom/static/src/scss/custom_payment_msg.css',
-            'bancom/static/src/js/internship_form.js',   
-            'bancom/static/src/js/terms_and_cond.js',     
-            
+            'bancom/static/src/js/internship_form.js',
+            'bancom/static/src/js/terms_and_cond.js', 
         ],
-        
-        
     },
-
     'license': 'AGPL-3',
     'installable': True,
     'application': False,
     'auto_install': False,
-
 }
