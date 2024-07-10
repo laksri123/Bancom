@@ -35,6 +35,10 @@ class Internship(models.Model):
             ('summer', 'Summer'),
             ('winter', 'Winter')
         ], string='Type', default='summer', tracking=True,)
+      internship_pass = fields.Selection([
+            ('basic', 'Basic'),
+            ('premium', 'Premium')
+        ], string='Intern Pass', tracking=True)        
       state = fields.Selection([
             ('enrolled', 'Enrolled'),
             ('invited', 'Invited'),

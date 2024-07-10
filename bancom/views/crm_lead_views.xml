@@ -146,6 +146,7 @@
                           <field name="email" attrs="{'readonly': [('state','!=','enrolled')]}"/>
                           <field name="course" attrs="{'readonly': [('state','!=','enrolled')]}"/>
                           <field name="internship_session" attrs="{'readonly': [('state','!=','enrolled')]}"/>
+                          <field name="internship_pass" readonly="1" force_save="1" />
                           <field name="invite_date" attrs="{'readonly': [('state','not in',('enrolled', 'missed_exam'))]}"/>
                           <field name="joining_date" attrs="{'readonly': [('state','!=','selected')]}"/>
                         </group>
@@ -172,6 +173,7 @@
           <field name="email"/>
           <field name="course"/>
           <field name="internship_session"/>
+          <field name="internship_pass" />
           <field name="contact_no"/>
           <field name="message"/>
           <field name="state"/>

@@ -26,9 +26,18 @@ if (internshipForm && formSubmitBtn) {
 
             }
         }); 
-        
-        
+    basic_pass_submit_btn.addEventListener('click', function(event) {  
+            console.log("Basic bUtton clicked")
+            event.preventDefault();
 
+            if (validateForm()) {    
+                globalFormData = new FormData(internshipForm);
+                basicSubmitForm(globalFormData)
+
+            }
+
+        })    
+        
     courseSelect.addEventListener('mousedown', function(e) {
             e.preventDefault();
             this.blur();
@@ -180,10 +189,46 @@ function validateForm() {
     return isValid;
 }
 
+function basicSubmitForm(formData) {
+    console.log("formData*****",formData)
+    const model_name = 'student_internship';    
+    const page_url = '/basic/pass/' + model_name;
+    
+    // const page_url = 'https://bancom.io/internship/form/' + model_name;
+    $('#custom_loader').removeClass('d-none');
+    $.ajax({
+        url: page_url,
+        data: formData,
+        type: 'POST',
+        processData: false,
+        contentType: false,
+        success: function(result) {
+            const response = JSON.parse(result);
+            const url = response.redirect_page;
+            
+            if(url){
+                window.location =url;
+            }
+            else if (response.duplicate_user){
+                openErrorPopup(response)
+            }
+            else{
+                $('#error_modal').modal('show');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error:', error);
+                $('#custom_loader').addClass('d-none');
+                $('#error_modal').modal('show');
+        }
+    });
+}
+
+
 function submitForm(formData) {
+
     const model_name = 'student_internship';
     const payment_page_url = '/internship/form/' + model_name;
-    
     // const payment_page_url = 'https://bancom.io/internship/form/' + model_name;
     $('#custom_loader').removeClass('d-none');
     $.ajax({
