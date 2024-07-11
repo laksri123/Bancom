@@ -64,8 +64,8 @@ class CustomWebsiteForm(website_form.WebsiteForm):
                 'auto_delete': False,
                 'email_from': 'upskills@bancom.io',
             }
-            mail_id = request.env['mail.mail'].sudo().create(email_dict)
-            mail_id.sudo().send()
+            # mail_id = request.env['mail.mail'].sudo().create(email_dict)
+            # mail_id.sudo().send()
             return json.dumps({'id': res})
 
 
