@@ -206,6 +206,99 @@
                     <!-- Your custom HTML/JS/CSS here -->
                     <script type="application/ld+json">
                     {
+                      "@context": "https://schema.org",
+                      "@type": "FAQPage",
+                      "mainEntity": [{
+                        "@type": "Question",
+                        "name": "Why choose the BANCOM internship?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "BANCOM offers hands-on practical experience and networking opportunities with industry professionals in various fields."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "How long is the internship?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The internship lasts for 6 months."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Is a stipend provided?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Yes, interns receive a stipend based on performance and behavior."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Will I receive a certification?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "All interns receive a completion certificate."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Am I eligible if I haven't completed my degree?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "You must have completed your degree to apply. Special cases can be discussed with BANCOM authorities."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What does a digital marketing intern do?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Digital marketing is the practice of using online channels to promote a company or brand. As a digital marketing intern, you often work at a marketing firm in an entry-level capacity. You gain hands-on experience researching marketing trends and running campaigns."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Is digital marketing a good career?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Digital marketing is a well-paid job. At the executive level, the average salary of a digital marketer lies between INR 2,50,000 and 5,00,000. The salary grows with experience and can reach up to INR 8,00,000 to 10,00,000."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is the salary of SEO intern?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "SEO Intern salary in India ranges between ₹ 0.1 Lakhs to ₹ 4.0 Lakhs with an average annual salary of ₹ 1.5 Lakhs."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is a Salesforce developer internship?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Salesforce Developers create custom applications on the Salesforce1 Platform using Apex code and Visualforce. As a Salesforce Developer intern, you will have the opportunity to learn how to build these custom applications and work with customers to solve their business needs."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "How to get an internship in HR?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Polish Your Resume: Highlight relevant coursework, volunteer work, and any HR-related experience.
+
+                    Network: Connect with HR professionals on LinkedIn, attend industry events, and join relevant groups.
+
+                    Apply Strategically: Target companies that align with your career goals. Research their HR teams and tailor your applications.
+
+                    Prepare for Interviews: Understand the basics of HR functions and be ready to discuss how you can contribute.
+
+                    Leverage Online Resources: Use job boards and company websites to find openings."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Is full-time office attendance required?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Yes, interns must work full-time at the BANCOM office in Greater Noida, Uttar Pradesh."
+                        }
+                      }]
+                    }
+                    </script>
+
+                    <script type="application/ld+json">
+                    {
                       "@context": "https://schema.org/",
                       "@type": "JobPosting",
                       "title": "Bancom Internship Carnival with Stipend",
