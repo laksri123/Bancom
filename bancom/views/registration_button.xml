@@ -247,6 +247,14 @@
                       "experienceRequirements": "No"
                     }
                     </script>
+                    <!-- Event snippet for Button Click internship form conversion page -->
+                    <script>
+                      gtag('event', 'conversion', {
+                          'send_to': 'AW-16459821492/IEa3CODeicMZELTj06g9',
+                          'value': 1.0,
+                          'currency': 'INR'
+                      });
+                    </script>
                 </t>
                 <t t-if="request.httprequest.path == '/contactus-thank-you'">
                     <!-- Event snippet for Submit lead form conversion page -->
