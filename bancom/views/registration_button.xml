@@ -199,9 +199,85 @@
             </xpath>
         </template>
 
-
         <template id="custom_header_injection" inherit_id="website.layout">
             <xpath expr="//head" position="inside">
+                <t t-if="request.httprequest.path != '/internship'">
+                    <script type="application/ld+json">
+                    {
+                      "@context": "https://schema.org",
+                      "@type": "FAQPage",
+                      "mainEntity": [{
+                        "@type": "Question",
+                        "name": "Why choose BANCOM for any training?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "BANCOM stands out for its comprehensive training programs designed to equip individuals with practical skills and industry-relevant knowledge. Also:
+                    
+                    1. Mandatory 90% attendance during the 8 hours of comprehensive training.
+                    2. Syllabus meticulously designed to align with industry requirements.
+                    3. Personalised one-to-one mentorship for individualised guidance.
+                    4. Over 200 major hands-on exercises and projects offered within a 3-month course.
+                    5. Provision of trial classes to assess suitability before payment is required.
+                    6. Extensive network of 200+ consulting companies facilitating placement opportunities.
+                    
+                    Incorporation of daily stand-up meetings, task follow-ups, task assignments, and task submissions with timelines, replicating the dynamics of a real IT company workflow.
+                    
+                    7. Emphasis on fundamentals; teaching extends beyond programming languages to cover essential skills such as DevOps, Git, and coding best practices, enabling students to effectively tackle day-to-day tasks in their future employment."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is the salary of Salesforce experts in India?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The average salary of the Salesforce experts ranges from Rs 12.9 Lakhs per year. Technical Consultant: The average salary is approximately Rs.10,54,347 per year, with Senior Technical Consultants earning an average of Rs. 16,25,075 per year. This data is as per the Google research and Glassdoor salary."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is the duration of the course?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The duration of the course spans between 8 to 12 weeks and depends from course to course. Please refer to the course details for detailed information."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "Who is eligible to learn the Salesforce Admin program?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Anyone who wants to advance in the Administration track with work experience building real applications can enroll in this program."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is the starting salary of Salesforce Administrator?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The starting salary for a Salesforce admin in India typically ranges from 3 Lakh Rs. to 6 Lakh Rs. per year."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What is the starting salary of Salesforce Developer?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The starting salary for a Salesforce admin in India typically ranges from 3 Lakh Rs. to 6 Lakh Rs. per year."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What are the career paths in Salesforce Mulesoft?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "A career in Salesforce Mulesoft offers a range of opportunities in roles such as Integration Specialist, Mulesoft Developer, Solutions Architect, API developer, and Integration Consultant. One can pursue the roles depending on their interest and expertise. Professionals can pursue careers in Software development, system integration, or enterprise architecture."
+                        }
+                      },{
+                        "@type": "Question",
+                        "name": "What types of work is done by Mulesoft Developers?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Mulesoft Developers specializes in designing, building, and managing integrations between various systems and applications using the Mulesoft Anypoint platform. They create APIs, implement data mappings, build workflows, and take care of the communication between different software components."
+                        }
+                      }]
+                    }
+                    </script>
+                </t>
+
                 <t t-if="request.httprequest.path == '/internship'">
                     <!-- Your custom HTML/JS/CSS here -->
                     <script type="application/ld+json">
