@@ -323,7 +323,8 @@ class AccountMove(models.Model):
                         'subject': 'Internship Enrollment Request',
                         'body_html': body1,
                         'email_to': 'upskills@bancom.io',
-                        'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                        'email_cc': 'manisha@bancom.io',
+                        'email_bcc':'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                         'auto_delete': False,
                         'email_from': 'upskills@bancom.io',
                     }

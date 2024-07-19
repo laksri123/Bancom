@@ -296,11 +296,11 @@ class RegistrationForm(http.Controller):
                     'subject': 'Bancom Training Enquiry',
                     'body_html': body1,
                     'email_to': 'upskills@bancom.io',
-                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                    'email_cc': 'manisha@bancom.io',
+                    'email_bcc':'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }
             admin_mail_id = request.env['mail.mail'].sudo().create(admin_email_dict)
             admin_mail_id.sudo().send()
-
             return json.dumps({'id': res})

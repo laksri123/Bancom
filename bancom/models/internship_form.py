@@ -264,7 +264,8 @@ class Internship(models.Model):
                     'subject': 'Welcome to BANCOM! Your Next Step Begins Now',
                     'body_html': body,
                     'email_to': self.email,
-                    'email_cc': 'manisha@bancom.io,manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                    'email_cc': 'manisha@bancom.io',
+                    'email_bcc':'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                     'auto_delete': False,
                     'email_from': 'upskills@bancom.io',
             }
