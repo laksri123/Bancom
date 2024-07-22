@@ -45,15 +45,12 @@ class InternshipForm(http.Controller):
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
         existing_user = intern_ob.sudo().search([('email', '=', email_id)])
-        print("Basic Pass Details*****",kwargs)
-
         if existing_user:
            return json.dumps({
                    'error': "You are already registered with this email.",
                    'error_title': "Already Registered",
                    'duplicate_user': True
                                 })
-
         else:
             #creating internship record 
             inter = intern_ob.sudo().create({
@@ -67,7 +64,7 @@ class InternshipForm(http.Controller):
                 'internship_pass':'basic'
             }) 
             return  json.dumps({
-                     'redirect_page':'/contactus-thank-you'
+                     'redirect_page':'/internship-thankyou'
             }) 
         
 
