@@ -431,6 +431,13 @@
                       gtag('event', 'conversion', {'send_to': 'AW-16459821492/ZalICKOn6L8ZELTj06g9'});
                     </script>
                 </t>
+
+                <t t-if="request.httprequest.path == '/internship-thankyou'">
+                    <!-- Event snippet for Internship Lead Form conversion page -->
+                    <script>
+                      gtag('event', 'conversion', {'send_to': 'AW-16459821492/Yae1CMCS_78ZELTj06g9'});
+                    </script>
+                </t>
             </xpath>
         </template>
     </data>
