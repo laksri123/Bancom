@@ -432,12 +432,11 @@
                     </script>
                 </t>
 
-                <t t-if="request.httprequest.path == '/internship-thankyou'">
-                    <!-- Event snippet for Internship Lead Form conversion page -->
+		<!-- <t t-if="request.httprequest.path == '/internship-thankyou'">
                     <script>
                       gtag('event', 'conversion', {'send_to': 'AW-16459821492/Yae1CMCS_78ZELTj06g9'});
                     </script>
-                </t>
+	    </t>-->
             </xpath>
         </template>
     </data>

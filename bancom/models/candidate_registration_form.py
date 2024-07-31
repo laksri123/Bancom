@@ -55,7 +55,7 @@ class CandidateRegistrationForm(website_form.WebsiteForm):
                 'body_html': body,
                 'email_to': email_from,
                 'email_cc': 'manisha@bancom.io',
-                'email_bcc':'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
+                #'email_bcc':'manishagehlot@cloudsciencelabs.com,nitesh@cloudsciencelabs.com,badan@cloudsciencelabs.com',
                 'auto_delete': False,
                 'email_from': 'upskills@bancom.io',
             }
