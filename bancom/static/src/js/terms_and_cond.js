@@ -38,11 +38,11 @@ if (internshipForm && formSubmitBtn) {
 
         })    
         
-    courseSelect.addEventListener('mousedown', function(e) {
-            e.preventDefault();
-            this.blur();
-            return false;
-    });    
+    // courseSelect.addEventListener('mousedown', function(e) {
+    //         e.preventDefault();
+    //         this.blur();
+    //         return false;
+    // });    
 
     acceptTermsBtn.addEventListener('click', function(event) {
         event.preventDefault();
