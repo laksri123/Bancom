@@ -30,10 +30,11 @@ class InternshipForm(http.Controller):
             'human-resource-internship': 'Human Resource Internship',
             'it-internship': 'IT Internship',
             'quality-assurance-internship': 'Quality Assurance Internship',
+            'bd-internship': 'Business Developemnt Executive Internship',
+            'graphics-designer-internship': 'Graphics Designer Internship',
         }
 
         course_display_name = course_dict.get(course_name, '')  # Default to empty string if not found
-
         return http.request.render('bancom.internship_website_form', {
             'selected_course': course_display_name
         })
