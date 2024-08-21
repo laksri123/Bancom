@@ -41,6 +41,7 @@ class InternshipForm(http.Controller):
         email_id = kwargs.get('email_id').lower() if kwargs.get('email_id') else None
         course = kwargs.get('course')
         message = kwargs.get('message')
+        college_internship = kwargs.get('college_internship')
         fee_product = request.env['product.template'].sudo().search([('training_product','=',True)],limit=1)
         partner_obj = request.env['res.partner']
         sale_order_obj = request.env['sale.order']
@@ -61,7 +62,8 @@ class InternshipForm(http.Controller):
                 'course': course,
                 'message': message,
                 # 'partner_id':partner.id,
-                'internship_pass':'basic'
+                'internship_pass':'basic',
+                'college_internship':college_internship
             }) 
             return  json.dumps({
                      'redirect_page':'/internship-thankyou'

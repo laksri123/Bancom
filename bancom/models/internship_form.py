@@ -51,6 +51,7 @@ class Internship(models.Model):
         ], string='State', default='enrolled', tracking=True,)
       invite_date = fields.Datetime(string='Invited Date', tracking=True,)
       joining_date = fields.Datetime(string='Joining Date', tracking=True,)
+      college_internship = fields.Boolean(string="College Internship")
 
       # • Enrolled
       # • Invited
