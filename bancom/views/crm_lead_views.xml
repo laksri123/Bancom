@@ -149,6 +149,8 @@
                           <field name="internship_pass" readonly="1" force_save="1" />
                           <field name="invite_date" attrs="{'readonly': [('state','not in',('enrolled', 'missed_exam'))]}"/>
                           <field name="joining_date" attrs="{'readonly': [('state','!=','selected')]}"/>
+                          <field name="college_internship" />
+                          
                         </group>
                     </group>
                 </sheet>

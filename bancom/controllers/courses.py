@@ -39,6 +39,25 @@ class InternshipForm(http.Controller):
             'selected_course': course_display_name
         })
 
+    @http.route('/college-internship/enroll/<string:course_name>', auth='public', type='http', website=True)
+    def enroll_college_internship(self, course_name):
+        course_dict = {
+            'business-analyst-internship': 'Business Analyst Internship',
+            'business-management-internship': 'Business Management Internship',
+            'digital-marketing-internship': 'Digital Marketing Internship',
+            'human-resource-internship': 'Human Resource Internship',
+            'it-internship': 'IT Internship',
+            'quality-assurance-internship': 'Quality Assurance Internship',
+            'bd-internship': 'Business Developemnt Executive Internship',
+            'graphics-designer-internship': 'Graphics Designer Internship',
+        }
+
+        course_display_name = course_dict.get(course_name, '')  # Default to empty string if not found
+        return http.request.render('bancom.internship_website_form', {
+            'selected_course': course_display_name,
+            'college_internship':True
+        })    
+
 
     # @http.route('/internship/enroll/business-analyst-internship', auth='public', type='http', website=True)
     # def ba_reg(self):

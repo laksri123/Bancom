@@ -105,6 +105,10 @@
                                                         </div>
                                                     </div>
 
+                                                    <div class="d-none">
+                                                        <input class="form-control s_website_form_input" name="college_internship" t-att-value='college_internship'/>  
+                                                    </div>
+
                                                     <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="email" data-name="Field">
                                                         <div class="row s_col_no_resize s_col_no_bgcolor">
                                                             <label class="col-form-label col-sm-auto s_website_form_label" style="width: auto" for="email_id">
