@@ -62,7 +62,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" />
+                                                                    <input id="contact2" type="text" class="form-control s_website_form_input" name="phone" />
                                                                 </div>
                                                             </div>
                                                         </div> 
