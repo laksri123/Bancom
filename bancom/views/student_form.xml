@@ -154,7 +154,7 @@
                                                                     <span class="s_website_form_mark"> *</span>
                                                                 </label>
                                                                 <div class="">
-                                                                    <input id="phone_no" type="number" class="form-control s_website_form_input" name="phone_no" min="10" max="10" required="1"/>
+                                                                    <input id="phone_no" type="tel" class="form-control s_website_form_input" name="phone_no" pattern="[0-9]{10}" maxlength="10" required="1" placeholder="Enter 10-digit phone number"/>
                                                                 </div>
                                                             </div>
                                                         </div>
