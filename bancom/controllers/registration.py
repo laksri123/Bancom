@@ -142,7 +142,7 @@ class RegistrationForm(http.Controller):
 
                                                 Dear {first_name + " " + last_name},<br/> <br/>
 
-                                                Thank you for interest in Bancom Internship Training Carnival. We have received your details, our team will review your suitability for the program and will get back to you shortly<br><br>
+                                                Thank you for interest in Bancom Training. We have received your details, our team will review your suitability for the program and will get back to you shortly<br><br>
 
                                                 Meanwhile, get a sneak peek of our office culture and hear from past students on Youtube:  https://www.youtube.com/@bancomio<br><br>
 
