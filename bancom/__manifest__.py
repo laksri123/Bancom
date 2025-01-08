@@ -16,7 +16,7 @@
     'author': 'Cloud Science Labs',
     'company': 'Cloud Science Labs',
     'maintainer': 'Cloud Science Labs',
-    'website': 'https://www.cloudsciencelabs.com/',
+    'website': '/workspace/Odoo16/custom_addons/bancom/',
     'category': 'Email',
     'depends': ['base', 'crm'],
     'data': [
@@ -37,6 +37,8 @@
         'views/payment_cancel_mail.xml',
         'views/better_luck_next_time.xml',
         'views/enrollment_full.xml',
+        'views/session_registration_form.xml',
+        
     ],
     'assets': {
         'web.assets_frontend': [
@@ -45,7 +47,8 @@
             'bancom/static/src/scss/loader.css',
             'bancom/static/src/scss/custom_payment_msg.css',
             'bancom/static/src/js/internship_form.js',
-            'bancom/static/src/js/terms_and_cond.js', 
+            'bancom/static/src/js/terms_and_cond.js',
+            'bancom/static/src/js/session_reg.js', 
         ],
     },
     'license': 'AGPL-3',

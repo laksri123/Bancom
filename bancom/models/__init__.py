@@ -12,4 +12,5 @@ from . import internship_form
 from . import student_registration_form
 from . import product_template
 from . import payment_transaction
+from . import session_registration_form
 

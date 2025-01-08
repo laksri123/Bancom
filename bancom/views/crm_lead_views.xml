@@ -316,6 +316,83 @@
         <field name="view_mode">tree,form</field>
     </record>
 
+    <!-- Session Registration Form View-->
+
+    <record id="session_registration_form" model="ir.ui.view">
+        <field name="name">Session Registration Form</field>
+        <field name="model">session.registration</field>
+        <field name="arch" type="xml">            
+        <form string="Registration Form">
+            <!-- <header>
+                    <field name="session_registration_status" widget="statusbar" readonly="1" statusbar_visible="draft,schedule_candidate_exam"/>
+                </header> -->
+            <sheet>
+
+                <div class="oe_title">
+                   <!-- <h1>
+                      <field name="name" readonly="1" force_save="1"/>
+                   </h1> -->
+                </div>             
+
+                <group>
+
+                   <group>
+                   
+                      <field name="firstname"/>
+                      <field name="lastname"/>
+                    </group>
+
+                    <group>
+                      <field name="email"/>
+                      <field name="phone_no"/>
+                    </group>
+
+                    <group>
+                      <field name="session" readonly="1"/>
+                      <field name="session_date" readonly="1"/>
+                    </group>
+
+                    <group>
+                      <field name="description"/>
+                    </group>
+
+
+                </group>
+                
+            </sheet>
+
+        </form>
+        </field>
+    </record>
+
+    <!--- Session Registration form tree view -->
+    
+    <record id="registration_tree" model="ir.ui.view">
+        <field name="name">Session Registration Tree</field>
+        <field name="model">session.registration</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+        <tree string="Session Registration Form">
+                <!-- <field name="name"/> -->
+                <field name="firstname"/>
+                <field name="lastname"/>
+                <field name="email"/>
+                <field name="phone_no"/>
+                <field name="session"/>
+                <field name="session_date"/>
+                <field name="description"/>
+                                    
+        </tree>
+    </field>
+    </record>
+
+    <record id="session_registration_action" model="ir.actions.act_window">
+        <field name="name">Session Registration Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">session.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
     <menuitem
     id="registration_menu"
     action="registration_action"
@@ -334,5 +411,13 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
     />
 
+    <menuitem
+    id="session_menu"
+    action="session_registration_action"
+    name="Session Registration"
+    parent="bancom_menu" 
+    sequence="3"
+    groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
+    />
 
 </odoo>
