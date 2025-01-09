@@ -18,23 +18,36 @@ from odoo.tools import plaintext2html
 from odoo.addons.base.models.ir_qweb_fields import nl2br
 from odoo.exceptions import AccessDenied, ValidationError, UserError
 from odoo.tools.misc import hmac, consteq
+from datetime import datetime
 
 class SessionRegistration(http.Controller):
     @http.route('/session/offline/<string:date>', auth='public', type='http', website=True)
     def offline_session_reg(self, date):
+        formatted_date = self.format_date(date)
         # print("date========>",date)
         return http.request.render('bancom.Session_form_template', {
-            'date': date,
+            'date': formatted_date,
             'session':"Offline"
         })
 
     @http.route('/session/online/<string:date>', auth='public', type='http', website=True)
     def online_session_reg(self, date):
+        formatted_date = self.format_date(date)
         # print("date========>",date)
         return http.request.render('bancom.Session_form_template', {
-            'date': date,
+            'date': formatted_date,
             'session':"Online"
         })
+
+    def format_date(self, date_str):
+        try:
+            # Parse the input date string
+            date_obj = datetime.strptime(date_str, "%d-%b-%Y")
+            # Format the date to "3 Feb 2025"
+            return date_obj.strftime("%d %b %Y")
+        except ValueError :
+            # Return the original date string if parsing fails
+            return date_str
 
     @http.route('/submit-session-reg', auth='public', type='http', methods=['POST'], website=True, csrf=False)
     def handle_session_registration_form(self,**kwargs):
