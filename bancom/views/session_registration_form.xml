@@ -3,7 +3,7 @@
         <t t-call="website.layout">
             <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-            <div class="contact_banner" style="background-color:#624131; height: 90px;"><h1 style="background-color: #624131;padding: 24px;color: white;font-weight: 600;text-align:center;">Program Registration</h1></div>   
+            <div class="contact_banner" style="background-color:#624131; height: 90px;"><h1 style="background-color: #624131;padding: 28px;color: white;font-weight: 600;text-align:center;">Program Registration</h1></div>   
             <div class="contact-section">
                 <!-- <h2>Contact Us</h2> -->
                 <style>
@@ -174,11 +174,10 @@
                         .contact-form {
                             padding: 40px 12px;
                         }
-                    }
-                                   
-               
+                    }               
 
                 </style>
+
                 <div class="contact-content">
                     <div class="contact-details">
                         <img src="https://bancom.io/web/image/2651-a0da654e/online%20offline%20join%20us-01.png"></img>
@@ -196,7 +195,7 @@
                             <div><input type="tel" id="phone_no" name="phone_no" required="required" placeholder="Phone No"/></div>
                             <div><input type="text" id="session" name="session" t-att-value="session" placeholder="Session" readonly="True" style="color:#727272;"/></div>
                             <div><input type="text" id="session_date" name="session_date" t-att-value="date" placeholder="Session Date" readonly="True" style="color:#727272;" /></div>                            
-                            <div><textarea id="description" name="description" rows="4" placeholder="Message"></textarea></div>
+                            <div><textarea id="description" name="description" rows="4" placeholder="Your Message (Optional)"></textarea></div>
                             <div style="text-align: center;margin-top: 16px;">
                                 <button id="sub_btn" type="submit" class="btn btn-primary">Submit</button>
                             </div>

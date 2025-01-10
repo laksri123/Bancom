@@ -41,13 +41,17 @@ class SessionRegistration(http.Controller):
 
     def format_date(self, date_str):
         try:
-            # Parse the input date string
+            # First, try parsing with abbreviated month names
             date_obj = datetime.strptime(date_str, "%d-%b-%Y")
-            # Format the date to "3 Feb 2025"
-            return date_obj.strftime("%d %b %Y")
-        except ValueError :
-            # Return the original date string if parsing fails
-            return date_str
+        except ValueError:
+            try:
+                # If it fails, try parsing with full month names
+                date_obj = datetime.strptime(date_str, "%d-%B-%Y")
+            except ValueError:
+                # Return the original date string if parsing fails
+                return date_str
+        # Format the date to "10 November 2025"
+        return date_obj.strftime("%d %B %Y")
 
     @http.route('/submit-session-reg', auth='public', type='http', methods=['POST'], website=True, csrf=False)
     def handle_session_registration_form(self,**kwargs):

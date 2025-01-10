@@ -1,5 +1,8 @@
 // document.addEventListener('DOMContentLoaded', function () {
     // console.log('hello');
+    document.getElementById('session').style.display = 'none';
+    document.getElementById('session_date').style.display = 'none';
+    
     const sessionForm = document.getElementById('session_form');
     const submitButton = document.getElementById('sub_btn');
     // console.log("submitButton===,>",submitButton)
