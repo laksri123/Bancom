@@ -48,7 +48,7 @@
             'bancom/static/src/scss/custom_payment_msg.css',
             'bancom/static/src/js/internship_form.js',
             'bancom/static/src/js/terms_and_cond.js',
-            'bancom/static/src/js/session_reg.js', 
+            #'bancom/static/src/js/session_reg.js', 
         ],
     },
     'license': 'AGPL-3',
