@@ -89,6 +89,7 @@ class RegistrationForm(http.Controller):
                     'already_diploma': already_diploma,
                     'relevant_skill': relevant_skill,
                     'start_training': start_training,
+                    'form_type': 'training_enquiry_form',
                 })
             else:
                 crm_ob.create({
@@ -107,6 +108,7 @@ class RegistrationForm(http.Controller):
                     'already_diploma': already_diploma,
                     'relevant_skill': relevant_skill,
                     'start_training': start_training,
+                    'form_type': 'training_enquiry_form',
                 })  
             body = f"""
             <html>

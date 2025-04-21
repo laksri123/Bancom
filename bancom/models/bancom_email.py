@@ -38,6 +38,11 @@ class CrmEmail(models.Model):
                                              "within in 15 days"
                                              "within in 30 days"
                                              "within in 2 months")
+    form_type = fields.Selection([('training_enquiry_form', 'Training Enquiry Form'),
+                                  ('session_registration_form', 'Session Registration Form'),], string="Form Type")
+    session = fields.Selection([('online', 'Online'),
+                                ('offline', 'Offline'),], string="Session Type")
+    session_date = fields.Char(string="Session Date")
 
 
 class PaymentLinkWizard(models.TransientModel):
