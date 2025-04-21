@@ -171,26 +171,54 @@
         <field name="model">student.internship</field>
         <field name="priority" eval="1"/>
         <field name="arch" type="xml">
-        <tree string="Intership Tree">
-          <field name="name"/>
-          <field name="full_name"/>
-          <field name="college_name"/>
-          <field name="email"/>
-          <field name="course"/>
-          <field name="internship_session"/>
-          <field name="internship_pass" />
-          <field name="contact_no"/>
-          <field name="message"/>
-          <field name="state"/>
-        </tree>
-    </field>
+            <tree string="Intership Tree">
+              <field name="name"/>
+              <field name="full_name"/>
+              <field name="college_name"/>
+              <field name="email"/>
+              <field name="course"/>
+              <field name="internship_session"/>
+              <field name="internship_pass" />
+              <field name="contact_no"/>
+              <field name="message"/>
+              <field name="state"/>
+            </tree>
+        </field>
     </record>
+
+    <record id="view_student_internship_search" model="ir.ui.view">
+        <field name="name">student.internship.search</field>
+        <field name="model">student.internship</field>
+        <field name="arch" type="xml">
+            <search string="Student Internship">
+                 <field name="name" filter_domain="['|', ('name', 'ilike', self), ('full_name', 'ilike', self)]"/>
+                 <field name="full_name"/>
+                 <field name="college_name"/>
+                 <field name="email"/>
+                 <field name="course"/>
+                 <field name="internship_session"/>
+                 <field name="internship_pass"/>
+                 <field name="contact_no"/>
+                 <field name="message"/>
+                 <field name="state"/>
+                <separator/>
+                <group expand="0" string="Group By...">
+                    <filter string="Course" name="course" domain="[]" context="{'group_by': 'course'}"/>
+                    <filter string="College" name="college_name" domain="[]" context="{'group_by': 'college_name'}"/>
+                    <filter string="Internship Type" name="internship_pass" domain="[]" context="{'group_by': 'internship_pass'}"/>
+                    <filter string="Session Type" name="internship_session" domain="[]" context="{'group_by': 'internship_session'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <!-- internship action -->
     <record id="internship_action" model="ir.actions.act_window">
         <field name="name">Internship Enrollment</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">student.internship</field>
         <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_student_internship_search"/>
     </record>
 
     <menuitem
@@ -281,21 +309,42 @@
     </record>
 
 
-    <record id="registration_tree" model="ir.ui.view">
-        <field name="name">Registration Tree</field>
+    <record id="registration_tree_1" model="ir.ui.view">
+        <field name="name">Registration Details</field>
         <field name="model">student.registration</field>
-        <field name="priority" eval="1"/>
         <field name="arch" type="xml">
-        <tree string="Registration Form">
+            <tree string="Registration Form">
                 <field name="name"/>
                 <field name="first_name"/>
                 <field name="last_name"/>
                 <field name="father_name"/>
                 <field name="mother_name"/>
-                <!-- <field name="gender"/>
-                <field name="course_name"/> -->                      
-        </tree>
-    </field>
+                <field name="gender"/>
+                <field name="course_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_registration_tree_1_search" model="ir.ui.view">
+        <field name="name">student.registration.search</field>
+        <field name="model">student.registration</field>
+        <field name="arch" type="xml">
+            <search string="Student Registration">
+                <field name="name" filter_domain="['|', '|',('name', 'ilike', self), ('first_name', 'ilike', self), ('last_name', 'ilike', self)]" string="Ref #"/>
+                <field name="yop"/>
+                <field name="city"/>
+                <field name="aadhar"/>
+                <field name="state"/>
+                <field name="course_name" filter_domain="[('course_name', 'ilike', self)]" string="Course #"/>
+                <separator/>
+                <group expand="0" string="Group By...">
+                    <filter string="Course" name="course_name" domain="[]" context="{'group_by': 'course_name'}"/>
+                    <filter string="Aadhar" name="aadhar" domain="[]" context="{'group_by': 'aadhar'}"/>
+                    <filter string="City" name="city" domain="[]" context="{'group_by': 'city'}"/>
+                    <filter string="State" name="state" domain="[]" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
     </record>
 
     <!-- inheriting product template -->
@@ -316,6 +365,7 @@
         <field name="name">Registration Details</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">student.registration</field>
+        <field name="search_view_id" ref="view_registration_tree_1_search"/>
         <field name="view_mode">tree,form</field>
     </record>
 
@@ -369,14 +419,12 @@
     </record>
 
     <!--- Session Registration form tree view -->
-    
     <record id="registration_tree" model="ir.ui.view">
         <field name="name">Session Registration Tree</field>
         <field name="model">session.registration</field>
         <field name="priority" eval="1"/>
         <field name="arch" type="xml">
-        <tree string="Session Registration Form">
-                <!-- <field name="name"/> -->
+            <tree string="Session Registration Form">
                 <field name="firstname"/>
                 <field name="lastname"/>
                 <field name="email"/>
@@ -384,9 +432,8 @@
                 <field name="session"/>
                 <field name="session_date"/>
                 <field name="description"/>
-                                    
-        </tree>
-    </field>
+            </tree>
+        </field>
     </record>
 
     <record id="session_registration_action" model="ir.actions.act_window">
