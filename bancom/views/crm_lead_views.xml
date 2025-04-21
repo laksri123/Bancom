@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="crm.crm_lead_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='lead']" position="after">
-                <page name="Training Information" string="Training Information">
+                <page name="Training &amp; Session Information" string="Training &amp; Session Information">
                     <group>
                         <group>
                             <field name="first_name"/>
@@ -20,11 +20,14 @@
                             <field name="yop_master" />
                         </group>
                         <group>
-                            <field name="hometown" />
-                            <field name="about_bancom" />
-                            <field name="already_diploma" />
-                            <field name="relevant_skill" />
-                            <field name="start_training" />
+                            <field name="hometown"/>
+                            <field name="about_bancom"/>
+                            <field name="already_diploma"/>
+                            <field name="relevant_skill"/>
+                            <field name="start_training"/>
+                            <field name="form_type" readonly="1" force_save="1"/>
+                            <field name="session" readonly="1" force_save="1"/>
+                            <field name="session_date" readonly="1" force_save="1"/>
                         </group>
                     </group>
                 </page>
@@ -44,7 +47,7 @@
     </record>
 
     <!-- Genrating Sequence No for intership records -->
-   <!--  <record id="int_seq" model="ir.sequence">
+    <!-- <record id="int_seq" model="ir.sequence">
         <field name="name">Student Internship</field>
         <field name="code">student.internship</field>
         <field name="prefix">INTERNSHIP/</field>
