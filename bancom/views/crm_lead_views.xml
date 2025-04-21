@@ -414,13 +414,13 @@
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
     />
 
-    <menuitem
+<!--     <menuitem
     id="session_menu"
     action="session_registration_action"
     name="Session Registration"
     parent="bancom_menu" 
     sequence="3"
     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"  
-    />
+    /> -->
 
 </odoo>
