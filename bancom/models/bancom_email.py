@@ -39,10 +39,20 @@ class CrmEmail(models.Model):
                                              "within in 30 days"
                                              "within in 2 months")
     form_type = fields.Selection([('training_enquiry_form', 'Training Enquiry Form'),
-                                  ('session_registration_form', 'Session Registration Form'),], string="Form Type")
+                                  ('session_registration_form', 'Session Registration Form'),
+                                  ('internship', 'Internship Form')], string="Form Type")
     session = fields.Selection([('online', 'Online'),
-                                ('offline', 'Offline'),], string="Session Type")
+                                ('offline', 'Offline'),], string="Session Type (Online/Offline)")
     session_date = fields.Char(string="Session Date")
+    # internship Fields
+    internship = fields.Char(string="Internship #")
+    full_name = fields.Char(string="Full Name")
+    college_name = fields.Char(string="College Name")
+    course = fields.Char(string="Course")
+    type_session = fields.Selection([('winter', 'Winter'),
+                                     ('summer', 'Summer'),
+                                     ], string="Internship Session Type")
+    internship_id = fields.Many2one('student.internship')
 
 
 class PaymentLinkWizard(models.TransientModel):

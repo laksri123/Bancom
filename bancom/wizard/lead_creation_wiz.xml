@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lead_creation_wiz" model="ir.ui.view">
+        <field name="name">Create Lead</field>
+        <field name="model">lead.creation.wizard</field>
+        <field name="arch" type="xml">
+             <form string="Create Lead">
+                <field name="intern_ids" force_save="1" readonly="1">
+                    <tree editable="bottom" create="false">
+                        <field name="name"/>
+                        <field name="full_name"/>
+                        <field name="college_name"/>
+                        <field name="contact_no"/>
+                        <field name="course_name"/>
+                        <field name="email"/>
+                        <field name="internship_session"/>
+                        <field name="message"/>
+                        <field name="intern_id" invisible="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Create Lead" class="btn-success" name="action_create_lead" type="object"/>
+                    <button string="Cancel" class="btn-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_lead_creation" model="ir.actions.act_window">
+        <field name="name">Lead Creation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">lead.creation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_lead_creation_wiz"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="bancom.model_student_internship"/>
+    </record>
+</odoo>

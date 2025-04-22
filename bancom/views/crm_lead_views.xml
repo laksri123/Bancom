@@ -7,17 +7,18 @@
         <field name="inherit_id" ref="crm.crm_lead_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='lead']" position="after">
-                <page name="Training &amp; Session Information" string="Training &amp; Session Information">
+                <page name="Training, Internship &amp; Session Information" string="Training, Internship &amp; Session Information">
                     <group>
                         <group>
                             <field name="first_name"/>
                             <field name="last_name"/>
-                            <field name="email_from"/>
-                            <field name="phone"/>
-                            <field name="yop_secondry" />
-                            <field name="yop_sr_secondry" />
-                            <field name="yop_bachelor" />
-                            <field name="yop_master" />
+                            <field name="yop_secondry"/>
+                            <field name="yop_sr_secondry"/>
+                            <field name="yop_bachelor"/>
+                            <field name="yop_master"/>
+                            <field name="internship" readonly="1" force_save="1"/>
+                            <field name="full_name" readonly="1" force_save="1"/>
+                            <field name="college_name" readonly="1" force_save="1"/>
                         </group>
                         <group>
                             <field name="hometown"/>
@@ -27,7 +28,10 @@
                             <field name="start_training"/>
                             <field name="form_type" readonly="1" force_save="1"/>
                             <field name="session" readonly="1" force_save="1"/>
+                            <field name="course" readonly="1" force_save="1"/>
+                            <field name="type_session" readonly="1" force_save="1"/>
                             <field name="session_date" readonly="1" force_save="1"/>
+                            <field name="internship_id" invisible="1"/>
                         </group>
                     </group>
                 </page>

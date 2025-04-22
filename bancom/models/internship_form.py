@@ -16,19 +16,19 @@ import string
 from odoo.exceptions import UserError
 
 class Internship(models.Model):
-      _name ="student.internship"
+      _name = "student.internship"
       _description = "Student Internship"
       _inherit = ['portal.mixin', 'mail.thread', 'mail.activity.mixin']
       _order = 'id desc'
       
       name = fields.Char(string="Name", tracking=True,)
       full_name = fields.Char(string="Full Name", tracking=True,)
-      college_name= fields.Char(string="College Name", tracking=True,)
-      address= fields.Char(string="address", tracking=True,)
-      course= fields.Char(string="Course", tracking=True,)
-      email= fields.Char(string="Email Id", tracking=True,)
-      contact_no=fields.Char(string="Contact No", tracking=True,)
-      message=fields.Text(string="Message", tracking=True,)
+      college_name = fields.Char(string="College Name", tracking=True,)
+      address = fields.Char(string="address", tracking=True,)
+      course = fields.Char(string="Course", tracking=True,)
+      email = fields.Char(string="Email Id", tracking=True,)
+      contact_no = fields.Char(string="Contact No", tracking=True,)
+      message = fields.Text(string="Message", tracking=True,)
       payments_count = fields.Integer(compute="_compute_payments")
       partner_id = fields.Many2one('res.partner',string="Partner", tracking=True,)
       internship_session = fields.Selection([
@@ -38,7 +38,7 @@ class Internship(models.Model):
       internship_pass = fields.Selection([
             ('basic', 'Basic'),
             ('premium', 'Premium')
-        ], string='Intern Pass', tracking=True)        
+        ], string='Intern Pass', tracking=True)
       state = fields.Selection([
             ('enrolled', 'Enrolled'),
             ('invited', 'Invited'),
@@ -51,7 +51,8 @@ class Internship(models.Model):
         ], string='State', default='enrolled', tracking=True,)
       invite_date = fields.Datetime(string='Invited Date', tracking=True,)
       joining_date = fields.Datetime(string='Joining Date', tracking=True,)
-      college_internship = fields.Boolean(string="College Internship")
+      college_internship = fields.Boolean(string="College Internship",)
+      lead_created = fields.Boolean(string="Lead Created",)
 
       # • Enrolled
       # • Invited
