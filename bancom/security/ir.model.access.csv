@@ -8,3 +8,5 @@ access_joining_interns,intern.details,model_intern_details,base.group_user,1,1,1
 access_exam_schedule_wizard_user,exam.schedule.wizard,model_exam_schedule_wizard,base.group_user,1,1,1,1
 access_student_details_user,student.details,model_student_details,base.group_user,1,1,1,1
 access_session_registration,session.registration,model_session_registration,base.group_user,1,1,1,1
+access_lead_creation_wizard_user,lead.creation.wizard,model_lead_creation_wizard,base.group_user,1,1,1,1
+access_lead_details_user,lead.details,model_lead_details,base.group_user,1,1,1,1

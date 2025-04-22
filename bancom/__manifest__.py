@@ -25,6 +25,7 @@
         'wizard/send_exam_notification.xml',
         'wizard/payment_transaction.xml',
         'wizard/joining_email_wizard.xml',
+        'wizard/lead_creation_wiz.xml',
         'views/crm_lead_views.xml',
         # 'views/website_form.xml',  
         'views/registration_button.xml', 
@@ -38,7 +39,6 @@
         'views/better_luck_next_time.xml',
         'views/enrollment_full.xml',
         'views/session_registration_form.xml',
-        
     ],
     'assets': {
         'web.assets_frontend': [
