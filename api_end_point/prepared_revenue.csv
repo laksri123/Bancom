@@ -1,0 +1,4 @@
+move_type,partner_name,invoice_date,invoice_line_ids/product_name,invoice_line_ids/quantity,invoice_line_ids/price_unit
+out_invoice,Amit Sharma,2025-12-09,Weekly Meal Plan,1,1200
+out_invoice,Pooja Mehta,2025-12-06,Monthly Meal Plan,1,4500
+out_invoice,Rohit Verma,2025-11-15,Trial Plan,1,299

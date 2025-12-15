@@ -24,10 +24,9 @@ class CrmEmail(models.Model):
     yop_bachelor = fields.Text(string="Year of Passing Bachelor University")
     yop_master = fields.Text(string="Year of Passing Master University")
     hometown = fields.Text(string='Hometown State/City')
-    about_bancom = fields.Text(string="How did you find out about Bancom")
-    relevant_skill = fields.Text(string="Relavant Skills")
-    already_diploma = fields.Selection([('yes', 'yes'),
-                                        ('no', 'no')],
+    relevant_skill = fields.Text(string="Relevant Skills")
+    already_diploma = fields.Selection([('yes', 'Yes'),
+                                        ('no', 'No')],
                                         help="Have you already taken IT training diploma previously"
                                              "yes" "no")
 
@@ -43,12 +42,40 @@ class CrmEmail(models.Model):
                                   ('internship', 'Internship Form')], string="Form Type")
     session = fields.Selection([('online', 'Online'),
                                 ('offline', 'Offline'),], string="Session Type (Online/Offline)")
-    session_date = fields.Char(string="Session Date")
+    
+    about_bancom = fields.Selection(
+        [
+            # (value_to_store, 'Label_to_Show')
+            ('college', 'College / University'),
+            ('linkedin', 'LinkedIn'),
+            ('website', 'Website / Google'),
+            ('friend', 'Friend / Referral'),
+            ('social_media', 'Social Media (Instagram, etc.)'),
+            ('other', 'Other')
+        ],
+        string="How did you find out about Bancom"
+    )
+    session_date = fields.Date(string="Session Date")
     # internship Fields
     internship = fields.Char(string="Internship #")
     full_name = fields.Char(string="Full Name")
     college_name = fields.Char(string="College Name")
-    course = fields.Char(string="Course")
+    course = fields.Selection(
+        [
+            # (value_to_store, 'Label_to_Show')
+            ('programming_language', 'Programming Language'),
+            ('salceforce_admin','Salesforce Admin'),
+            ('salcesforce_development', 'Salesforce Development'),
+            ('devops', 'DevOps'),
+            ('it_fundamentals', 'IT Fundamentals'),
+            ('qa_fundamentals', 'QA Fundamentals'),
+            ('data_clouds', 'Data & Clouds'),
+            ('marketing_clouds','Marketing Clouds'),
+            ('business_analyst_fundamentals', 'Business Analyst Fundamentals'),
+        ],
+        string="Course"
+    )
+    
     type_session = fields.Selection([('winter', 'Winter'),
                                      ('summer', 'Summer'),
                                      ], string="Internship Session Type")

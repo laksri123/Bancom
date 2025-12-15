@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem name="Contacts"
+        id="contacts.menu_contacts"
+        sequence="20"
+        web_icon="contacts,static/description/icon.svg"
+        groups="-base.group_user,-base.group_partner_manager,-website_slides.group_website_slides_manager,group_sales_student"/>
+
+
+     <menuitem name="eLearning"
+        id="website_slides.website_slides_menu_root"
+        web_icon="website_slides,static/description/icon.svg"
+        groups="-website_slides.group_website_slides_officer,website_slides.group_website_slides_manager,group_sales_student"
+        action="website_slides.slide_channel_action_overview"
+        sequence="100"/>
+
+</odoo>

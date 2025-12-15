@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="rule_op_classroom_student_visibility" model="ir.rule">
+            <field name="name">Student: See only assigned classrooms</field>
+            <field name="model_id" ref="model_op_classroom"/>
+            <field name="domain_force">[('student_line_ids.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('e_learning_custom.group_sales_student'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_employee_form_inherit_dates" model="ir.ui.view">
+        <field name="name">employee.form.add.joining.ending.after.email</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add after work_email -->
+            <xpath expr="//field[@name='work_email']" position="after">
+               
+                <field name="joining_date"/>
+
+              
+                <field name="leaving_date"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_op_course" model="ir.sequence">
+        <field name="name">Classroom Code</field>
+        <field name="code">op.classroom</field>
+        <field name="prefix">S</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

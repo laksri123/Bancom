@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Optional restriction group (not used anywhere yet) -->
+    <record id="group_sales_student_restriction" model="res.groups">
+        <field name="name">Student: Restriction</field>
+        <field name="category_id" ref="base.module_category_website_elearning"/>
+    </record>
+
+    <!-- Main Student group -->
+    <record id="group_sales_student" model="res.groups">
+        <field name="name">Student</field>
+        <field name="category_id" ref="base.module_category_website_elearning"/>
+    </record>
+    <!-- hide expense menu -->
+
+     <record id="group_sales_person" model="res.groups">
+        <field name="name">SalesPerson</field>
+        <field name="category_id" ref="base.module_category_website_elearning"/>
+    </record>
+    <record id="hr_expense.menu_hr_expense_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('hr_expense.group_hr_expense_team_approver'),
+            ref('hr_expense.group_hr_expense_user'),
+            ref('hr_expense.group_hr_expense_manager')
+        ])]"/>
+    </record>
+<!-- 
+   hide app menu -->
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <!-- hide website -->
+    <record id="website.menu_website_configuration" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('website.group_website_designer')])]"/>
+    </record>
+
+        <!-- hide Standard Dashboards menu -->
+
+    <record id="base.menu_board_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <!-- hide contacts menu -->
+    <record id="contacts.menu_contacts" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <record id="contacts.res_partner_menu_contacts" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <record id="spreadsheet_dashboard.spreadsheet_dashboard_menu_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+
+    <record id="utm.menu_link_tracker_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+      
+        <record id="website_slides.website_slides_menu_root" model="ir.ui.menu">
+            <field name="active" eval="[(6, 0, [ref('base.group_system')])]"/>
+        </record>
+
+
+    <!-- Officer group (no inheritance -->  
+    <record id="website_slides.group_website_slides_officer" model="res.groups">
+        <field name="name">Officer</field>
+        <field name="category_id" ref="base.module_category_website_elearning"/>
+    </record>
+
+    <!-- Manager group inherits Officer (NOT student) -->
+    <record id="website_slides.group_website_slides_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="base.module_category_website_elearning"/>
+        <field name="implied_ids" eval="[(4, ref('website_slides.group_website_slides_officer'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    
+        
+    <!-- Restrict: Students can see ONLY their own Employee -->
+    <record id="employee_restriction_rule" model="ir.rule">
+        <field name="name">Employee Restriction</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="domain_force">[('resource_id.user_id', '=', user.id)]</field>
+
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+
+        <!-- Apply only to Student group -->
+        <field name="groups" eval="[(4, ref('e_learning_custom.group_sales_student'))]"/>
+    </record>
+
+
+
+    <record id="employee_rule_salesperson_own_employee" model="ir.rule">
+        <field name="name">SalesPerson: See Only Own Employee</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="groups" eval="[(4, ref('e_learning_custom.group_sales_person'))]"/>
+        <field name="domain_force">
+            [('user_id', '=', user.id)]
+        </field>
+    </record>
+
+
+       <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('hr.group_hr_user')), (4, ref('hr.group_hr_manager'))]"/>
+    </record>
+
+    <record id="hr.menu_hr_employee" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('hr.group_hr_user')), (4, ref('hr.group_hr_manager'))]"/>
+    </record>
+
+    <record id="hr.menu_hr_department_tree" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('hr.group_hr_user')), (4, ref('hr.group_hr_manager'))]"/>
+    </record>
+
+
+</odoo>

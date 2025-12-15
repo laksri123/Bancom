@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_op_classroom_student,name_op_classroom_student,model_op_classroom,e_learning_custom.group_sales_student,1,0,0,0
+access_op_asset_faculty,name_op_asset_faculty,model_op_asset,openeducat_core.group_op_faculty,1,0,0,0
+access_op_asset_back_office_admin,name_op_asset_back_office_admin,model_op_asset,openeducat_core.group_op_back_office_admin,1,1,1,1
+access_op_classroom_faculty,name_op_classroom_faculty,model_op_classroom,openeducat_core.group_op_faculty,1,1,0,0
+access_op_quiz_all,access_op_quiz_all,model_op_quiz,,1,1,1,1
+access_op_facility_line_student,op.facility.line.student.read,openeducat_facility.model_op_facility_line,e_learning_custom.group_sales_student,1,0,0,0
+access_op_course_student,op.course.student.read,openeducat_core.model_op_course,e_learning_custom.group_sales_student,1,0,0,0
+access_op_classroom_elearning_manager,op.classroom.elearning.manager,model_op_classroom,website_slides.group_website_slides_manager,1,1,1,1
+access_op_facility_line_elearning_manager,op.facility.line.elearning.manager,openeducat_facility.model_op_facility_line,website_slides.group_website_slides_manager,1,1,1,1
+access_op_course_elearning_manager,op.course.elearning.manager,openeducat_core.model_op_course,website_slides.group_website_slides_manager,1,1,1,1

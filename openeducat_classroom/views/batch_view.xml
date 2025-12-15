@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit the Batch Form to add Classroom Management tab -->
+        <record id="view_op_batch_form_inherit_classroom" model="ir.ui.view">
+            <field name="name">op.batch.form.inherit.classroom</field>
+            <field name="model">op.batch</field>
+            <field name="inherit_id" ref="openeducat_core.view_op_batch_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page name="classRoom" string="Classes Management">
+                            <field name="classroom_ids" colspan="4" nolabel="1" mode="tree,form">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="capacity"/>
+                                </tree>
+                                
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+/* /static/src/scss/dashboard.scss */
+
+.transform-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; /* Adds a hand icon so user knows it's clickable */
+}
+
+.transform-hover:hover {
+    transform: translateY(-5px); /* Moves the card up slightly */
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important; /* Adds a deeper shadow */
+}

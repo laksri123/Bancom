@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_project_edit_inherit_add_type" model="ir.ui.view">
+        <field name="name">project.edit_project.inherit.add.type</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Add type field after date_start -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="type"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- <record id="view_users_form_inherit_user_type" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.user.type</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+
+
+            <xpath expr="//group[.//field[@name='sel_groups_1_10_11']]" position="inside">
+                <field name="user_type"/>
+            </xpath>
+
+        </field>
+    </record> -->
+
+
+    <record id="view_task_form_inherit_show_image" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.show.image</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra_info']" position="after">
+                <page name="timesheet_page" string="Timesheet">
+                    <group>
+                        <field name="date"/>
+                        <field name="employee"/>
+                        <field name="description"/>
+<!--                        <field name="monthly_resource_planning"/>-->
+                        <field name="quantity"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

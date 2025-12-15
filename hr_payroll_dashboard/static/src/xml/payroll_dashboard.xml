@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="PayrollDashboardMain">
+        <div class="oh_dashboards" style="display: flex; width: 100%; background-color: #f8f9fa; height: 100vh; overflow: hidden;">
+
+            <div class="o_payroll_sidebar_container" style="width: 260px; flex-shrink: 0; background: #fff; border-right: 1px solid #e6e6e6; height: 100%; overflow-y: auto;">
+            </div>
+
+            <div class="container-fluid o_payroll_dashboard" style="flex-grow: 1; padding: 50px 30px 30px 30px; background: linear-gradient(to bottom, #4a90e2, #dfe9f3); ">
+            </div>
+        </div>
+    </t>
+
+    <t t-name="PayrollSidebar">
+        <div style="padding: 40px 20px; text-align: center; background-color: #5959ab; height: 100%;">
+
+            <div class="mb-3 o_profile_image_edit" style="position: relative; display: inline-block; cursor: pointer;">
+                <img t-att-src="'/web/image?model=hr.employee&amp;field=image_128&amp;id=' + widget.login_employee.id" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 3px solid #fff;"/>
+
+                <span style="position: absolute; bottom: 5px; right: 5px; width: 15px; height: 15px; background: #2ecc71; border-radius: 50%; border: 2px solid #fff;" title="Online"></span>
+
+                <div class="o_image_overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
+                    <i class="fa fa-camera fa-2x" style="color: white;"></i>
+                </div>
+                <input type="file" class="o_hidden_file_input" accept="image/*" style="display: none;"/>
+            </div>
+
+            <style>
+                .o_profile_image_edit:hover .o_image_overlay {
+                    opacity: 1 !important;
+                }
+            </style>
+
+            <h5 class="mb-1" style="font-weight: 700; color: #e9ebedff; letter-spacing: 0.5px;">
+                <t t-esc="widget.login_employee.name"/>
+            </h5>
+            <p class="text-muted mb-4" style="font-size: 0.85rem; font-weight: 500;">
+                <t t-esc="widget.login_employee.job_title"/>
+            </p>
+
+            <hr style="border-top: 1px solid #eee; margin: 25px 0;"/>
+
+            <div class="text-left" style="text-align: left; padding: 0 5px;">
+                <div class="d-flex align-items-center mb-4">
+                    <div style="width: 35px; height: 35px; background: #eef2f7; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #5c6bc0;">
+                        <i class="fa fa-building-o"/>
+                    </div>
+                    <div style="overflow: hidden;">
+                        <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase; color: white;">Department</small>
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #f2f2f2ff; white-space: nowrap;">
+                            <t t-esc="widget.login_employee.department_name"/>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <div style="width: 35px; height: 35px; background: #fff4e6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #f39c12;">
+                        <i class="fa fa-envelope-o"/>
+                    </div>
+                    <div style="overflow: hidden;">
+                        <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Email</small>
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #eeeeeeff; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" t-att-title="widget.login_employee.work_email">
+                            <t t-esc="widget.login_employee.work_email"/>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <div style="width: 35px; height: 35px; background: #fce4ec; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #e91e63;">
+                        <i class="fa fa-phone"/>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Phone</small>
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #f0eeeeff;">
+                            <t t-esc="widget.login_employee.mobile_phone"/>
+                        </span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div style="width: 35px; height: 35px; background: #fce4ec; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #e91e63;">
+                        <i class="fa fa-calendar"></i>
+
+                    </div>
+                    <div>
+                        <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">joining_date</small>
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #f0eeeeff;">
+                            <t t-esc="widget.login_employee.joining_date"/>
+                        </span>
+                    </div>
+                </div>
+                                <div class="d-flex align-items-center mb-4">
+                    <div style="width: 35px; height: 35px; background: #fce4ec; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #e91e63;">
+                      <i class="fa fa-calendar"></i>
+
+                    </div>
+                    <div>
+                        <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">leaving_date</small>
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #f0eeeeff;">
+                            <t t-esc="widget.login_employee.leaving_date"/>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="EmployeeDetails">
+        <link rel="stylesheet" href="/hr_payroll_dashboard/static/src/css/dashboard.css"/>
+        <div class="row main-section" style="gap:52px">
+
+            <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                <!-- put t-on-click on the oh-card (primary) and on the inner "stat-widget-one" (fallback) -->
+                <div class="oh-card o_attendances d-flex align-items-center justify-content-center" t-on-click="open_attendance" style="border-top-left-radius: 10px 10px; cursor: pointer;">
+
+                    <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+                        <!-- main gradient box: also attach click as fallback -->
+                        <div class="stat-widget-one d-flex align-items-center p-2" t-on-click="open_attendance" role="button" tabindex="0" style="border-radius:10px; height:130px; background:linear-gradient(to right, #1fa2ff, #12d8fa);">
+
+                            <!-- Icon (keeps pointer-events default) -->
+                            <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0; pointer-events: none;">
+                                <i class="fa fa-calendar" style="font-size:32px; color:white;"></i>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="stat-content d-flex flex-column justify-content-center align-items-center" style="pointer-events: none;">
+    
+                                <div class="stat-digit" style="color:white; font-size:32px; font-weight:700; margin-bottom:0px; line-height:1;">
+                                    <t t-esc="widget.login_employee['emp_timesheets']"/>
+                                </div>
+                                
+                                <div class="stat-text text-center" style="color:white; font-size:18px; font-weight:700; margin-top:5px;">
+                                    Attendances
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- decorative circles: important to disable pointer events so they don't block clicks -->
+                        <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+
+                            <div class="circle circle1" style="position:absolute; width:80px; height:80px;
+                            border-radius:50%; background:rgba(255,255,255,0.15);
+                            top:-20px; right:-20px;"></div>
+
+                            <div class="circle circle2" style="position:absolute; width:100px; height:100px;
+                            border-radius:50%; background:rgba(255,255,255,0.1);
+                            bottom:-25px; left:-25px;"></div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <!-- //worked hours -->
+
+            <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                <div class="oh-card o_worked_hours d-flex align-items-center justify-content-center" t-on-click="open_worked_hours" style="border-top-left-radius: 10px 10px; cursor: pointer;">
+
+                    <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+
+                        <!-- main gradient box -->
+                        <div class="stat-widget-one d-flex align-items-center p-2" t-on-click="open_worked_hours" role="button" tabindex="0" style="border-radius:10px; height:130px;
+                        background:linear-gradient(to right, #f39c12, #f7dc6f);">
+
+                            <!-- Icon -->
+                            <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0; pointer-events: none;">
+                                <i class="fa fa-clock-o" style="font-size:32px; color:white;"></i>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="stat-content d-flex flex-column justify-content-center align-items-center" style="pointer-events: none;">
+    
+                                <div class="stat-digit" style="color:white; font-size:32px; font-weight:700; margin-bottom:0px; line-height:1;">
+                                    <t t-esc="widget.login_employee['worked_hours_str']"/>
+                                </div>
+                                
+                                <div class="stat-text text-center" style="color:white; font-size:18px; font-weight:700; margin-top:5px;">
+                                    Worked Hours
+                                </div>
+                            </div>
+                           
+
+                        </div>
+
+                        <!-- decorative circles -->
+                        <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+
+                            <div class="circle circle1" style="position:absolute; width:80px; height:80px;
+                            border-radius:50%; background:rgba(255,255,255,0.15);
+                            top:-20px; right:-20px;"></div>
+
+                            <div class="circle circle2" style="position:absolute; width:100px; height:100px;
+                            border-radius:50%; background:rgba(255,255,255,0.1);
+                            bottom:-25px; left:-25px;"></div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+
+
+                        <!-- FIXED TOP-RIGHT POSITION -->
+
+            <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                <div class="oh-card o_courses d-flex align-items-center justify-content-center" t-on-click="open_courses" style="border-top-left-radius: 10px; cursor: pointer;">
+
+                    <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+
+                        <!-- gradient tile -->
+                        <div class="stat-widget-one d-flex align-items-center p-2" t-on-click="open_courses" role="button" tabindex="0" style="border-radius:10px; height:130px;
+                        background:linear-gradient(to right, #ff9f43, #ffc107);">
+
+                            <!-- Icon -->
+                            <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0; pointer-events:none;">
+                                <i class="fa fa-graduation-cap" style="font-size:32px; color:white;"></i>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="stat-content d-flex flex-column justify-content-center align-items-center" style="pointer-events:none;">
+
+                                <div class="stat-digit" style="color:white; font-size:32px; font-weight:700;">
+                                    <t t-esc="widget.login_employee['course_count']"/>
+                                </div>
+
+                                <div class="stat-text text-center" style="color:white; font-size:18px; font-weight:700; margin-top:4px;">
+                        My Courses
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- decorative circles WITH correct inline styles -->
+                        <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+
+                            <div class="circle circle1" style="position:absolute; width:80px; height:80px;
+                            border-radius:50%; background:rgba(255,255,255,0.15);
+                            top:-20px; right:-20px;"></div>
+
+                            <div class="circle circle2" style="position:absolute; width:100px; height:100px;
+                            border-radius:50%; background:rgba(255,255,255,0.1);
+                            bottom:-25px; left:-25px;"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+                <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                    <div class="oh-card o_leave d-flex align-items-center justify-content-center" t-on-click="open_leave" style="border-top-left-radius: 10px; cursor: pointer;">
+
+                        <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+
+                            <div class="stat-widget-one d-flex align-items-center p-2" style="border-radius:10px; height:130px;
+                            background:linear-gradient(to right, #645bd0, #a29bfe);">
+
+                                <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0; pointer-events:none;">
+                                    <i class="fa fa-calendar-minus-o" style="font-size:32px; color:white;"></i>
+                                </div>
+
+                                <div class="stat-content d-flex flex-column justify-content-center align-items-center" style="pointer-events:none;">
+
+                                    <div class="stat-digit" style="color:white; font-size:32px; font-weight:700;">
+                                        <t t-esc="widget.login_employee['emp_leave']"/>
+                                    </div>
+
+                                    <div class="stat-text text-center" style="color:white; font-size:18px; font-weight:700; margin-top:4px;">
+                            Leave Requests
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="circles" style="pointer-events:none;
+                    position:absolute; top:0; left:0; width:100%; height:100%;">
+                                <div class="circle circle1" style="position:absolute; width:80px; height:80px;
+                                border-radius:50%; background:rgba(255,255,255,0.15);
+                                top:-20px; right:-20px;"></div>
+
+                                <div class="circle circle2" style="position:absolute; width:100px; height:100px;
+                                border-radius:50%; background:rgba(255,255,255,0.1);
+                                bottom:-25px; left:-25px;"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+  <div id="o_attendance_tile_wrapper" style="display: contents;">
+        
+        <t t-if="widget.login_employee.attendance_state == 'checked_out'">
+            <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                <div class="oh-card o_check_in d-flex align-items-center justify-content-center" t-on-click="check_in" style="border-top-left-radius: 10px 10px; cursor: pointer;">
+                    <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+                        <div class="stat-widget-one d-flex align-items-center p-2"
+                             style="border-radius:10px; height:130px; background: linear-gradient(to right, #00b09b, #96c93d);">
+                             
+                            <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0;">
+                                <i class="fa fa-sign-in" style="font-size:32px; color:white;"></i>
+                            </div>
+
+                            <div class="stat-content d-flex flex-column justify-content-center align-items-center">
+                                <div class="stat-digit" style="color:white; font-size:26px; font-weight:700;">Check In</div>
+                                <div class="stat-text text-center" style="color:white; font-size:14px; font-weight:700; margin-top:4px;">Tap to start</div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+                            <div class="circle circle1" style="position:absolute; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.15); top:-20px; right:-20px;"></div>
+                            <div class="circle circle2" style="position:absolute; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.1); bottom:-25px; left:-25px;"></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </t>
+
+        <t t-if="widget.login_employee.attendance_state == 'checked_in'">
+            <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+                <div class="oh-card o_check_out d-flex align-items-center justify-content-center" t-on-click="check_out" style="border-top-left-radius: 10px 10px; cursor: pointer;">
+                    <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+                        <div class="stat-widget-one d-flex align-items-center p-2"
+                             style="border-radius:10px; height:130px; background: linear-gradient(to right, #ff5f6d, #ffc371);">
+                             
+                            <div class="stat-icon d-flex align-items-center justify-content-center" style="height:60px; width:60px; border-radius:50%; padding:0;">
+                                <i class="fa fa-sign-out" style="font-size:32px; color:white;"></i>
+                            </div>
+
+                            <div class="stat-content d-flex flex-column justify-content-center align-items-center">
+                                <div class="stat-digit" style="color:white; font-size:26px; font-weight:700;">Check Out</div>
+                                <div class="stat-text text-center" style="color:white; font-size:14px; font-weight:700; margin-top:4px;">Tap to end</div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+                            <div class="circle circle1" style="position:absolute; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.15); top:-20px; right:-20px;"></div>
+                            <div class="circle circle2" style="position:absolute; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.1); bottom:-25px; left:-25px;"></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </t>
+
+    </div>
+ </div>
+    </t>
+    <t t-name="EmployeeBottomSummary">
+        <div class="row" style="margin-top: 10rem">
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm border-0" style="border-radius: 10px;">
+                    <div class="card-header bg-primary text-white pt-3 pb-3 border-0">
+                        <h5 class="card-title font-weight-bold mb-0">Upcoming Events</h5>
+                    </div>
+                    <div class="card-body p-0" style="max-height: 250px; overflow-y: auto;">
+                        <ul class="list-group list-group-flush">
+                            <t t-foreach="widget.login_employee.upcoming_events_list" t-as="event">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0 text-primary">
+                                            <t t-esc="event.name"/>
+                                        </h6>
+                                        <small class="text-muted">
+                                            Date: <t t-esc="event.event_date" t-options='{"widget": "date"}'/>
+ 
+                                            at <t t-esc="event.event_start_time"/>
+                                    </small>
+                                </div>
+                                <span class="badge bg-secondary rounded-pill">
+                                    <i class="fa fa-calendar-check-o"></i>
+                                </span>
+                            </li>
+                        </t>
+                        <t t-if="!widget.login_employee.upcoming_events_list.length">
+                            <li class="list-group-item text-center text-muted p-4">No upcoming events scheduled.</li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0" style="border-radius: 10px;">
+                <div class="card-header bg-primary pt-3 pb-3 border-0">
+                    <h5 class="card-title font-weight-bold mb-0">My Course Progress</h5>
+                </div>
+                <div class="card-body">
+                    <div class="course_progress_graph" style="min-height: 250px;"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+<t t-name="PayrollChart">
+    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+    </div>
+</t>
+
+<t t-name="ManagerLeaveDashboard">
+    <div class="row" style="margin:0px;">
+    </div>
+</t>
+
+<t t-name="PayrollManagerDashboard">
+    <br/>
+    <br/>
+    <div class="row" style="margin:0px;">
+    </div>
+</t>
+
+<t t-name="PayrollDashboard.CheckOutTile">
+    <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+        <div class="oh-card o_check_out d-flex align-items-center justify-content-center"
+             style="border-top-left-radius: 10px 10px; cursor: pointer;">
+             
+            <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+                
+                <div class="stat-widget-one d-flex align-items-center p-2"
+                     style="border-radius:10px; height:130px; background: linear-gradient(to right, #ff5f6d, #ffc371);">
+                     
+                    <div class="stat-icon d-flex align-items-center justify-content-center"
+                         style="height:60px; width:60px; border-radius:50%; padding:0;">
+                        <i class="fa fa-sign-out" style="font-size:32px; color:white;"></i>
+                    </div>
+
+                    <div class="stat-content d-flex flex-column justify-content-center align-items-center">
+                        <div class="stat-digit" style="color:white; font-size:26px; font-weight:700;">Check Out</div>
+                        <div class="stat-text text-center" style="color:white; font-size:14px; font-weight:700; margin-top:4px;">Tap to end</div>
+                    </div>
+                </div>
+
+                <!-- <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+                    <div class="circle circle1"
+                         style="position:absolute; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.15); top:-20px; right:-20px;">
+                    </div>
+                    <div class="circle circle2"
+                         style="position:absolute; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.1); bottom:-25px; left:-25px;">
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+</t>
+
+
+<t t-name="PayrollDashboard.CheckInTile">
+    <div class="col-4 col-md-3 col-lg-2 oh-payroll">
+        <div class="oh-card o_check_in d-flex align-items-center justify-content-center"
+             style="border-top-left-radius: 10px 10px; cursor: pointer;">
+             
+            <div class="oh-card-body" style="border-radius:10px; position:relative; overflow:hidden;">
+                
+                <div class="stat-widget-one d-flex align-items-center p-2"
+                     style="border-radius:10px; height:130px; background: linear-gradient(to right, #00b09b, #96c93d);">
+                     
+                    <div class="stat-icon d-flex align-items-center justify-content-center"
+                         style="height:60px; width:60px; border-radius:50%; padding:0;">
+                        <i class="fa fa-sign-in" style="font-size:32px; color:white;"></i>
+                    </div>
+
+                    <div class="stat-content d-flex flex-column justify-content-center align-items-center">
+                        <div class="stat-digit" style="color:white; font-size:26px; font-weight:700;">Check In</div>
+                        <div class="stat-text text-center" style="color:white; font-size:14px; font-weight:700; margin-top:4px;">Tap to start</div>
+                    </div>
+                </div>
+
+                <!-- <div class="circles" style="pointer-events:none; position:absolute; top:0; left:0; width:100%; height:100%;">
+                    <div class="circle circle1"
+                         style="position:absolute; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.15); top:-20px; right:-20px;">
+                    </div>
+                    <div class="circle circle2"
+                         style="position:absolute; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.1); bottom:-25px; left:-25px;">
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+</t>
+
+<t t-name="EmployeeWarning">
+    <div class="row" style="margin-top:1%;margin-left:40%;">
+        <div class="col-md-12 ">
+            <div class="rounded mx-auto d-block">
+                <div>
+                    <p style="color:red;">Error : Could not find employee linked to user</p>
+                    <p style="color:red;">Please contact system admin for the setup</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+</templates>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_elearning_course_access_tree" model="ir.ui.view">
+        <field name="name">elearning.course.access.tree</field>
+        <field name="model">elearning.course.access</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id"/>
+                <field name="course_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_elearning_course_access_form" model="ir.ui.view">
+        <field name="name">elearning.course.access.form</field>
+        <field name="model">elearning.course.access</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="user_id"/>
+                        <field name="course_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+  <record id="action_elearning_course_access" model="ir.actions.act_window">
+        <field name="name">eLearning Access</field>
+        <field name="res_model">elearning.course.access</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_elearning_access"
+              name="User Access"
+              parent="website_slides.website_slides_menu_root"
+              groups="website_slides.group_website_slides_manager"
+              sequence="110" />
+
+     <menuitem id="menu_elearning_access_user"  name="eLearning Access"  parent="menu_elearning_access" action="action_elearning_course_access" sequence="1"/>
+
+
+</odoo>

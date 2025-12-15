@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="crm_dashboard_extension.DashboardTemplate" owl="1">
+        <div class="o_crm_dashboard container-fluid p-5" 
+             style="background: linear-gradient(180deg, #dfdeeaff 0%, #f9fbfbff 100%); min-height: 100vh;">
+            
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="text-dark fw-bold display-6" style="text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+                        CRM Overview
+                    </h2>
+                    <span class="text-secondary fs-5 fw-bold">Pipeline performance metrics</span>
+                </div>
+                
+                <div class="d-flex align-items-center bg-white p-2 rounded shadow-sm">
+                    <i class="fa fa-calendar me-2 text-primary"/>
+                    <select t-ref="timeFilter" id="time_filter" class="form-select border-0 fw-bold text-dark" style="width: 150px; cursor:pointer; box-shadow:none;">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="halfyearly">Half Yearly</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <t t-foreach="state.stages" t-as="stage" t-key="stage.name">
+                    <div class="col-xl-4 col-lg-4 col-md-6 mb-4">
+                        
+                        <div class="card bg-white border-0 shadow-lg h-100 overflow-hidden transform-hover" 
+                             style="min-height: 180px; border-radius: 15px;">
+                            
+                            <div class="card-body d-flex align-items-center position-relative p-4" 
+                                 t-att-style="'border-left: 8px solid ' + getStageColor(stage.name)">
+                                
+                                <div class="rounded-circle p-4 me-4 d-flex justify-content-center align-items-center"
+                                     t-att-style="'background-color: ' + getStageColor(stage.name) + '15; color: ' + getStageColor(stage.name)">
+                                    <i t-att-class="getStageIcon(stage.name) + ' fa-3x'"></i>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-muted text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px; font-size: 0.9rem;">
+                                        <t t-esc="stage.name"/>
+                                    </h5>
+                                    <h1 class="mb-0 fw-bold text-dark display-5">
+                                        <t t-esc="stage.count"/>
+                                    </h1>
+                                </div>
+                                
+                                <i t-att-class="getStageIcon(stage.name)" 
+                                   style="position: absolute; right: -15px; bottom: -15px; font-size: 9rem; opacity: 0.07; transform: rotate(-15deg);">
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+        </div>
+    </t>
+</templates>

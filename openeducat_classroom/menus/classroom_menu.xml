@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="act_open_op_classroom_view_tree_only" model="ir.actions.act_window">
+        <field name="name">Classrooms</field>
+        <field name="res_model">op.classroom</field> <field name="view_mode">tree,form</field> <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_op_classroom_root"
+              name="Classrooms"
+              sequence="26"
+              groups="e_learning_custom.group_sales_student,website_slides.group_website_slides_officer"
+              web_icon="openeducat_core,static/description/icon_classroom.png"/>
+              
+<menuitem id="menu_op_classroom_sub"
+              name="All Classrooms"
+              parent="menu_op_classroom_root"
+              sequence="10"
+              groups="e_learning_custom.group_sales_student,website_slides.group_website_slides_officer"
+              action="act_open_op_classroom_view_tree_only"/>
+
+</odoo>

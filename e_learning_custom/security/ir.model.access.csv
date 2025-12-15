@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_elearning_course_access_user,elearning.course.access,model_elearning_course_access,"",1,1,1,1
+
